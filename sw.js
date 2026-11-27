@@ -6,7 +6,7 @@
    e funcionamento offline do sistema. Os dados da API (Google Sheets)
    nunca são guardados pelo service worker.
    ===================================================================== */
-const VERSAO = 'educaseg-plus-v5.7.7';
+const VERSAO = 'educaseg-plus-v5.7.8';
 const CACHE_APP = VERSAO + '-app';
 const CACHE_LIB = VERSAO + '-lib';
 

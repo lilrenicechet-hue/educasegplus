@@ -3774,6 +3774,22 @@ html.simulando #conteudo, html.simulando .principal { box-shadow: inset 0 0 0 3p
 #login.login-noite .login-mt .varredura line, #login.login-noite .login-mt .varredura path[stroke] { stroke: rgba(233,231,226,.35) !important; }
 @media (max-width: 860px) { #login.login-noite .login-mt { width: min(230px, 60%) !important; } #login.login-noite .login-arte { padding-bottom: 18px !important; } }
 </style>
+<style>
+/* ===== 5.7.8 coruja em documentos e apresentações ===== */
+.dx-sis { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.dx-sis svg.emblema { border-radius: 4px; flex: none; }
+.cp-heroi { position: relative; }
+.cp-marca { position: absolute; right: 40px; bottom: 26px; width: 210px; opacity: .09; pointer-events: none; }
+.cp-marca svg { width: 100%; height: auto; display: block; }
+.apx-sis { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; color: #e2e8f0; }
+.apx-sis svg { border-radius: 4px; }
+.apx-sis-chip { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; }
+.apx-sis-chip svg { border-radius: 5px; }
+.apx-coruja { display: inline-flex; margin-right: 2px; } .apx-coruja svg { border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+.apg-coruja { display: inline-flex; } .apg-coruja svg { border-radius: 22px; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 18px 40px -16px rgba(0,0,0,.8); }
+@media print { .cp-marca { opacity: .09 !important; } }
+</style>
+<style>.dx-capa .cp-heroi > .cp-marca { position: absolute !important; left: auto !important; top: auto !important; right: 44px !important; bottom: 30px !important; width: 190px !important; margin: 0 !important; z-index: 0; } .dx-capa .cp-heroi > .cp-tit, .dx-capa .cp-heroi > .cp-org { position: relative; z-index: 1; }</style>
 
 </head>
 <body>
@@ -3840,8 +3856,8 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.7.7+eb067405';
-const APP_NOTAS = 'Versão 5.7.7 — entrada: à esquerda coruja, EducaSEG+ e mapa; à direita brasão e nome da UNIDE, SEDUC-MT e o acesso.';
+const APP_VERSAO = '5.7.8+3089e377';
+const APP_NOTAS = 'Versão 5.7.8 — coruja do EducaSEG+ nos documentos (selo, rodapé, capa) e nas apresentações (topo, rodapé, capa, encerramento).';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
    ===================================================================== */
@@ -5306,7 +5322,7 @@ function folhaRelatorio() {
         const cr = REG.filter(r => r.crit === 'CRÍTICO').sort((a, b) => tdt(b) - tdt(a)).slice(0, 40);
         h += S('Anexo: ocorrências críticas mais recentes') + `<table><thead><tr><th>Nº</th><th>Data</th><th>Escola</th><th>Tipo</th><th>Status</th></tr></thead><tbody>${cr.map(r => `<tr><td>${esc(r.id)}</td><td>${fmtD(r.dt)}</td><td>${esc(r.esc)} <span style="color:#64748b">(${esc(nomeMun(r.mun))})</span></td><td>${esc(tipoCurto(r.tipo))}</td><td>${esc(r.status)}</td></tr>`).join('')}</tbody></table><p style="color:#64748b">Nomes de envolvidos omitidos para proteção de crianças e adolescentes.</p></div>`;
     }
-    h += `<div class="rel-rodape"><span>EducaSEG+ · Documento ${esc(RL.cls.toLowerCase())}. A divulgação não autorizada sujeita o infrator às sanções da Lei 12.527/2011 e da Lei 13.709/2018.</span><span>Código <span class="cod">${codigo}</span></span></div></div>`;
+    h += `<div class="rel-rodape"><span class="dx-sis">${emblemaCoruja(14, 'rlr')}EducaSEG+ · Documento ${esc(RL.cls.toLowerCase())}. A divulgação não autorizada sujeita o infrator às sanções da Lei 12.527/2011 e da Lei 13.709/2018.</span><span>Código <span class="cod">${codigo}</span></span></div></div>`;
     $('rl-folha').innerHTML = h;
 }
 function baixarRelatorio(fmt) {
@@ -8258,7 +8274,7 @@ function dxSelo(codigo, registrado) {
         <circle cx="70" cy="70" r="67" fill="#fff" stroke="${cor}" stroke-width="3"/><circle cx="70" cy="70" r="61" fill="none" stroke="${cor}" stroke-width="1"/>
         <circle cx="70" cy="70" r="42" fill="${registrado ? '#eef2ff' : '#f1f5f9'}" stroke="${cor}" stroke-width="1.2" stroke-dasharray="2 2.2"/>
         <text font-family="Arial" font-size="9.2" font-weight="800" letter-spacing="2.2" fill="${cor}"><textPath href="#${id}" startOffset="0">EducaSEG+ • SEDUC-MT • ${registrado ? 'DOCUMENTO AUTÊNTICO' : 'EMISSÃO LOCAL'} •</textPath></text>
-        <path d="M58 52 l8 8 l16 -16" fill="none" stroke="${registrado ? '#15803d' : '#94a3b8'}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-4 0)"/>
+        <g transform="translate(50.8 35.5) scale(.6)">${marcaCoruja(cor)}</g>
         <text x="70" y="80" text-anchor="middle" font-family="Arial" font-size="8" font-weight="800" letter-spacing="1.5" fill="${cor}">${registrado ? 'VERIFICÁVEL' : 'NÃO REGISTRADO'}</text>
         <text x="70" y="93" text-anchor="middle" font-family="Consolas,monospace" font-size="8.6" font-weight="700" fill="${cor}">${esc(codigo)}</text></svg>`;
 }
@@ -8297,7 +8313,7 @@ function montarDocumento(o) {
     const ctx = Object.assign({}, o, { emitidoPara: quem, emissaoTxt, registrado, anon, idE, autor: autor + (cargo ? ', ' + cargo : '') });
     DX_DIG[o.codigo] = digital;
     const cab = `<div class="dx-cab"><span class="em">${emblema(30, 'dxc' + Math.random().toString(36).slice(2, 6))}</span><span class="org"><b>${DX_ORG[0]}</b>${DX_ORG[1]} · ${DX_ORG[2]}</span><span class="cod">${esc(o.tipo)}<br>Doc. ${esc(o.codigo)}</span><span class="cl">${esc(cls)}</span></div>`;
-    const rod = p => `<div class="dx-rod"><span><b>${esc(cls)}</b> · Proibida a reprodução ou o compartilhamento · ${esc(o.codigo)}</span><span>${p}</span></div>`;
+    const rod = p => `<div class="dx-rod"><span><b>${esc(cls)}</b> · Proibida a reprodução ou o compartilhamento · ${esc(o.codigo)}</span><span class="dx-sis">${emblemaCoruja(14, 'dxr')}EducaSEG+ · ${p}</span></div>`;
     const ficha = o.ficha.concat([[anon ? 'Emissor' : 'Elaborado por', autor + (cargo ? ' · ' + cargo : '')], ['Destinatário', o.destinatario || 'Uso interno da Unidade de Inteligência']]);
     const longo = v => String(v).length > 46;
     const qr = dxQR(urlV);
@@ -8306,6 +8322,7 @@ function montarDocumento(o) {
         <div class="cp-heroi">
             <div class="cp-org">${emblema(62, 'dxk' + Math.random().toString(36).slice(2, 6))}<div><b>${DX_ORG[0]}</b>${DX_ORG[1]}<br>${DX_ORG[2]}</div></div>
             <div class="cp-carimbo">${esc(cls)}<small>CÓPIA CONTROLADA</small></div>
+            <div class="cp-marca" aria-hidden="true"><svg viewBox="8 6 48 48">${marcaCoruja('#ffffff')}</svg></div>
             <div class="cp-tit"><span class="cp-tipo">${esc(o.tipo)}</span><h1>${esc(o.titulo)}</h1><p>${esc(o.subtitulo || '')}</p></div>
         </div>
         <div class="cp-corpo">
@@ -8313,7 +8330,7 @@ function montarDocumento(o) {
             <div class="cp-autent"><div class="selo">${dxSelo(o.codigo, registrado)}</div>${qr ? `<div class="qr">${qr}</div>` : ''}
                 <div class="tx"><b class="t">Selo de autenticidade</b>${registrado ? (urlV ? `Para conferir a autenticidade, leia o QR Code ou acesse <span class="mono">${esc(urlV.replace(/^https?:\/\//, '').replace(/#.*$/, ''))}</span> e informe o código.` : 'Para conferir a autenticidade, informe o código abaixo na opção "Verificar documento" da tela de entrada do sistema.') : 'Emitido em modo local, sem registro no servidor. Para ter autenticidade verificável, emita o documento conectado à base do Google Sheets.'}<br>Código: <span class="mono">${esc(o.codigo)}</span> · Impressão digital: <span class="mono">${digital}</span></div></div>
         </div>
-        <div class="cp-rodape"><span>Emitido em ${esc(emissaoTxt)} · EducaSEG+</span><span>Nº ${esc(o.codigo)}</span></div>
+        <div class="cp-rodape"><span class="dx-sis">${emblemaCoruja(16, 'dxcr')}Emitido em ${esc(emissaoTxt)} · EducaSEG+</span><span>Nº ${esc(o.codigo)}</span></div>
         <div class="cp-faixa">PROIBIDA A REPRODUÇÃO<span>O encaminhamento ou o compartilhamento sem autorização sujeita o infrator às penalidades legais</span></div>
     </section>`;
     // o aviso fica sozinho na página; o sumário abre o conteúdo (assim nunca transborda e deixa página em branco)
@@ -14050,7 +14067,7 @@ function apxSlides(D) {
     S.push({ t: 'Abertura', cls: 'capa', h: `<div class="apx-capa"><div class="apx-orb"><span></span><span></span><span></span>${emblema(92, 'apxe')}</div>
         <div class="apx-capa-tx"><div class="apx-carimbo">ACESSO RESTRITO<small>Uso exclusivo SEDUC-MT</small></div><small class="k">${DX_ORG[0]} · ${DX_ORG[1]}</small>
         <h1>Panorama de Segurança Escolar</h1><h2>${esc(D.nome)}</h2><p>${esc(apxPeriodo())} · ${perTxt}</p>
-        <div class="apx-meta"><span>${ic('shield')}Código ${esc(cod)}</span><span>${ic('user')}Apresentado por ${esc(idE)}</span><span>${ic('clock')}${esc(quando)}</span></div></div></div>` });
+        <div class="apx-meta"><span class="apx-sis-chip">${emblemaCoruja(18, 'apc')}EducaSEG+</span><span>${ic('shield')}Código ${esc(cod)}</span><span>${ic('user')}Apresentado por ${esc(idE)}</span><span>${ic('clock')}${esc(quando)}</span></div></div></div>` });
     S.push({ t: 'Sigilo', cls: 'sig', h: `<div class="apx-sig"><div class="apx-cad">${ic('shield')}</div><small class="k">Antes de começar</small><h2>Esta apresentação é de acesso restrito</h2>
         <div class="apx-sig-g"><div>${ic('alerta')}<b>Proibido fotografar, gravar ou compartilhar</b><span>Telas, trechos ou números, por qualquer meio, sem autorização da autoridade competente.</span></div>
         <div>${ic('users')}<b>Só para quem precisa saber</b><span>Uso exclusivo no planejamento de ações de segurança escolar e de proteção.</span></div>
@@ -14090,7 +14107,7 @@ function apxSlides(D) {
         <div class="apx-con">${CON.map((x, k) => `<div style="--c:${x.c};--an-i:${k}"><span class="ic">${ic(x.i)}</span><div><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div></div>`).join('')}</div>` });
     S.push({ t: 'Encerramento', cls: 'capa enc', h: `<div class="apx-capa"><div class="apx-selo-f">${typeof dxSelo === 'function' ? dxSelo(cod, conectado()) : ''}</div>
         <div class="apx-capa-tx"><small class="k">Encerramento</small><h1>Obrigado.</h1><h2>${esc(D.nome)}</h2><p>Informações de acesso restrito. Não reproduza, fotografe ou compartilhe esta apresentação.</p>
-        <div class="apx-meta"><span>${ic('shield')}Código ${esc(cod)}</span><span>${ic('user')}${esc(idE)}</span><span>${ic('book')}Fonte: Livro de Ocorrências · EducaSEG+</span></div>${(() => { const q = typeof dxQR === 'function' && typeof dxLinkVerif === 'function' ? dxQR(dxLinkVerif(cod)) : ''; return q ? `<div class="apx-qr">${q}<span>Verifique a autenticidade</span></div>` : ''; })()}</div></div>` });
+        <div class="apx-meta"><span class="apx-sis-chip">${emblemaCoruja(18, 'apc')}EducaSEG+</span><span>${ic('shield')}Código ${esc(cod)}</span><span>${ic('user')}${esc(idE)}</span><span>${ic('book')}Fonte: Livro de Ocorrências · EducaSEG+</span></div>${(() => { const q = typeof dxQR === 'function' && typeof dxLinkVerif === 'function' ? dxQR(dxLinkVerif(cod)) : ''; return q ? `<div class="apx-qr">${q}<span>Verifique a autenticidade</span></div>` : ''; })()}</div></div>` });
     return S;
 }
 
@@ -14108,7 +14125,7 @@ function apxIniciar(i) {
         <header class="apx-topo"><div class="apx-id">${emblema(28, 'apxt')}<span><b>EducaSEG<span class="mais-tec mb" title="EducaSEG+"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="mb-q" x="1" y="1" width="22" height="22" rx="6"/><path class="mb-p" d="M12 6.5v11M6.5 12h11"/></svg><i>+</i></span> · UNIDE</b>${esc(D.curto)} · ${esc(apxPeriodo())}</span></div><div class="apx-tarja">${ic('shield')}ACESSO RESTRITO</div>
             <div class="apx-bt"><button data-a="sum" title="Sumário (S)">${ic('grid')}</button><button data-a="auto" title="Passagem automática (P)">${ic(APX.auto ? 'pause' : 'play')}</button><button data-a="fs" title="Tela cheia (F)">${ic('expand')}</button><button data-a="sair" title="Sair (Esc)">${ic('x')}</button></div></header>
         <main class="apx-palco">${S.map((s, k) => `<section class="apx-s ${s.cls || ''}" data-i="${k}" aria-hidden="true">${s.h}</section>`).join('')}</main>
-        <footer class="apx-rod"><span class="apx-lei">UNIDE · SEDUC-MT · Proibida a reprodução, fotografia ou compartilhamento · Lei 12.527/2011 · LGPD · ECA · Doc. ${esc(APX.cod)}</span><div class="apx-pontos">${S.map((s, k) => `<button data-ir="${k}" title="${esc(s.t)}"></button>`).join('')}</div><span class="apx-cont"></span></footer>
+        <footer class="apx-rod"><span class="apx-lei"><span class="apx-sis">${emblemaCoruja(15, 'apr')}EducaSEG+</span> · UNIDE · SEDUC-MT · Proibida a reprodução, fotografia ou compartilhamento · Lei 12.527/2011 · LGPD · ECA · Doc. ${esc(APX.cod)}</span><div class="apx-pontos">${S.map((s, k) => `<button data-ir="${k}" title="${esc(s.t)}"></button>`).join('')}</div><span class="apx-cont"></span></footer>
         <div class="apx-prog"><i></i></div>
         <button class="apx-lado e" data-a="ant" aria-label="Anterior"></button><button class="apx-lado d" data-a="prox" aria-label="Próximo"></button>
         <div class="apx-sum" hidden><div class="apx-sum-in"><h3>Sumário</h3><div>${S.map((s, k) => `<button data-ir="${k}"><span>${String(k + 1).padStart(2, '0')}</span>${esc(s.t)}</button>`).join('')}</div></div></div>
@@ -14337,7 +14354,7 @@ function apgSlides(D, S0) {
         <small class="k">Briefing de inteligência · segurança escolar</small>
         <h1>Panorama de Segurança Escolar</h1><h2>${esc(D.nome)}</h2>
         <div class="apg-chips"><span>${ic('clock')}${esc(apxPeriodo())} · ${perTxt}</span><span>${ic('book')}${fmtN(n)} registros</span><span>${ic('escola')}${fmtN(D.escL.length)} escolas</span></div>
-        <div class="apx-meta"><span>${ic('shield')}Doc. ${esc(cod)}</span><span>${ic('user')}${esc(idE)}</span><span>${ic('clock')}${esc(quando)}</span></div></div>
+        <div class="apx-meta"><span class="apx-sis-chip">${emblemaCoruja(18, 'apc')}EducaSEG+</span><span>${ic('shield')}Doc. ${esc(cod)}</span><span>${ic('user')}${esc(idE)}</span><span>${ic('clock')}${esc(quando)}</span></div></div>
 </div>` };
     const ligs = apgLigacoes(D), kmMed = ligs.length ? ligs.reduce((s, l) => s + l.km, 0) / ligs.length : 0, kmMax = ligs.reduce((m, l) => l.km > (m ? m.km : -1) ? l : m, null);
     const panorama = { t: 'Mapa satélite', cls: 'geo', geo: 'panorama', h: `<aside class="apg-pn"><small class="k">Geointeligência · mapa satélite</small><h2>Onde os fatos acontecem</h2>
@@ -16361,6 +16378,27 @@ renderAba = function () { const r = _renderAbaV42.apply(this, arguments); setTim
 const _tpRedimV42 = tpRedimensionar;
 tpRedimensionar = function (s) { _tpRedimV42(s); setTimeout(() => { window.dispatchEvent(new Event('resize')); redesenharTudo(); }, 60); };
 if (typeof Chart === 'undefined') garantirChart();
+
+/* =====================================================================
+   EducaSEG+ 5.7.8 — coruja nos documentos e nas apresentações
+   documentos: no centro do selo de autenticidade, no rodapé de cada página e como marca d'água
+   discreta na capa · apresentação: na barra do topo, no rodapé dos slides, na capa e no encerramento
+   ===================================================================== */
+const _apxIniciarV43 = apxIniciar;
+apxIniciar = function (i) {
+    _apxIniciarV43(i);
+    const id = document.querySelector('#apx .apx-id');
+    if (id && !id.querySelector('.apx-coruja')) { const sp = id.querySelector(':scope > span'); if (sp) sp.insertAdjacentHTML('beforebegin', `<span class="apx-coruja">${emblemaCoruja(30, 'apxo')}</span>`); }
+    id && id.querySelectorAll(':scope > svg.emblema:not(.emblema-coruja)').forEach(s => s.remove());
+};
+const _apxSlidesV43 = apxSlides;
+apxSlides = function (D) {
+    return _apxSlidesV43(D).map(s => {
+        if (s.t === 'Encerramento' && s.h.indexOf('apg-fim-marcas') >= 0 && s.h.indexOf('apg-coruja') < 0)
+            return Object.assign({}, s, { h: s.h.replace('<div class="apg-fim-marcas">', `<div class="apg-fim-marcas"><span class="apg-coruja">${emblemaCoruja(96, 'apgf')}</span>`) });
+        return s;
+    });
+};
 
 </script>
 </body>
