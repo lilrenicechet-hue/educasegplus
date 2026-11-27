@@ -1,12 +1,12 @@
 /* =====================================================================
-   EDUCASEG-PLUS — Service Worker (aplicativo instalável e uso offline)
+   EducaSEG+ — Service Worker (aplicativo instalável e uso offline)
    Coloque este arquivo como "sw.js" na MESMA pasta do index.html
    (raiz do repositório publicado no GitHub Pages).
    Ele fornece: manifesto do aplicativo, ícones, cache das bibliotecas
    e funcionamento offline do sistema. Os dados da API (Google Sheets)
    nunca são guardados pelo service worker.
    ===================================================================== */
-const VERSAO = 'educaseg-plus-v5.7.0';
+const VERSAO = 'educaseg-plus-v5.7.4';
 const CACHE_APP = VERSAO + '-app';
 const CACHE_LIB = VERSAO + '-lib';
 
@@ -22,8 +22,8 @@ const ICONES = {"icon-192.png":"iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAQ
 
 const MANIFESTO = {
   "id": "./index.html",
-  "name": "EDUCASEG-PLUS — Inteligência em Segurança Escolar",
-  "short_name": "EDUCASEG+",
+  "name": "EducaSEG+ — Inteligência em Segurança Escolar",
+  "short_name": "EducaSEG+",
   "description": "Sistema de inteligência para segurança escolar da SEDUC-MT: problemas detectados, rotas prováveis, mapa, proteção das escolas e relatórios.",
   "lang": "pt-BR",
   "dir": "ltr",
@@ -42,8 +42,8 @@ const MANIFESTO = {
     { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    { "src": "tela-computador.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "EDUCASEG-PLUS no computador" },
-    { "src": "tela-celular.png", "sizes": "412x915", "type": "image/png", "form_factor": "narrow", "label": "EDUCASEG-PLUS no celular" }
+    { "src": "tela-computador.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "EducaSEG+ no computador" },
+    { "src": "tela-celular.png", "sizes": "412x915", "type": "image/png", "form_factor": "narrow", "label": "EducaSEG+ no celular" }
   ],
   "shortcuts": [
     { "name": "Meu dia", "short_name": "Meu dia", "url": "./index.html?abrir=meudia", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
@@ -103,7 +103,7 @@ self.addEventListener('fetch', e => {
                 if (r.ok) (await caches.open(CACHE_APP)).put('./index.html', r.clone());
                 return r;
             } catch (err) {
-                return (await caches.match('./index.html')) || (await caches.match('./')) || new Response('<h1>EDUCASEG-PLUS</h1><p>Sem conexão e sem cópia local. Conecte-se e abra o sistema uma vez.</p>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+                return (await caches.match('./index.html')) || (await caches.match('./')) || new Response('<h1>EducaSEG+</h1><p>Sem conexão e sem cópia local. Conecte-se e abra o sistema uma vez.</p>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
             }
         })());
     }

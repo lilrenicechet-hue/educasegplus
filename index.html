@@ -6,13 +6,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<meta name="application-name" content="EDUCASEG-PLUS">
+<meta name="application-name" content="EducaSEG+">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="EDUCASEG-PLUS">
+<meta name="apple-mobile-web-app-title" content="EducaSEG+">
 <meta name="description" content="Sistema de inteligência para segurança escolar — SEDUC-MT">
-<title>EDUCASEG-PLUS</title>
+<title>EducaSEG+</title>
 <meta name="theme-color" content="#0f172a">
 <script>try { var t = localStorage.getItem('esp_tema'); if (t === 'escuro') document.documentElement.setAttribute('data-theme', 'dark'); else if (t === 'claro') document.documentElement.setAttribute('data-theme', 'light'); if (localStorage.getItem('esp_menu') === 'recolhido') document.documentElement.classList.add('menu-recolhido'); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3706,6 +3706,44 @@ html.simulando #conteudo, html.simulando .principal { box-shadow: inset 0 0 0 3p
 <style>#login.login-noite .login-unide span { color: #8d8b86; }</style>
 <style>.tm-coruja { display: inline-flex; margin-right: 8px; } .tm-coruja svg { border-radius: 8px; display: block; }</style>
 <style>.topo-movel .marca-txt { white-space: nowrap; } @media (max-width: 420px) { .topo-movel .marca-txt { font-size: 17px; } .tm-coruja { margin-right: 6px; } }</style>
+<style>
+/* ===== 5.7.3 "+" tecnológico ===== */
+.mais-tec { display: inline-flex; position: relative; width: .74em; height: .74em; margin-left: .07em; vertical-align: .3em; color: inherit; }
+.mais-tec svg { width: 100%; height: 100%; display: block; fill: currentColor; overflow: visible; }
+.mais-tec .mt-c { opacity: .45; }
+.mais-tec .mt-n { transform-box: fill-box; transform-origin: center; animation: mtPulso 2.8s ease-in-out infinite; }
+.mais-tec i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; font-style: normal; }
+@keyframes mtPulso { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .mais-tec .mt-n { animation: none; } }
+.marca-txt span.mais-tec, .lg3-nome b span.mais-tec { background: none !important; -webkit-text-fill-color: initial; }
+.lg3-nome b .mais-tec { color: #8d8b86; }
+#login.login-noite .lg3-nome b .mais-tec { color: #a8a6a1 !important; }
+.apx-id b .mais-tec { width: .82em; height: .82em; vertical-align: .18em; }
+</style>
+<style>
+.mais-tec, .apx-id .mais-tec, .marca-txt .mais-tec { display: inline-block !important; flex-direction: initial !important; width: .8em; height: .8em; margin: 0 0 0 .08em !important; padding: 0 !important; font-size: inherit !important; vertical-align: .26em; line-height: 0; }
+.apx-id b .mais-tec { width: .85em; height: .85em; vertical-align: .12em; }
+.mais-tec .mt-c { opacity: .55; }
+</style>
+<style>
+/* ===== 5.7.4 "+" em bloco interativo ===== */
+.mais-tec.mb { width: .74em; height: .74em; vertical-align: .3em; cursor: pointer; border-radius: .2em; outline: none; -webkit-tap-highlight-color: transparent; }
+.mais-tec.mb svg { transition: transform .35s cubic-bezier(.34,1.56,.64,1), filter .3s; transform-origin: 50% 50%; }
+.mais-tec.mb .mb-q { fill: currentColor; }
+.mais-tec.mb .mb-p { fill: none; stroke: var(--mb-fundo, #050505); stroke-width: 3.4; stroke-linecap: round; transform-origin: 12px 12px; transform-box: view-box; transition: transform .55s cubic-bezier(.34,1.56,.64,1); }
+.mais-tec.mb:hover svg, .mais-tec.mb:focus-visible svg { transform: scale(1.18) rotate(-8deg); filter: drop-shadow(0 0 .18em currentColor); }
+.mais-tec.mb:hover .mb-p, .mais-tec.mb:focus-visible .mb-p { transform: rotate(90deg); }
+.mais-tec.mb:active svg { transform: scale(.9); }
+.mais-tec.mb.gira svg { animation: mbGira .6s cubic-bezier(.34,1.56,.64,1); }
+@keyframes mbGira { 0% { transform: scale(1) rotate(0); } 40% { transform: scale(1.25) rotate(-12deg); } 100% { transform: scale(1) rotate(180deg); } }
+.mais-tec.mb .mb-p { animation: mbTique 9s ease-in-out infinite; }
+@keyframes mbTique { 0%, 88% { transform: rotate(0); } 94%, 100% { transform: rotate(90deg); } }
+.mais-tec.mb:hover .mb-p { animation: none; }
+@media (prefers-reduced-motion: reduce) { .mais-tec.mb svg, .mais-tec.mb .mb-p { animation: none !important; transition: none !important; } }
+#login.login-noite .lg3-nome b .mais-tec.mb { color: #a8a6a1 !important; }
+.lg3-nome b .mais-tec.mb { width: .7em; height: .7em; vertical-align: .32em; }
+.apx-id b .mais-tec.mb { width: .82em; height: .82em; vertical-align: .14em; }
+</style>
 
 </head>
 <body>
@@ -3713,7 +3751,7 @@ html.simulando #conteudo, html.simulando .principal { box-shadow: inset 0 0 0 3p
 <aside id="lateral" aria-label="Menu principal">
     <div class="lat-topo">
         <div class="lat-ic" data-ico="shield"></div>
-        <div class="marca-txt">EDUCASEG<span>-PLUS</span><small>UNIDE · SEDUC-MT</small></div>
+        <div class="marca-txt">EducaSEG<span class="mais-tec mb" title="EducaSEG+"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="mb-q" x="1" y="1" width="22" height="22" rx="6"/><path class="mb-p" d="M12 6.5v11M6.5 12h11"/></svg><i>+</i></span><small>UNIDE · SEDUC-MT</small></div>
     </div>
     <nav class="lat-nav" id="lat-nav"></nav>
     <div class="lat-rodape">
@@ -3731,7 +3769,7 @@ html.simulando #conteudo, html.simulando .principal { box-shadow: inset 0 0 0 3p
 <main>
     <div class="topo-movel">
         <button class="ic-btn" id="btn-menu" aria-label="Abrir menu" data-ico="menu"></button>
-        <div class="marca-txt">EDUCASEG<span>-PLUS</span></div>
+        <div class="marca-txt">EducaSEG<span class="mais-tec mb" title="EducaSEG+"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="mb-q" x="1" y="1" width="22" height="22" rx="6"/><path class="mb-p" d="M12 6.5v11M6.5 12h11"/></svg><i>+</i></span></div>
         <div class="esp"></div>
         <button class="ic-btn" id="btn-busca-m" aria-label="Buscar" data-ico="search"></button>
         <button class="ic-btn" id="btn-tema-m" aria-label="Alternar tema" data-ico="moon"></button>
@@ -3772,10 +3810,10 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.7.0+6e2c3910';
-const APP_NOTAS = 'Versão 5.7.0 — novo ícone do sistema: coruja com capelo de formatura e livro, minimalista, em preto com traços brancos e azuis.';
+const APP_VERSAO = '5.7.4+19a76f61';
+const APP_NOTAS = 'Versão 5.7.4 — "+" em bloco, interativo: cresce e gira ao passar o mouse; no sistema, um clique abre a busca rápida.';
 /* =====================================================================
-   EDUCASEG-PLUS — núcleo de dados e análise (sem DOM)
+   EducaSEG+ — núcleo de dados e análise (sem DOM)
    ===================================================================== */
 const CRIT_ORD = ['CRÍTICO', 'ALTO', 'MÉDIO', 'BAIXO'];
 const CRIT_PESO = { 'CRÍTICO': 4, 'ALTO': 3, 'MÉDIO': 2, 'BAIXO': 1 };
@@ -4230,7 +4268,7 @@ function gerarDemo() {
 
 
 /* =====================================================================
-   EDUCASEG-PLUS — análises avançadas: alertas, rotas prováveis, agravamento
+   EducaSEG+ — análises avançadas: alertas, rotas prováveis, agravamento
    ===================================================================== */
 const RX_PROF = /PROF|SERVIDOR|FUNCION|DOCENTE|MONITOR|VIGIA|COORDEN|DIRET|TECNIC|APOIO|MOTORISTA|MERENDEIR|ADULTO/;
 const GRUPO_ORG = [['TRAFICO', 'tráfico'], ['FACCAO', 'facção'], ['ARMA', 'arma'], ['SUBSTANCIAS ILICITAS', 'drogas']];
@@ -4404,7 +4442,7 @@ function sequenciasTipos(regs, janela) {
 function CRIT_PESO_TIPO(t) { return ehSevero(t) ? 3 : tipoTem(t, ['AGRESSAO FISICA', 'AMEACA', 'BULLYING', 'FURTO', 'DANO']) ? 2 : 1; }
 
 /* =====================================================================
-   EDUCASEG-PLUS — interface
+   EducaSEG+ — interface
    ===================================================================== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -4955,7 +4993,7 @@ function calcularRota() {
 function copiarRoteiro() {
     const p = RT.plano; if (!p) return;
     const o = origensRota()[RT.origem];
-    let t = `*ROTEIRO DE VISITA TÉCNICA — EDUCASEG-PLUS*\nSaída: ${o.nome}\n${p.ordem.length} escolas · ${fmtKm(p.kmTot)} · ${fmtH(p.minTotal)} · ${p.dias} dia(s)\n`;
+    let t = `*ROTEIRO DE VISITA TÉCNICA — EducaSEG+*\nSaída: ${o.nome}\n${p.ordem.length} escolas · ${fmtKm(p.kmTot)} · ${fmtH(p.minTotal)} · ${p.dias} dia(s)\n`;
     let d = 0;
     p.pernas.forEach((pp, i) => { if (pp.dia !== d) { d = pp.dia; t += `\n*Dia ${d}*\n`; } const e = pp.para.e; t += `${i + 1}. ${e.nome} (${nomeMun(e.mun)}) — ${fmtKm(pp.km)} — fragilidade ${e.idx}/100, ${e.n} ocorrências\n`; });
     if (p.volta) t += `Retorno: ${fmtKm(p.volta.km)}\n`;
@@ -4983,7 +5021,7 @@ function verProblema(id) { const p = A.problemas.find(x => x.id === id); if (p) 
 function exportarProblemas() {
     const L = [['Verificação', 'Prioridade', 'Nº', 'Data/Hora', 'DRE', 'Município', 'Escola', 'Tipo de Ocorrência', 'Criticidade', 'Status', 'Ação sugerida']];
     A.problemas.forEach(p => p.regs.forEach(r => L.push([p.titulo, NIVEL[p.nivel][0], r.id, r.dtTxt || fmtDH(r.dt), nomeDre(r.dre), nomeMun(r.mun), r.esc, r.tipo, r.crit, r.status, p.acao])));
-    baixar('EDUCASEG-PLUS_verificacao_' + hojeArq() + '.csv', '﻿' + L.map(l => l.map(csvCampo).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
+    baixar('EducaSEG+_verificacao_' + hojeArq() + '.csv', '﻿' + L.map(l => l.map(csvCampo).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
 }
 const csvCampo = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
 const hojeArq = () => new Date().toISOString().slice(0, 10);
@@ -5031,9 +5069,9 @@ function tabLivro() {
 }
 function exportarCSV(regs, sufixo) {
     const cab = Object.values(ROT_COLS);
-    const L = [`# RELATÓRIO — LIVRO DE OCORRÊNCIAS (EDUCASEG-PLUS)`, `# Gerado por: EDUCASEG-PLUS em ${new Date().toLocaleString('pt-BR')}`, `# Selo: ${codigoVerificacao(regs.map(r => r.id).join(','))}`, `# Recorte: ${descRecorte()}`, cab.map(csvCampo).join(';')];
+    const L = [`# RELATÓRIO — LIVRO DE OCORRÊNCIAS (EducaSEG+)`, `# Gerado por: EducaSEG+ em ${new Date().toLocaleString('pt-BR')}`, `# Selo: ${codigoVerificacao(regs.map(r => r.id).join(','))}`, `# Recorte: ${descRecorte()}`, cab.map(csvCampo).join(';')];
     regs.forEach(r => L.push([r.id, r.dtTxt || fmtDH(r.dt), r.perfil, nomeDre(r.dre), r.munTxt || nomeMun(r.mun), r.esc, r.end, r.tel, r.tipo, r.crit, r.status, r.valid, r.obs, r.resumo, r.vit.join(', '), r.tVit.join(', '), r.sVit.join(', '), r.agr.join(', '), r.tAgr.join(', '), r.sAgr.join(', ')].map(csvCampo).join(';')));
-    baixar(`EDUCASEG-PLUS_${sufixo || 'livro'}_${hojeArq()}.csv`, '﻿' + L.join('\r\n'), 'text/csv;charset=utf-8');
+    baixar(`EducaSEG+_${sufixo || 'livro'}_${hojeArq()}.csv`, '﻿' + L.join('\r\n'), 'text/csv;charset=utf-8');
 }
 
 /* ===== Escolas ===== */
@@ -5235,15 +5273,15 @@ function folhaRelatorio() {
         const cr = REG.filter(r => r.crit === 'CRÍTICO').sort((a, b) => (b.dt || 0) - (a.dt || 0)).slice(0, 40);
         h += S('Anexo: ocorrências críticas mais recentes') + `<table><thead><tr><th>Nº</th><th>Data</th><th>Escola</th><th>Tipo</th><th>Status</th></tr></thead><tbody>${cr.map(r => `<tr><td>${esc(r.id)}</td><td>${fmtD(r.dt)}</td><td>${esc(r.esc)} <span style="color:#64748b">(${esc(nomeMun(r.mun))})</span></td><td>${esc(tipoCurto(r.tipo))}</td><td>${esc(r.status)}</td></tr>`).join('')}</tbody></table><p style="color:#64748b">Nomes de envolvidos omitidos para proteção de crianças e adolescentes.</p></div>`;
     }
-    h += `<div class="rel-rodape"><span>EDUCASEG-PLUS · Documento ${esc(RL.cls.toLowerCase())}. A divulgação não autorizada sujeita o infrator às sanções da Lei 12.527/2011 e da Lei 13.709/2018.</span><span>Código <span class="cod">${codigo}</span></span></div></div>`;
+    h += `<div class="rel-rodape"><span>EducaSEG+ · Documento ${esc(RL.cls.toLowerCase())}. A divulgação não autorizada sujeita o infrator às sanções da Lei 12.527/2011 e da Lei 13.709/2018.</span><span>Código <span class="cod">${codigo}</span></span></div></div>`;
     $('rl-folha').innerHTML = h;
 }
 function baixarRelatorio(fmt) {
     const corpo = $('rl-folha').innerHTML;
     const estilo = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n').split('/* Relatório (folha branca')[1] || '';
     const doc = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(RL.titulo)}</title><style>:root{--f-corpo:Arial,Helvetica,sans-serif;--f-dado:Consolas,monospace}body{background:#e2e8f0;margin:0;padding:24px;font-family:Arial,Helvetica,sans-serif}/* ${estilo}</style></head><body>${corpo}</body></html>`;
-    if (fmt === 'doc') baixar('EDUCASEG-PLUS_relatorio_' + hojeArq() + '.doc', '﻿' + doc.replace('<html lang="pt-BR">', '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="pt-BR">').replace(/<div class="rel-marca">.*?<\/div>/, ''), 'application/msword');
-    else baixar('EDUCASEG-PLUS_relatorio_' + hojeArq() + '.html', doc, 'text/html;charset=utf-8');
+    if (fmt === 'doc') baixar('EducaSEG+_relatorio_' + hojeArq() + '.doc', '﻿' + doc.replace('<html lang="pt-BR">', '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="pt-BR">').replace(/<div class="rel-marca">.*?<\/div>/, ''), 'application/msword');
+    else baixar('EducaSEG+_relatorio_' + hojeArq() + '.html', doc, 'text/html;charset=utf-8');
 }
 function resumoTexto() {
     const n = REG.length;
@@ -5398,7 +5436,7 @@ function pintarPaleta() {
 
 
 /* =====================================================================
-   EDUCASEG-PLUS — painel completo, gráficos, alertas, rotas prováveis,
+   EducaSEG+ — painel completo, gráficos, alertas, rotas prováveis,
    login, integração com o Google Sheets e instalação como aplicativo
    ===================================================================== */
 
@@ -5477,7 +5515,7 @@ function mostrarLogin(msg) {
     const sess = lerSessao();
     const url = (sess && sess.url) || ls.get('esp_api') || API_PADRAO || '';
     const l = $('login'); l.hidden = false;
-    l.innerHTML = `<div class="login-arte"><div class="login-marca"><div class="lat-ic">${ic('shield')}</div><div class="marca-txt">EDUCASEG<span>-PLUS</span><small>UNIDE · SEDUC-MT</small></div></div>
+    l.innerHTML = `<div class="login-arte"><div class="login-marca"><div class="lat-ic">${ic('shield')}</div><div class="marca-txt">EducaSEG<span class="mais-tec mb" title="EducaSEG+"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="mb-q" x="1" y="1" width="22" height="22" rx="6"/><path class="mb-p" d="M12 6.5v11M6.5 12h11"/></svg><i>+</i></span><small>UNIDE · SEDUC-MT</small></div></div>
             ${contornoMT()}
             <div class="login-tese"><b>142 municípios. 15 DREs. Um só quadro.</b><span>Verificação de rotas, fragilidades, recorrências e problemas da segurança escolar em Mato Grosso.</span></div></div>
         <div class="login-form"><form id="form-login" class="login-caixa" novalidate>
@@ -5649,7 +5687,7 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTAL
 window.addEventListener('appinstalled', () => { INSTALAR.evento = null; ['btn-instalar', 'lg-instalar'].forEach(id => { const b = $(id); if (b) b.hidden = true; }); toast('Aplicativo instalado'); });
 async function instalarApp() {
     if (INSTALAR.evento) { INSTALAR.evento.prompt(); try { await INSTALAR.evento.userChoice; } catch (e) {} INSTALAR.evento = null; return; }
-    abrirModal({ titulo: 'Instalar o EDUCASEG-PLUS', icone: 'download', tam: 'peq', corpo: `<div class="relato" style="white-space:normal"><p><b>Android e computador (Chrome ou Edge):</b> menu ⋮ do navegador, opção <i>Instalar aplicativo</i>.</p><p><b>iPhone e iPad (Safari):</b> botão Compartilhar e <i>Adicionar à Tela de Início</i>.</p><p class="mut">A instalação só aparece quando o sistema é aberto pelo endereço do GitHub Pages (https), com o arquivo sw.js na mesma pasta do index.html.</p></div>`, pe: '<button class="btn btn-p" data-fechar>Entendi</button>' });
+    abrirModal({ titulo: 'Instalar o EducaSEG+', icone: 'download', tam: 'peq', corpo: `<div class="relato" style="white-space:normal"><p><b>Android e computador (Chrome ou Edge):</b> menu ⋮ do navegador, opção <i>Instalar aplicativo</i>.</p><p><b>iPhone e iPad (Safari):</b> botão Compartilhar e <i>Adicionar à Tela de Início</i>.</p><p class="mut">A instalação só aparece quando o sistema é aberto pelo endereço do GitHub Pages (https), com o arquivo sw.js na mesma pasta do index.html.</p></div>`, pe: '<button class="btn btn-p" data-fechar>Entendi</button>' });
 }
 function registrarSW() {
     if (EM_ARTEFATO || !('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
@@ -5837,11 +5875,11 @@ function abrirAlerta(i) {
         pe: `${a.escK ? `<button class="btn btn-s" onclick="abrirEscola('${esc(a.escK)}')">${ic('escola')}Ver escola</button>` : ''}${a.pessoa ? `<button class="btn btn-s" onclick="abrirPessoa('${esc(a.pessoa)}')">${ic('user')}Ver pessoa</button>` : ''}${a.mun ? `<button class="btn btn-s" onclick="abrirMun('${esc(a.mun)}')">${ic('pin')}Ver município</button>` : ''}<button class="btn btn-s" onclick="copiar(textoAlerta(AL[${i}]))">${ic('copy')}Copiar</button><button class="btn btn-p" data-fechar>Fechar</button>` });
 }
 const textoAlerta = a => `*${a.titulo.toUpperCase()}* (${NIVEL_AL[a.nivel][0]})\n${a.local}${a.mun && a.local !== nomeMun(a.mun) ? ' · ' + nomeMun(a.mun) : ''}\n${a.texto}\nRecomendação: ${a.rec}\nRegistros: ${a.regs.slice(0, 15).map(r => r.id).join(', ')}${a.regs.length > 15 ? '…' : ''}`;
-const textoAlertas = () => `*PROBLEMAS DETECTADOS — EDUCASEG-PLUS*\n${descRecorte()} · referência ${fmtD(A.hoje)}\n\n` + AL.filter(a => a.nivel !== 'medio').slice(0, 25).map(a => '• ' + a.titulo + ' — ' + a.local + ': ' + a.texto).join('\n');
+const textoAlertas = () => `*PROBLEMAS DETECTADOS — EducaSEG+*\n${descRecorte()} · referência ${fmtD(A.hoje)}\n\n` + AL.filter(a => a.nivel !== 'medio').slice(0, 25).map(a => '• ' + a.titulo + ' — ' + a.local + ': ' + a.texto).join('\n');
 function exportarAlertas() {
     const L = [['Prioridade', 'Categoria', 'Problema', 'Local', 'Município', 'Descrição', 'Recomendação', 'Qtd. registros', 'Nº dos registros']];
     AL.forEach(a => L.push([NIVEL_AL[a.nivel][0], a.cat, a.titulo, a.local, a.mun ? nomeMun(a.mun) : '', a.texto, a.rec, a.regs.length, a.regs.map(r => r.id).join(' ')]));
-    baixar('EDUCASEG-PLUS_problemas_' + hojeArq() + '.csv', '﻿' + L.map(l => l.map(csvCampo).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
+    baixar('EducaSEG+_problemas_' + hojeArq() + '.csv', '﻿' + L.map(l => l.map(csvCampo).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
 }
 
 /* ===== Rotas prováveis ===== */
@@ -6080,7 +6118,7 @@ function formOcorrencia() {
 }
 
 /* =====================================================================
-   EDUCASEG-PLUS 2.1 — vínculos, mapa de calor, contexto educacional,
+   EducaSEG+ 2.1 — vínculos, mapa de calor, contexto educacional,
    calendário, perfil demográfico, rede de proteção, comparativo e termos
    ===================================================================== */
 
@@ -6691,7 +6729,7 @@ function verTermo(w) { const rs = (window.TERMOS && TERMOS.regsDe.get(w)) || [];
 if (typeof L !== 'undefined' && L.HeatLayer) { const _rd = L.HeatLayer.prototype._redraw; L.HeatLayer.prototype._redraw = function () { if (!this._map || !this._canvas || !this._canvas.width || !this._canvas.height) return; try { return _rd.call(this); } catch (e) { } }; }
 
 /* =====================================================================
-   EDUCASEG-PLUS 2.2 — recursos do servidor: configuração, alertas por
+   EducaSEG+ 2.2 — recursos do servidor: configuração, alertas por
    e-mail, rotinas, backup, lixeira, sessões, histórico e autenticidade
    ===================================================================== */
 const urlApiPublica = () => (API.url || '').replace(/\/a\/[^/]+\/macros\//, '/macros/');
@@ -6839,7 +6877,7 @@ if (typeof L !== 'undefined') {
 })();
 
 /* =====================================================================
-   EDUCASEG-PLUS 2.3 — emblema de inteligência, nova tela de login
+   EducaSEG+ 2.3 — emblema de inteligência, nova tela de login
    e página "Problemas detectados" reorganizada
    ===================================================================== */
 
@@ -6992,7 +7030,7 @@ function alternarGrupo(i) {
 }
 
 /* =====================================================================
-   EDUCASEG-PLUS 2.4 — seções de Inteligência: legendas "Como funciona",
+   EducaSEG+ 2.4 — seções de Inteligência: legendas "Como funciona",
    gráficos clicáveis, pulso semanal, linha do tempo no mapa, composição
    do índice, faixas de datas das recorrências, agenda das rotas e
    qualidade por DRE
@@ -7210,7 +7248,7 @@ rVerif = function () {
 };
 
 /* =====================================================================
-   EDUCASEG-PLUS 2.5 — logo de inteligência, tela inicial enxuta e
+   EducaSEG+ 2.5 — logo de inteligência, tela inicial enxuta e
    aviso de nova versão com "Atualizar agora"
    ===================================================================== */
 
@@ -7260,7 +7298,7 @@ mostrarLogin = function (msg) {
     if (arte) {
         const tese = arte.querySelector('.login-tese'); if (tese) tese.remove();
         const marca = arte.querySelector('.login-marca');
-        if (marca) marca.innerHTML = `<div class="lg3-logo">${emblema(64, 'lgo')}</div><div class="lg3-nome"><b>EDUCASEG<span>-PLUS</span></b><small>Inteligência em Segurança Escolar · SEDUC-MT</small></div>`;
+        if (marca) marca.innerHTML = `<div class="lg3-logo">${emblema(64, 'lgo')}</div><div class="lg3-nome"><b>EducaSEG<span class="mais-tec mb" title="EducaSEG+"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="mb-q" x="1" y="1" width="22" height="22" rx="6"/><path class="mb-p" d="M12 6.5v11M6.5 12h11"/></svg><i>+</i></span></b><small>Inteligência em Segurança Escolar · SEDUC-MT</small></div>`;
     }
     const cx = l.querySelector('.login-caixa'); if (!cx) return;
     const h1 = cx.querySelector('h1'); if (h1) h1.textContent = 'Entrar';
@@ -7289,7 +7327,7 @@ function mostrarAvisoAtualizacao(notas) {
     ATUALIZACAO.aviso = true;
     const d = document.createElement('div');
     d.id = 'aviso-versao'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-label', 'Nova versão disponível');
-    d.innerHTML = `<div class="av-ic">${ic('download')}</div><div class="av-tx"><b>Nova versão do EDUCASEG-PLUS disponível</b><span>${esc(notas || 'Melhorias e correções foram publicadas.')}</span></div><div class="av-bt"><button class="btn btn-s btn-sm" id="av-depois">Depois</button><button class="btn btn-p btn-sm" id="av-agora">${ic('repeat')}Atualizar agora</button></div>`;
+    d.innerHTML = `<div class="av-ic">${ic('download')}</div><div class="av-tx"><b>Nova versão do EducaSEG+ disponível</b><span>${esc(notas || 'Melhorias e correções foram publicadas.')}</span></div><div class="av-bt"><button class="btn btn-s btn-sm" id="av-depois">Depois</button><button class="btn btn-p btn-sm" id="av-agora">${ic('repeat')}Atualizar agora</button></div>`;
     document.body.appendChild(d);
     requestAnimationFrame(() => d.classList.add('on'));
     $('av-depois').onclick = () => { d.classList.remove('on'); setTimeout(() => d.remove(), 300); ATUALIZACAO.aviso = false; ATUALIZACAO.adiadoAte = Date.now() + 30 * 60000; };
@@ -7337,7 +7375,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* =====================================================================
-   EDUCASEG-PLUS 2.6 — Rotas prováveis, Rede de vínculos e Termos e
+   EducaSEG+ 2.6 — Rotas prováveis, Rede de vínculos e Termos e
    tendências reescritos: leitura em frases, foco, busca e explicação
    ===================================================================== */
 const fmt1 = v => (v == null || isNaN(v)) ? '—' : v.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
@@ -7704,7 +7742,7 @@ Object.assign(LEGENDAS, {
 });
 
 /* =====================================================================
-   EDUCASEG-PLUS 2.7 — Problemas detectados redesenhado
+   EducaSEG+ 2.7 — Problemas detectados redesenhado
    Leitura em 3 passos: resumo → escolher o problema → ver onde agir
    ===================================================================== */
 const CAT_IC = { 'Proteção': 'shield', 'Saúde mental': 'activity', 'Segurança': 'target', 'Reincidência': 'repeat', 'Gestão': 'doc', 'Rotina': 'clock', 'Tendência': 'trend', 'Território': 'map' };
@@ -7827,7 +7865,7 @@ if (LEGENDAS.alertas) Object.assign(LEGENDAS.alertas, {
 });
 
 /* =====================================================================
-   EDUCASEG-PLUS 2.9 — RELEASE: notícias da mídia sobre escolas de MT
+   EducaSEG+ 2.9 — RELEASE: notícias da mídia sobre escolas de MT
    As matérias são coletadas pelo servidor (Apps Script) no Google Notícias,
    classificadas e cruzadas aqui com o Livro de Ocorrências.
    ===================================================================== */
@@ -7895,7 +7933,7 @@ function textoRelease(lista, todas) {
     const linhas = [
         `RELEASE · ESCOLAS DE MATO GROSSO NA MÍDIA`,
         `Período: ${fmtD(ini)} a ${fmtD(new Date())} (${NWS.dias} dias)${NWS.cat || NWS.mun || NWS.env || NWS.q ? ' · filtros: ' + [NWS.cat, NWS.mun && nomeMun(NWS.mun), NWS.env, NWS.q && '"' + NWS.q + '"'].filter(Boolean).join(', ') : ''}`,
-        `Gerado pelo EDUCASEG-PLUS em ${fmtDH(new Date())}`, '',
+        `Gerado pelo EducaSEG+ em ${fmtDH(new Date())}`, '',
         `RESUMO`,
         `- ${lista.length} notícia(s) sobre escolas de MT; ${viol.length} sobre casos de violência.`,
         `- ${new Set(lista.map(n => n.munK).filter(Boolean)).size} município(s) citados; ${new Set(lista.map(n => n.fonte)).size} veículo(s) de imprensa.`,
@@ -8002,7 +8040,7 @@ if (typeof LEGENDAS !== 'undefined') LEGENDAS.release = {
 };
 
 /* =====================================================================
-   EDUCASEG-PLUS 3.0 — Documento institucional
+   EducaSEG+ 3.0 — Documento institucional
    Capa, cabeçalho e rodapé em todas as páginas, marcas de DOCUMENTO RESTRITO,
    selo de autenticidade com QR, aviso formal de sigilo e penalidades.
    Usado pelo Relatório de inteligência e pelo relatório do Release.
@@ -8186,7 +8224,7 @@ function dxSelo(codigo, registrado) {
     return `<svg viewBox="0 0 140 140" aria-label="Selo de autenticidade"><defs><path id="${id}" d="M70 70 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs>
         <circle cx="70" cy="70" r="67" fill="#fff" stroke="${cor}" stroke-width="3"/><circle cx="70" cy="70" r="61" fill="none" stroke="${cor}" stroke-width="1"/>
         <circle cx="70" cy="70" r="42" fill="${registrado ? '#eef2ff' : '#f1f5f9'}" stroke="${cor}" stroke-width="1.2" stroke-dasharray="2 2.2"/>
-        <text font-family="Arial" font-size="9.2" font-weight="800" letter-spacing="2.2" fill="${cor}"><textPath href="#${id}" startOffset="0">EDUCASEG-PLUS • SEDUC-MT • ${registrado ? 'DOCUMENTO AUTÊNTICO' : 'EMISSÃO LOCAL'} •</textPath></text>
+        <text font-family="Arial" font-size="9.2" font-weight="800" letter-spacing="2.2" fill="${cor}"><textPath href="#${id}" startOffset="0">EducaSEG+ • SEDUC-MT • ${registrado ? 'DOCUMENTO AUTÊNTICO' : 'EMISSÃO LOCAL'} •</textPath></text>
         <path d="M58 52 l8 8 l16 -16" fill="none" stroke="${registrado ? '#15803d' : '#94a3b8'}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-4 0)"/>
         <text x="70" y="80" text-anchor="middle" font-family="Arial" font-size="8" font-weight="800" letter-spacing="1.5" fill="${cor}">${registrado ? 'VERIFICÁVEL' : 'NÃO REGISTRADO'}</text>
         <text x="70" y="93" text-anchor="middle" font-family="Consolas,monospace" font-size="8.6" font-weight="700" fill="${cor}">${esc(codigo)}</text></svg>`;
@@ -8242,7 +8280,7 @@ function montarDocumento(o) {
             <div class="cp-autent"><div class="selo">${dxSelo(o.codigo, registrado)}</div>${qr ? `<div class="qr">${qr}</div>` : ''}
                 <div class="tx"><b class="t">Selo de autenticidade</b>${registrado ? (urlV ? `Para conferir a autenticidade, leia o QR Code ou acesse <span class="mono">${esc(urlV.replace(/^https?:\/\//, '').replace(/#.*$/, ''))}</span> e informe o código.` : 'Para conferir a autenticidade, informe o código abaixo na opção "Verificar documento" da tela de entrada do sistema.') : 'Emitido em modo local, sem registro no servidor. Para ter autenticidade verificável, emita o documento conectado à base do Google Sheets.'}<br>Código: <span class="mono">${esc(o.codigo)}</span> · Impressão digital: <span class="mono">${digital}</span></div></div>
         </div>
-        <div class="cp-rodape"><span>Emitido em ${esc(emissaoTxt)} · EDUCASEG-PLUS</span><span>Nº ${esc(o.codigo)}</span></div>
+        <div class="cp-rodape"><span>Emitido em ${esc(emissaoTxt)} · EducaSEG+</span><span>Nº ${esc(o.codigo)}</span></div>
         <div class="cp-faixa">PROIBIDA A REPRODUÇÃO<span>O encaminhamento ou o compartilhamento sem autorização sujeita o infrator às penalidades legais</span></div>
     </section>`;
     // o aviso fica sozinho na página; o sumário abre o conteúdo (assim nunca transborda e deixa página em branco)
@@ -8385,7 +8423,7 @@ rRelatorio = function () {
 baixarRelatorio = function (fmt) {
     autenticarRelatorio();
     if (!RL.html) folhaRelatorio();
-    exportarDocumento(RL.html, RL.titulo, 'EDUCASEG-PLUS_relatorio_' + RL.codigo + '_' + hojeArq(), fmt || 'pdf');
+    exportarDocumento(RL.html, RL.titulo, 'EducaSEG+_relatorio_' + RL.codigo + '_' + hojeArq(), fmt || 'pdf');
 };
 
 /* =====================================================================
@@ -8432,7 +8470,7 @@ function baixarRelatorioRelease(fmt) {
     if (!NWS.d) return;
     const D = documentoRelease();
     if (conectado()) api('registrarRelatorio', { codigo: D.codigo, titulo: D.titulo, classificacao: 'DOCUMENTO RESTRITO', recorte: 'Release · ' + NWS.dias + ' dias', registros: D.n, hash: DX_DIG[D.codigo] || '' }).catch(e => toast('Documento gerado, mas o código não foi registrado no servidor: ' + e.message, 'alerta'));
-    exportarDocumento(D.html, D.titulo, 'EDUCASEG-PLUS_release_' + D.codigo + '_' + hojeArq(), fmt);
+    exportarDocumento(D.html, D.titulo, 'EducaSEG+_release_' + D.codigo + '_' + hojeArq(), fmt);
 }
 const _rReleaseV11 = rRelease;
 rRelease = function () {
@@ -8511,7 +8549,7 @@ async function consultarVerificacao(cod) {
 function telaVerificacao(cod) {
     let t = $('verif-pub'); if (!t) { t = document.createElement('div'); t.id = 'verif-pub'; document.body.appendChild(t); }
     const fechar = `history.replaceState(null,'',location.pathname+location.search);document.getElementById('verif-pub').remove()`;
-    const pinta = corpo => { t.innerHTML = `<div class="vp-caixa"><div class="vp-cab">${emblema(44, 'vpe')}<div><b>EDUCASEG-PLUS</b><small>Verificação de autenticidade de documento</small></div><button class="ic-btn" onclick="${fechar}" aria-label="Fechar">${ic('x')}</button></div>
+    const pinta = corpo => { t.innerHTML = `<div class="vp-caixa"><div class="vp-cab">${emblema(44, 'vpe')}<div><b>EducaSEG<span class="mais-tec mb" title="EducaSEG+"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="mb-q" x="1" y="1" width="22" height="22" rx="6"/><path class="mb-p" d="M12 6.5v11M6.5 12h11"/></svg><i>+</i></span></b><small>Verificação de autenticidade de documento</small></div><button class="ic-btn" onclick="${fechar}" aria-label="Fechar">${ic('x')}</button></div>
         <form class="vp-form" onsubmit="event.preventDefault();telaVerificacao(this.c.value.trim().toUpperCase())"><input class="campo mono" name="c" placeholder="ESP-2026-XXXXXXX" value="${esc(cod || '')}" autocomplete="off"><button class="btn btn-p">${ic('search')}Verificar</button></form>${corpo}
         <p class="vp-nota">${ic('shield')}A verificação confirma se o código foi emitido pelo sistema e mostra a impressão digital registrada. Por segurança, o nome de quem emitiu não é exibido.</p></div>`; };
     if (!cod) { pinta('<p class="vp-dica">Digite o código que aparece na capa do documento.</p>'); return; }
@@ -8519,7 +8557,7 @@ function telaVerificacao(cod) {
     pinta(`<div class="vp-res">${ic('clock')}Consultando…</div>`);
     consultarVerificacao(cod).then(j => {
         if (!j.autentico) return pinta(`<div class="vp-res nao">${ic('x')}<div><b>Código não encontrado</b><span>O código ${esc(cod)} não corresponde a nenhum documento registrado. O documento pode ser falso ou ter sido emitido sem conexão com a base.</span></div></div>`);
-        pinta(`<div class="vp-res ok">${ic('check')}<div><b>Documento autêntico</b><span>Registrado pelo sistema EDUCASEG-PLUS.</span></div></div>
+        pinta(`<div class="vp-res ok">${ic('check')}<div><b>Documento autêntico</b><span>Registrado pelo sistema EducaSEG+.</span></div></div>
             <dl class="vp-dados"><dt>Código</dt><dd class="mono">${esc(j.codigo)}</dd><dt>Título</dt><dd>${esc(j.titulo || '—')}</dd><dt>Classificação</dt><dd>${esc(j.classificacao || '—')}</dd><dt>Emitido em</dt><dd>${esc(j.emitidoEm || '—')}</dd><dt>Emissor</dt><dd class="mono">${esc(j.emissor || 'identidade reservada')}</dd>${j.impressao ? `<dt>Impressão digital</dt><dd class="mono">${esc(j.impressao)}</dd>` : ''}${j.registros ? `<dt>Registros analisados</dt><dd>${fmtN(j.registros)}</dd>` : ''}</dl>
             ${j.impressao ? '<p class="vp-dica">Compare a impressão digital acima com a que aparece na capa do documento. Se forem diferentes, o conteúdo foi alterado.</p>' : ''}`);
     }).catch(e => pinta(`<div class="vp-res nao">${ic('alerta')}<div><b>Não foi possível verificar agora</b><span>${esc(e.message)}</span></div></div>`));
@@ -8535,7 +8573,7 @@ mostrarLogin = function (msg) {
 };
 
 /* =====================================================================
-   EDUCASEG-PLUS 3.4 — acesso pelo celular
+   EducaSEG+ 3.4 — acesso pelo celular
    Diagnóstico de conexão na tela de entrada, tempo-limite nas chamadas,
    limpeza de cache do aplicativo e tela de entrada mais compacta no celular.
    ===================================================================== */
@@ -8616,7 +8654,7 @@ async function diagnosticoConexao() {
         <p>Se você criou uma <b>nova implantação</b> (em vez de editar a existente), o endereço mudou: copie o novo endereço terminado em /exec e cole em "Acesso e conexão › Servidor" (menu lateral, dentro do sistema).</p>
         <p>Se a opção "Qualquer pessoa" não aparecer, o Google Workspace da SEDUC bloqueia esse tipo de publicação: peça ao administrador do Workspace para liberar, ou publique o script a partir de uma conta que permita.</p>
         ${navInterno() ? '<p>Enquanto isso, abra o link no navegador do celular (Chrome ou Safari), e não dentro do WhatsApp.</p>' : ''}</div>`;
-    window.DIAG_TXT = ['EDUCASEG-PLUS · diagnóstico de conexão', 'Data: ' + new Date().toLocaleString('pt-BR'), 'Versão: ' + APP_VERSAO + (pub ? ' (publicada ' + pub + ')' : ''), 'Aparelho: ' + navigator.userAgent, 'Online: ' + navigator.onLine,
+    window.DIAG_TXT = ['EducaSEG+ · diagnóstico de conexão', 'Data: ' + new Date().toLocaleString('pt-BR'), 'Versão: ' + APP_VERSAO + (pub ? ' (publicada ' + pub + ')' : ''), 'Aparelho: ' + navigator.userAgent, 'Online: ' + navigator.onLine,
         ...res.map(r => (/\/a\//.test(r.u) ? 'Institucional' : 'Geral') + ': ' + (r.ok ? 'OK ' + r.versao : r.tipo) + ' (' + r.ms + ' ms)')].join('\n');
     pinta(itens, conclusao);
 }
@@ -8653,7 +8691,7 @@ api = async function (acao, dados) {
 };
 
 /* =====================================================================
-   EDUCASEG-PLUS 3.5 — emblema contemporâneo, tela inicial limpa e
+   EducaSEG+ 3.5 — emblema contemporâneo, tela inicial limpa e
    "Acesso e conexão" dentro do sistema
    ===================================================================== */
 
@@ -8687,7 +8725,7 @@ mostrarLogin = function (msg) {
     const l = $('login'); if (!l) return;
     l.classList.add('login-v4');
     const marca = l.querySelector('.login-marca');
-    if (marca) marca.innerHTML = `<div class="lg4-logo">${emblema(112, 'lg4')}</div><div class="lg3-nome"><b>EDUCASEG<span>-PLUS</span></b><small>Inteligência em Segurança Escolar · SEDUC-MT</small></div>`;
+    if (marca) marca.innerHTML = `<div class="lg4-logo">${emblema(112, 'lg4')}</div><div class="lg3-nome"><b>EducaSEG<span class="mais-tec mb" title="EducaSEG+"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="mb-q" x="1" y="1" width="22" height="22" rx="6"/><path class="mb-p" d="M12 6.5v11M6.5 12h11"/></svg><i>+</i></span></b><small>Inteligência em Segurança Escolar · SEDUC-MT</small></div>`;
     const cx = l.querySelector('.login-caixa'); if (!cx) return;
     // links e opções de acesso saem da tela inicial (ficam dentro do sistema)
     cx.querySelectorAll('.vp-link, .dg-link').forEach(el => el.remove());
@@ -8758,7 +8796,7 @@ function salvarServidor() {
 })();
 
 /* =====================================================================
-   EDUCASEG-PLUS 3.6 — uso no celular
+   EducaSEG+ 3.6 — uso no celular
    barra de navegação inferior, tabelas em cartões, legenda recolhida,
    mapa com painéis compactos, alvos de toque maiores
    ===================================================================== */
@@ -8922,7 +8960,7 @@ const _irParaV16 = irPara;
 irPara = function (aba, semHash) { const r = $('recorte'); if (r && ehTelaPequena()) r.classList.remove('aberto'); _irParaV16(aba, semHash); contarFiltros(); };
 
 /* =====================================================================
-   EDUCASEG-PLUS 3.7 — "Meu dia" / "Minha semana": resumo objetivo e
+   EducaSEG+ 3.7 — "Meu dia" / "Minha semana": resumo objetivo e
    visual do período, tela de abertura do sistema
    ===================================================================== */
 (function () {
@@ -9012,7 +9050,7 @@ function mdFrase(D) {
 
 function mdTextoCompartilhar(D) {
     const { P, cur, prev } = D;
-    const linhas = [`EDUCASEG-PLUS · ${MD.modo === 'semana' ? 'Minha semana' : 'Meu dia'} · ${P.rot}`, ''];
+    const linhas = [`EducaSEG+ · ${MD.modo === 'semana' ? 'Minha semana' : 'Meu dia'} · ${P.rot}`, ''];
     linhas.push(mdFrase(D).replace(/<[^>]+>/g, ''), '');
     linhas.push(`Registros: ${cur.length} (${P.curto}: ${prev.length})`);
     linhas.push('Gravidade: ' + D.crit.map(c => `${c.c.toLowerCase()} ${c.n}`).join(' · '));
@@ -9026,7 +9064,7 @@ function mdTextoCompartilhar(D) {
 }
 async function mdCompartilhar() {
     const t = mdTextoCompartilhar(mdDados());
-    try { if (navigator.share && ehTelaMovel()) { await navigator.share({ title: 'Resumo EDUCASEG-PLUS', text: t }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { if (navigator.share && ehTelaMovel()) { await navigator.share({ title: 'Resumo EducaSEG+', text: t }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(t); toast('Resumo copiado'); }
     catch (e) { abrirModal({ titulo: 'Resumo do período', icone: 'copy', corpo: `<textarea class="campo" style="height:320px;font-size:13px" readonly>${esc(t)}</textarea>`, pe: '<button class="btn btn-s" onclick="fecharModal()">Fechar</button>' }); }
 }
@@ -9150,7 +9188,7 @@ renderAba = function () {
 };
 
 /* =====================================================================
-   EDUCASEG-PLUS 3.8 — mapas nos documentos (SVG vetorial, imprime nítido)
+   EducaSEG+ 3.8 — mapas nos documentos (SVG vetorial, imprime nítido)
    ===================================================================== */
 if (typeof RL !== 'undefined' && RL.sec && RL.sec.mapa === undefined) RL.sec.mapa = true;
 
@@ -9246,7 +9284,7 @@ const _montarDocumentoV17 = montarDocumento;
 montarDocumento = function (o) { const h = _montarDocumentoV17(o); dxFig.zerar(); return h; };
 
 /* =====================================================================
-   EDUCASEG-PLUS 3.9 — filtros dentro de cada seção (sai a barra
+   EducaSEG+ 3.9 — filtros dentro de cada seção (sai a barra
    "Recorte" do topo) e "Como funciona esta página" em passos 1-2-3-4
    ===================================================================== */
 document.documentElement.classList.add('sem-recorte');
@@ -9339,7 +9377,7 @@ legendaHTML = function (aba) {
 };
 
 /* =====================================================================
-   EDUCASEG-PLUS 3.9.2 — emblema: livro + sinal de monitoramento, estilo de aplicativo atual
+   EducaSEG+ 3.9.2 — emblema: livro + sinal de monitoramento, estilo de aplicativo atual
    ===================================================================== */
 /* emblema 3.9.2: ícone 13 (livro + sinal) em estilo de aplicativo atual */
 function emblemaV5(tam, id, fundoTotal, estilo) {
@@ -9377,7 +9415,7 @@ emblema = emblemaV5;
 if (typeof aplicarEmblema === 'function') aplicarEmblema();
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.0 — páginas organizadas em tópicos numerados,
+   EducaSEG+ 4.0 — páginas organizadas em tópicos numerados,
    com títulos em destaque e barra de tópicos fixa
    ===================================================================== */
 /* Cada tópico: t (título), s (subtítulo), i (ícone), m (padrão que reconhece os blocos:
@@ -9582,7 +9620,7 @@ renderAba = function () { _renderAbaV19(); if (ABA) organizarTopicos(ABA); };
 })();
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.1 — Rede de vínculos: grupos encontrados, o que o
+   EducaSEG+ 4.1 — Rede de vínculos: grupos encontrados, o que o
    grupo fez e onde atuou, com contexto, risco, tempo e mapa
    ===================================================================== */
 Object.assign(VN2, { gBusca: '', gOrd: 'risco', gFiltro: '' });
@@ -9725,7 +9763,7 @@ rVinculos = function () {
 };
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.2 — PROTEÇÃO (parte 1)
+   EducaSEG+ 4.2 — PROTEÇÃO (parte 1)
    armazenamento comum · protocolos de resposta · ameaças · risco previsto
    ===================================================================== */
 
@@ -10039,7 +10077,7 @@ function rRisco() {
 }
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.2 — PROTEÇÃO (parte 2)
+   EducaSEG+ 4.2 — PROTEÇÃO (parte 2)
    ficha de segurança · acompanhamento de pessoas · intervenções ·
    prevenção e relatório para a comunidade · ligação com o menu
    ===================================================================== */
@@ -10334,7 +10372,7 @@ function relatorioComunidade() {
     ];
     const o = { tipo: 'Relatório para a comunidade escolar', titulo: 'Segurança e convivência · ' + e.nome, subtitulo: nomeMun(e.mun) + ' · últimos 90 dias até ' + fmtD(hoje), cls: 'USO DA COMUNIDADE ESCOLAR', codigo, destinatario: 'Estudantes, famílias e conselho escolar', publico: true, secoes,
         ficha: [['Nº do documento', codigo], ['Escola', e.nome], ['Município', nomeMun(e.mun)], ['Período', 'últimos 90 dias'], ['Fonte', 'Livro de Ocorrências · sem dados pessoais']] };
-    window.DOC_COMUNIDADE = { o, n: tri.length, dest: RL.dest, base: 'EDUCASEG-PLUS_comunidade_' + codigo + '_' + hojeArq() };
+    window.DOC_COMUNIDADE = { o, n: tri.length, dest: RL.dest, base: 'EducaSEG+_comunidade_' + codigo + '_' + hojeArq() };
     RL.dest = o.destinatario;
     escolherFormato('Relatório para a comunidade escolar', 'baixarComunidade', 'com');
 }
@@ -10433,7 +10471,7 @@ rMeuDia = function () {
 if (TOPICOS.meudia) { const t = TOPICOS.meudia.find(x => /pede ação/.test(x.t)); if (t) t.m = /Precisa da sua atenção|Proteção agora/; }
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.3 — Termos (rede de conexões das palavras, pesquisa
+   EducaSEG+ 4.3 — Termos (rede de conexões das palavras, pesquisa
    e comparação), Rotas prováveis (chegadas prováveis, fluxo animado,
    reprodução da propagação, detalhe da rota) e camada de animações
    ===================================================================== */
@@ -11161,7 +11199,7 @@ Object.assign(LEGENDAS, {
 });
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.4 — Aplicativo para computador e celular
+   EducaSEG+ 4.4 — Aplicativo para computador e celular
    Página "Instalar aplicativo", sugestão de instalação, atalhos,
    contador no ícone e ajustes do modo aplicativo
    ===================================================================== */
@@ -11185,17 +11223,17 @@ const INS_GUIAS = {
         t: 'Computador', s: 'Windows, Mac, Linux e Chromebook', i: 'grid',
         navs: [
             { k: 'chrome', t: 'Google Chrome', passos: [
-                ['ext', 'Abra o sistema', 'Entre no EDUCASEG-PLUS pelo endereço oficial, no Chrome.'],
+                ['ext', 'Abra o sistema', 'Entre no EducaSEG+ pelo endereço oficial, no Chrome.'],
                 ['download', 'Clique em instalar', 'Na barra de endereço, à direita, clique no ícone de <b>instalar</b> (um monitor com uma seta). Se não aparecer, abra o menu <b>⋮</b> → <b>Transmitir, salvar e compartilhar</b> → <b>Instalar</b>.'],
                 ['check', 'Confirme', 'Clique em <b>Instalar</b>. O sistema abre numa janela própria, sem barra de endereço.'],
                 ['pin', 'Deixe sempre à mão', 'No Windows, clique com o botão direito no ícone da barra de tarefas e escolha <b>Fixar</b>. No Mac, escolha <b>Manter no Dock</b>.']] },
             { k: 'edge', t: 'Microsoft Edge', passos: [
-                ['ext', 'Abra o sistema', 'Entre no EDUCASEG-PLUS pelo endereço oficial, no Edge.'],
+                ['ext', 'Abra o sistema', 'Entre no EducaSEG+ pelo endereço oficial, no Edge.'],
                 ['download', 'Clique em instalar', 'Clique no ícone de <b>instalar</b> na barra de endereço. Ou abra o menu <b>⋯</b> → <b>Aplicativos</b> → <b>Instalar este site como um aplicativo</b>.'],
                 ['check', 'Confirme', 'Clique em <b>Instalar</b>. Marque, se quiser, as opções de fixar na barra de tarefas e no menu Iniciar.'],
-                ['pin', 'Pronto', 'O EDUCASEG-PLUS aparece no menu Iniciar como qualquer programa.']] },
+                ['pin', 'Pronto', 'O EducaSEG+ aparece no menu Iniciar como qualquer programa.']] },
             { k: 'safari', t: 'Safari (Mac)', passos: [
-                ['ext', 'Abra o sistema', 'Entre no EDUCASEG-PLUS pelo endereço oficial, no Safari (macOS Sonoma ou mais novo).'],
+                ['ext', 'Abra o sistema', 'Entre no EducaSEG+ pelo endereço oficial, no Safari (macOS Sonoma ou mais novo).'],
                 ['menu', 'Menu Arquivo', 'Na barra de menus, clique em <b>Arquivo</b> → <b>Adicionar ao Dock</b>.'],
                 ['check', 'Confirme', 'Clique em <b>Adicionar</b>. O ícone aparece no Dock e na pasta Aplicativos.']] },
             { k: 'firefox', t: 'Firefox', aviso: 'O Firefox para computador ainda não instala aplicativos da web. Abra o sistema no <b>Google Chrome</b> ou no <b>Microsoft Edge</b> e siga os passos desses navegadores.' }
@@ -11205,17 +11243,17 @@ const INS_GUIAS = {
         t: 'Android', s: 'Celulares e tablets', i: 'user',
         navs: [
             { k: 'chrome', t: 'Google Chrome', passos: [
-                ['ext', 'Abra o sistema', 'Entre no EDUCASEG-PLUS pelo endereço oficial, no Chrome.'],
+                ['ext', 'Abra o sistema', 'Entre no EducaSEG+ pelo endereço oficial, no Chrome.'],
                 ['menu', 'Abra o menu', 'Toque nos três pontos <b>⋮</b> no canto de cima.'],
                 ['download', 'Instalar', 'Toque em <b>Instalar app</b> (em alguns aparelhos: <b>Adicionar à tela inicial</b> → <b>Instalar</b>).'],
-                ['check', 'Pronto', 'O ícone do EDUCASEG-PLUS aparece na tela inicial e na lista de aplicativos.']] },
+                ['check', 'Pronto', 'O ícone do EducaSEG+ aparece na tela inicial e na lista de aplicativos.']] },
             { k: 'samsung', t: 'Samsung Internet', passos: [
-                ['ext', 'Abra o sistema', 'Entre no EDUCASEG-PLUS pelo endereço oficial, no Samsung Internet.'],
+                ['ext', 'Abra o sistema', 'Entre no EducaSEG+ pelo endereço oficial, no Samsung Internet.'],
                 ['menu', 'Abra o menu', 'Toque em <b>≡</b> (embaixo, à direita).'],
                 ['download', 'Adicionar', 'Toque em <b>Adicionar página a</b> → <b>Tela inicial</b> (ou no ícone de instalar na barra de endereço).'],
                 ['check', 'Pronto', 'O ícone aparece na tela inicial.']] },
             { k: 'edge', t: 'Microsoft Edge', passos: [
-                ['ext', 'Abra o sistema', 'Entre no EDUCASEG-PLUS pelo endereço oficial, no Edge.'],
+                ['ext', 'Abra o sistema', 'Entre no EducaSEG+ pelo endereço oficial, no Edge.'],
                 ['menu', 'Abra o menu', 'Toque em <b>⋯</b> embaixo.'],
                 ['download', 'Adicionar ao telefone', 'Toque em <b>Adicionar ao telefone</b> → <b>Instalar</b>.'],
                 ['check', 'Pronto', 'O ícone aparece na tela inicial.']] }
@@ -11225,12 +11263,12 @@ const INS_GUIAS = {
         t: 'iPhone e iPad', s: 'iOS e iPadOS', i: 'user',
         navs: [
             { k: 'safari', t: 'Safari', passos: [
-                ['ext', 'Abra no Safari', 'Entre no EDUCASEG-PLUS pelo endereço oficial, no Safari.'],
+                ['ext', 'Abra no Safari', 'Entre no EducaSEG+ pelo endereço oficial, no Safari.'],
                 ['copy', 'Compartilhar', 'Toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima), embaixo ou ao lado do endereço.'],
                 ['plus', 'Tela de Início', 'Role a lista e toque em <b>Adicionar à Tela de Início</b>. Se aparecer a opção <b>Abrir como App Web</b>, deixe ligada.'],
                 ['check', 'Adicionar', 'Toque em <b>Adicionar</b> no canto de cima. O ícone aparece na tela inicial.']] },
             { k: 'chrome', t: 'Chrome no iPhone', passos: [
-                ['ext', 'Abra o sistema', 'Entre no EDUCASEG-PLUS pelo endereço oficial, no Chrome.'],
+                ['ext', 'Abra o sistema', 'Entre no EducaSEG+ pelo endereço oficial, no Chrome.'],
                 ['copy', 'Compartilhar', 'Toque no botão <b>Compartilhar</b> na barra de endereço.'],
                 ['plus', 'Tela de Início', 'Toque em <b>Adicionar à Tela de Início</b>.'],
                 ['check', 'Adicionar', 'Confirme em <b>Adicionar</b>.']] }
@@ -11262,10 +11300,10 @@ function rInstalar() {
     if (!INS.disp) { INS.disp = P.disp; INS.nav = P.nav; }
     const acoes = $('acoes-instalar'); if (acoes) acoes.innerHTML = '';
     let st;
-    if (inst) st = { c: 'var(--verde)', i: 'check', t: 'Você já está usando o aplicativo', p: `O EDUCASEG-PLUS está instalado neste ${P.so === 'Windows' || P.so === 'Mac' || P.so === 'Linux' || P.so === 'Chromebook' ? 'computador' : 'aparelho'} e abre em janela própria. Para instalar em outro aparelho, use o código ao lado ou os passos abaixo.`, b: '' };
+    if (inst) st = { c: 'var(--verde)', i: 'check', t: 'Você já está usando o aplicativo', p: `O EducaSEG+ está instalado neste ${P.so === 'Windows' || P.so === 'Mac' || P.so === 'Linux' || P.so === 'Chromebook' ? 'computador' : 'aparelho'} e abre em janela própria. Para instalar em outro aparelho, use o código ao lado ou os passos abaixo.`, b: '' };
     else if (art) st = { c: 'var(--c-alto)', i: 'info', t: 'Esta é uma prévia do sistema', p: 'A instalação funciona quando o sistema é aberto pelo endereço oficial publicado no GitHub Pages. Abra por lá e volte a esta página, ou siga os passos abaixo.', b: '' };
-    else if (ev) st = { c: 'var(--prim)', i: 'download', t: 'Pronto para instalar', p: `Instale o EDUCASEG-PLUS neste ${P.disp === 'computador' ? 'computador' : 'aparelho'} com um clique. Ele ganha ícone próprio, abre em janela própria e avisa quando houver atualização.`, b: `<button class="btn btn-p ins-grande" onclick="instalarApp()">${ic('download')}Instalar agora</button>` };
-    else if (P.disp === 'computador' && P.nav === 'firefox') st = { c: 'var(--c-alto)', i: 'info', t: 'Use o Chrome ou o Edge para instalar', p: 'O Firefox para computador ainda não instala aplicativos da web. Abra o EDUCASEG-PLUS no Google Chrome ou no Microsoft Edge.', b: `<button class="btn btn-s ins-grande" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(insEndereco())}').then(()=>toast('Endereço copiado','copy'))">${ic('copy')}Copiar endereço</button>` };
+    else if (ev) st = { c: 'var(--prim)', i: 'download', t: 'Pronto para instalar', p: `Instale o EducaSEG+ neste ${P.disp === 'computador' ? 'computador' : 'aparelho'} com um clique. Ele ganha ícone próprio, abre em janela própria e avisa quando houver atualização.`, b: `<button class="btn btn-p ins-grande" onclick="instalarApp()">${ic('download')}Instalar agora</button>` };
+    else if (P.disp === 'computador' && P.nav === 'firefox') st = { c: 'var(--c-alto)', i: 'info', t: 'Use o Chrome ou o Edge para instalar', p: 'O Firefox para computador ainda não instala aplicativos da web. Abra o EducaSEG+ no Google Chrome ou no Microsoft Edge.', b: `<button class="btn btn-s ins-grande" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(insEndereco())}').then(()=>toast('Endereço copiado','copy'))">${ic('copy')}Copiar endereço</button>` };
     else st = { c: 'var(--prim)', i: 'download', t: `Instale no seu ${P.so}`, p: `Detectamos <b>${P.so}</b> com <b>${P.nomeNav}</b>. A instalação leva menos de um minuto: siga os passos abaixo.`, b: `<button class="btn btn-p ins-grande" onclick="document.querySelector('.ins-passos-card').scrollIntoView({behavior:'smooth',block:'start'})">${ic('chevR')}Ver o passo a passo</button>` };
     const qr = !art ? insQR(insEndereco(), 180) : '';
     const vant = [
@@ -11292,8 +11330,8 @@ function rInstalar() {
             <div class="ins-st-dispo"><span>${ic('grid')}Windows · Mac · Linux · Chromebook</span><span>${ic('user')}Android · iPhone · iPad</span></div>
         </div>
         <div class="ins-cena" aria-hidden="true">
-            <div class="ins-pc"><div class="ins-pc-tela"><div class="ins-jan"><i></i><i></i><i></i></div><div class="ins-pc-app">${emblema(54, 'ins-pc')}<b>EDUCASEG-PLUS</b></div></div><div class="ins-pc-base"></div></div>
-            <div class="ins-cel"><div class="ins-cel-tela"><div class="ins-cel-grade">${'<span></span>'.repeat(5)}<span class="ins-cel-app">${emblema(30, 'ins-cel')}</span>${'<span></span>'.repeat(2)}</div><small>EDUCASEG+</small></div></div>
+            <div class="ins-pc"><div class="ins-pc-tela"><div class="ins-jan"><i></i><i></i><i></i></div><div class="ins-pc-app">${emblema(54, 'ins-pc')}<b>EducaSEG+</b></div></div><div class="ins-pc-base"></div></div>
+            <div class="ins-cel"><div class="ins-cel-tela"><div class="ins-cel-grade">${'<span></span>'.repeat(5)}<span class="ins-cel-app">${emblema(30, 'ins-cel')}</span>${'<span></span>'.repeat(2)}</div><small>EducaSEG+</small></div></div>
         </div>
     </div>
     <div class="card card-pad ins-passos-card"><div class="card-tit"><div class="ico">${ic('book')}</div><div><h3>Passo a passo</h3><p>Escolha o aparelho e o navegador. O seu já vem selecionado.</p></div></div>
@@ -11324,7 +11362,7 @@ instalarApp = async function () {
     }
     if (A && USUARIO && ABAS.some(a => a.id === 'instalar')) { fecharModal && fecharModal(); irPara('instalar'); return; }
     const P = plataformaApp();
-    abrirModal({ titulo: 'Instalar o EDUCASEG-PLUS', sub: 'Aplicativo para computador e celular', icone: 'download', corpo: `<p class="peq" style="margin-top:0">Detectamos <b>${P.so}</b> com <b>${P.nomeNav}</b>.</p><div class="ins-guia compacto">${insGuiaHTML(P.disp, P.nav, true)}</div>`, pe: '<button class="btn btn-p" data-fechar>Entendi</button>' });
+    abrirModal({ titulo: 'Instalar o EducaSEG+', sub: 'Aplicativo para computador e celular', icone: 'download', corpo: `<p class="peq" style="margin-top:0">Detectamos <b>${P.so}</b> com <b>${P.nomeNav}</b>.</p><div class="ins-guia compacto">${insGuiaHTML(P.disp, P.nav, true)}</div>`, pe: '<button class="btn btn-p" data-fechar>Entendi</button>' });
     const g = document.querySelector('#modal .ins-guia'); if (g) insLigarGuia(g);
 };
 function insAtualizarBotoes() {
@@ -11346,7 +11384,7 @@ function sugerirInstalacao() {
     if (Date.now() - ultima < 7 * 864e5) return;
     const d = document.createElement('div');
     d.id = 'ins-sug'; d.className = 'ins-sug'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Instalar aplicativo');
-    d.innerHTML = `<span class="ins-sug-ic">${emblema(40, 'ins-sug')}</span><div><b>Instale o EDUCASEG-PLUS</b><p>Use como aplicativo no ${P.disp === 'computador' ? 'computador' : 'celular'}: ícone próprio, janela própria e abertura mais rápida.</p>
+    d.innerHTML = `<span class="ins-sug-ic">${emblema(40, 'ins-sug')}</span><div><b>Instale o EducaSEG+</b><p>Use como aplicativo no ${P.disp === 'computador' ? 'computador' : 'celular'}: ícone próprio, janela própria e abertura mais rápida.</p>
         <div class="ins-sug-ac"><button class="btn btn-p btn-sm" id="ins-sug-sim">${ic('download')}${INSTALAR.evento ? 'Instalar' : 'Como instalar'}</button><button class="btn btn-s btn-sm" id="ins-sug-nao">Agora não</button></div></div>
         <button class="ic-btn ins-sug-x" aria-label="Fechar" id="ins-sug-x">${ic('x')}</button>`;
     document.body.appendChild(d);
@@ -11376,7 +11414,7 @@ function insContadorIcone() {
 (function () {
     const pos = ABAS.findIndex(a => a.g === 'Administração');
     ABAS.splice(pos < 0 ? ABAS.length : pos, 0, { g: 'Aplicativo' },
-        { id: 'instalar', t: 'Instalar aplicativo', ico: 'download', h: 'Instalar aplicativo', p: 'Use o EDUCASEG-PLUS como aplicativo no computador e no celular: ícone próprio, janela própria, atalhos e abertura mais rápida.' });
+        { id: 'instalar', t: 'Instalar aplicativo', ico: 'download', h: 'Instalar aplicativo', p: 'Use o EducaSEG+ como aplicativo no computador e no celular: ícone próprio, janela própria, atalhos e abertura mais rápida.' });
     Object.assign(TOPICOS, {
         instalar: [
             { t: 'Seu aparelho', s: 'Situação da instalação neste aparelho', i: 'download', m: /ins-status/ },
@@ -11411,7 +11449,7 @@ const _mostrarLoginV24 = mostrarLogin;
 mostrarLogin = function (msg) { _mostrarLoginV24(msg); setTimeout(insAtualizarBotoes, 0); const lg = $('lg-instalar'); if (lg) lg.onclick = instalarApp; };
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.5 — Importação de grande volume
+   EducaSEG+ 4.5 — Importação de grande volume
    Leitura rápida (em segundo plano quando o navegador permite), vários
    arquivos de uma vez, reconhecimento flexível de colunas e datas,
    relatório de qualidade, envio em lotes com retomada e sincronização
@@ -11963,7 +12001,7 @@ renderAba = function () {
 };
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.5.1 — Abertura e sincronização à prova de travamento
+   EducaSEG+ 4.5.1 — Abertura e sincronização à prova de travamento
    - toda chamada ao servidor tem tempo máximo
    - o sistema abre na hora com os dados salvos no aparelho e sincroniza
      em segundo plano
@@ -12124,7 +12162,7 @@ apiPaciente = async function (acao, dados, aviso) {
 };
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.6 — parte 1
+   EducaSEG+ 4.6 — parte 1
    páginas retiradas · guia "Como funciona" no canto superior · legendas
    recolhidas · Rede de vínculos animada, com zoom e tela cheia ·
    Termos e tendências reorganizado
@@ -12488,7 +12526,7 @@ function montarDestaque(dest) {
 }
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.6 — parte 2: gráficos mais inovadores
+   EducaSEG+ 4.6 — parte 2: gráficos mais inovadores
    mosaico dos tipos (treemap) · termômetro da gravidade (waffle) ·
    mapa de calor da semana · relógio do dia · fluxo das DREs (sankey) ·
    corrida das DREs (ranking mês a mês) · correnteza dos tipos (stream)
@@ -12655,7 +12693,7 @@ TOPICOS.graficos = [
 ];
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.6 — parte 3
+   EducaSEG+ 4.6 — parte 3
    Release com mapa · Comparativo cronológico de todas as DREs ·
    Reincidência renovada · Verificação renovada
    ===================================================================== */
@@ -12981,7 +13019,7 @@ Object.assign(TOPICOS, { verificacao: [
 ] });
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.6 — parte 4: Proteção renovada
+   EducaSEG+ 4.6 — parte 4: Proteção renovada
    Protocolos · Ameaças · Segurança das escolas · Acompanhamento ·
    Intervenções (com mapa) · Prevenção
    ===================================================================== */
@@ -13291,7 +13329,7 @@ Object.assign(LEGENDAS.intervencoes, { mostra: ['Mapa das intervenções e das e
 Object.assign(LEGENDAS.prevencao, { mostra: ['Plano de prevenção por escola com acompanhamento das ações, comparação dos temas com a DRE e Mato Grosso, campanhas do ano e canais de ajuda.'] });
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.7 — Relatórios: acompanhamento por estudante,
+   EducaSEG+ 4.7 — Relatórios: acompanhamento por estudante,
    sugestões para a escola e projetos e palestras
    ===================================================================== */
 const RLX = { modo: 'intel', alunoK: '', alunoQ: '', iniciais: false, resumo: false, hist: true, escK: '', projDre: '', projMin: 50, projSel: null, doc: null };
@@ -13530,7 +13568,7 @@ function rlxDocProjetos() {
 /* ---------- emissão ---------- */
 function rlxEmitir(D, nome) {
     if (!D) { toast('Escolha o que entra no documento primeiro', 'alerta'); return; }
-    RLX.doc = Object.assign(D, { destAnt: RL.dest, base: 'EDUCASEG-PLUS_' + nome + '_' + D.o.codigo + '_' + hojeArq() });
+    RLX.doc = Object.assign(D, { destAnt: RL.dest, base: 'EducaSEG+_' + nome + '_' + D.o.codigo + '_' + hojeArq() });
     RL.dest = D.o.destinatario;
     escolherFormato('Gerar: ' + D.o.tipo.toLowerCase(), 'rlxBaixar', 'rlx');
 }
@@ -13659,7 +13697,7 @@ abrirPlano = function (k) {
 const _abaRel = ABAS.find(a => a.id === 'relatorio'); if (_abaRel) { _abaRel.t = 'Relatórios'; _abaRel.h = 'Relatórios'; _abaRel.p = 'Relatório de inteligência, acompanhamento por estudante, sugestões para a escola e plano de projetos e palestras, com selo de autenticidade.'; }
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.8 — Meu dia: apresentação de inteligência
+   EducaSEG+ 4.8 — Meu dia: apresentação de inteligência
    Painel em slides animados (panorama, gravidade, mapa, atenção,
    tendência) com modo apresentação em tela cheia e radar de sinais
    ===================================================================== */
@@ -13836,7 +13874,7 @@ rMeuDia = function () { _rMeuDiaMdx(); try { mdxMontar(); } catch (e) { console.
 if (TOPICOS.meudia) { const t = TOPICOS.meudia[0]; t.t = 'Briefing e resumo'; t.s = 'A apresentação de inteligência e os principais números'; t.m = /mdx|md-topo|md-vazio|md-kpis/; }
 
 /* =====================================================================
-   EDUCASEG-PLUS 4.9 — Modo apresentação (SEDUC · DRE · Município)
+   EducaSEG+ 4.9 — Modo apresentação (SEDUC · DRE · Município)
    Deck de slides animado, com selos de acesso restrito, abertura,
    sigilo, análise, recomendações e conclusão
    ===================================================================== */
@@ -14019,7 +14057,7 @@ function apxSlides(D) {
         <div class="apx-con">${CON.map((x, k) => `<div style="--c:${x.c};--an-i:${k}"><span class="ic">${ic(x.i)}</span><div><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div></div>`).join('')}</div>` });
     S.push({ t: 'Encerramento', cls: 'capa enc', h: `<div class="apx-capa"><div class="apx-selo-f">${typeof dxSelo === 'function' ? dxSelo(cod, conectado()) : ''}</div>
         <div class="apx-capa-tx"><small class="k">Encerramento</small><h1>Obrigado.</h1><h2>${esc(D.nome)}</h2><p>Informações de acesso restrito. Não reproduza, fotografe ou compartilhe esta apresentação.</p>
-        <div class="apx-meta"><span>${ic('shield')}Código ${esc(cod)}</span><span>${ic('user')}${esc(idE)}</span><span>${ic('book')}Fonte: Livro de Ocorrências · EDUCASEG-PLUS</span></div>${(() => { const q = typeof dxQR === 'function' && typeof dxLinkVerif === 'function' ? dxQR(dxLinkVerif(cod)) : ''; return q ? `<div class="apx-qr">${q}<span>Verifique a autenticidade</span></div>` : ''; })()}</div></div>` });
+        <div class="apx-meta"><span>${ic('shield')}Código ${esc(cod)}</span><span>${ic('user')}${esc(idE)}</span><span>${ic('book')}Fonte: Livro de Ocorrências · EducaSEG+</span></div>${(() => { const q = typeof dxQR === 'function' && typeof dxLinkVerif === 'function' ? dxQR(dxLinkVerif(cod)) : ''; return q ? `<div class="apx-qr">${q}<span>Verifique a autenticidade</span></div>` : ''; })()}</div></div>` });
     return S;
 }
 
@@ -14034,7 +14072,7 @@ function apxIniciar(i) {
     const marca = `${'RESTRITO · ' + idEmissor() + ' · ' + APX.cod + '   '}`.repeat(4);
     el.innerHTML = `<div class="apx-fundo" aria-hidden="true"><i></i><i></i><i></i><canvas id="apx-part"></canvas></div>
         <div class="apx-dagua" aria-hidden="true">${Array.from({ length: 9 }, () => `<span>${esc(marca)}</span>`).join('')}</div>
-        <header class="apx-topo"><div class="apx-id">${emblema(28, 'apxt')}<span><b>EDUCASEG-PLUS · UNIDE</b>${esc(D.curto)} · ${esc(apxPeriodo())}</span></div><div class="apx-tarja">${ic('shield')}ACESSO RESTRITO</div>
+        <header class="apx-topo"><div class="apx-id">${emblema(28, 'apxt')}<span><b>EducaSEG<span class="mais-tec mb" title="EducaSEG+"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="mb-q" x="1" y="1" width="22" height="22" rx="6"/><path class="mb-p" d="M12 6.5v11M6.5 12h11"/></svg><i>+</i></span> · UNIDE</b>${esc(D.curto)} · ${esc(apxPeriodo())}</span></div><div class="apx-tarja">${ic('shield')}ACESSO RESTRITO</div>
             <div class="apx-bt"><button data-a="sum" title="Sumário (S)">${ic('grid')}</button><button data-a="auto" title="Passagem automática (P)">${ic(APX.auto ? 'pause' : 'play')}</button><button data-a="fs" title="Tela cheia (F)">${ic('expand')}</button><button data-a="sair" title="Sair (Esc)">${ic('x')}</button></div></header>
         <main class="apx-palco">${S.map((s, k) => `<section class="apx-s ${s.cls || ''}" data-i="${k}" aria-hidden="true">${s.h}</section>`).join('')}</main>
         <footer class="apx-rod"><span class="apx-lei">UNIDE · SEDUC-MT · Proibida a reprodução, fotografia ou compartilhamento · Lei 12.527/2011 · LGPD · ECA · Doc. ${esc(APX.cod)}</span><div class="apx-pontos">${S.map((s, k) => `<button data-ir="${k}" title="${esc(s.t)}"></button>`).join('')}</div><span class="apx-cont"></span></footer>
@@ -14126,7 +14164,7 @@ const _renderAbaApx = renderAba;
 renderAba = function () { if (ABA === 'apresentacao') { if (!A) return; rApresentacao(); if (typeof garantirLegenda === 'function') garantirLegenda('apresentacao'); if (typeof organizarTopicos === 'function') organizarTopicos('apresentacao'); return; } _renderAbaApx(); };
 
 /* =====================================================================
-   EDUCASEG-PLUS 5.0 — Modo apresentação 2: mapa satélite, geolocalização,
+   EducaSEG+ 5.0 — Modo apresentação 2: mapa satélite, geolocalização,
    capa com a bandeira de MT, novo fundo cartográfico, plano de ação e
    referências oficiais
    ===================================================================== */
@@ -14358,7 +14396,7 @@ LEGENDAS.apresentacao.mostra = ['Apresentação de 19 slides: capa com a bandeir
 LEGENDAS.apresentacao.fonte.push('Imagens de satélite: Esri World Imagery (exige internet). Coordenadas das escolas: cadastro georreferenciado da rede estadual.');
 
 /* =====================================================================
-   EDUCASEG-PLUS 5.1 — Apresentação interativa: termos, Release, rotas
+   EducaSEG+ 5.1 — Apresentação interativa: termos, Release, rotas
    prováveis, painel de detalhes filtrável e filtro geral
    ===================================================================== */
 Object.assign(APX, { fcrit: '', ftipo: '', reg: [], detR: [], detF: { crit: '', q: '' } });
@@ -14571,7 +14609,7 @@ LEGENDAS.apresentacao.mostra = ['Apresentação de 22 slides: capa com a bandeir
 LEGENDAS.apresentacao.usar.push('Quase tudo é clicável: números, tipos, termos, municípios, escolas, rotas e notícias abrem um painel de registros com filtros por gravidade, tipo e busca. O botão de filtro no topo refaz a apresentação para um período, gravidade ou tipo de ocorrência.');
 
 /* =====================================================================
-   EDUCASEG-PLUS 5.2 — Apresentação: rede de vínculos interativa
+   EducaSEG+ 5.2 — Apresentação: rede de vínculos interativa
    (pessoas codificadas, sem nomes; arrastar, destacar, abrir registros)
    ===================================================================== */
 const APN = { rede: null, sel: null };
@@ -14684,7 +14722,7 @@ apxIniciar = function (i) { _apxIniciarRede(i); try { apxRedeLigar(); } catch (e
 LEGENDAS.apresentacao.mostra = [LEGENDAS.apresentacao.mostra[0].replace('padrões, Release', 'padrões, rede de vínculos (pessoas codificadas, sem nomes), Release').replace('22 slides', '23 slides')];
 
 /* =====================================================================
-   EDUCASEG-PLUS 5.3 — logotipo da UNIDE
+   EducaSEG+ 5.3 — logotipo da UNIDE
    ===================================================================== */
 const LOGO_UNIDE = 'data:image/webp;base64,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';
 const logoUnide = (h, cls) => `<img src="${LOGO_UNIDE}" alt="UNIDE · SEDUC-MT" class="logo-unide ${cls || ''}" style="height:${h}px;width:auto" draggable="false">`;
@@ -14723,7 +14761,7 @@ const _apxIniciarU = apxIniciar;
 apxIniciar = function (i) { _apxIniciarU(i); const id = document.querySelector('#apx .apx-id'); if (id && !id.querySelector('.logo-unide')) { const b = id.querySelector('.apg-bmini'); (b || id.firstChild).insertAdjacentHTML('afterend', logoUnide(38, 'apx-unide')); } };
 
 /* =====================================================================
-   EDUCASEG-PLUS 5.4 — Apresentação: correções dos mapas, rotas animadas,
+   EducaSEG+ 5.4 — Apresentação: correções dos mapas, rotas animadas,
    gravidade com ícones, escolas prioritárias, padrões, rede com
    iniciais e Release em página inteira
    ===================================================================== */
@@ -15140,7 +15178,7 @@ const _apxDetV54 = apxDet;
 apxDet = function (t, r, e) { _apxDetV54(t, r, e); const k = document.querySelector('#apx .apx-det header .k'); if (k) k.textContent = 'Detalhes · sem identificação de pessoas'; };
 
 /* =====================================================================
-   EDUCASEG-PLUS 5.5 — Administração de usuários e acessos
+   EducaSEG+ 5.5 — Administração de usuários e acessos
    perfis editáveis (o que vê e o que faz), escopo territorial (onde vê),
    ajustes individuais, validade, finalidade, termo de sigilo,
    matriz de acesso, ficha de acesso e "ver como" este usuário
@@ -15323,7 +15361,7 @@ try { exportarCSV = window.exportarCSV; exportarProblemas = window.exportarProbl
 
 /* ---------- 4. Termo de responsabilidade e sigilo ---------- */
 const TERMO_TXT = [
-    ['Finalidade', 'Uso as informações do EDUCASEG-PLUS só para proteger estudantes e a segurança das escolas, dentro das atribuições do meu cargo (LGPD, art. 6º, I e III).'],
+    ['Finalidade', 'Uso as informações do EducaSEG+ só para proteger estudantes e a segurança das escolas, dentro das atribuições do meu cargo (LGPD, art. 6º, I e III).'],
     ['Sigilo', 'Mantenho sigilo sobre dados de crianças e adolescentes e não exponho sua identidade, imagem ou vida privada (ECA, arts. 17, 18, 100, parágrafo único, V, e 143; LGPD, art. 14).'],
     ['Não compartilhamento', 'Não repasso telas, relatórios, exportações nem minha senha. Documentos com nomes ficam restritos a quem tem a mesma finalidade.'],
     ['Registro', 'Sei que entradas, consultas sensíveis, exportações e alterações ficam registradas em auditoria com meu e-mail, data e hora.'],
@@ -15928,7 +15966,7 @@ const _gxCorridaV39 = gxCorrida;
 gxCorrida = function () { const el = $('gx-corrida'); if (el && A && A.dres && A.dres.size < 2) { el.innerHTML = `<div class="vazio">${ic('info')}O ranking compara DREs e precisa de ao menos duas no seu alcance.</div>`; return; } return _gxCorridaV39.apply(this, arguments); };
 
 /* =====================================================================
-   EDUCASEG-PLUS 5.6 — Release: rede estadual × rede municipal
+   EducaSEG+ 5.6 — Release: rede estadual × rede municipal
    cada notícia é ligada à rede de ensino do caso (estadual, municipal,
    outra rede ou não identificada), com indícios, confiança e correção manual
    ===================================================================== */
@@ -16130,7 +16168,7 @@ if (typeof LEGENDAS !== 'undefined' && LEGENDAS.release) {
 }
 
 /* =====================================================================
-   EDUCASEG-PLUS 5.7 — ícone do sistema: coruja "Olhar"
+   EducaSEG+ 5.7 — ícone do sistema: coruja "Olhar"
    capelo + dois olhos, branco suave sobre preto, sem cores
    ===================================================================== */
 const COR_ICONE = { fundo: ['#111111', '#000000'], traco: '#E9E7E2' };
@@ -16167,6 +16205,45 @@ mostrarLogin = function (msg) {
 };
 /* ícone também na barra do topo no celular */
 (function () { const t = document.querySelector('.topo-movel .marca-txt'); if (t && !document.querySelector('.topo-movel .tm-coruja')) t.insertAdjacentHTML('beforebegin', `<span class="tm-coruja">${emblemaCoruja(30, 'tmc')}</span>`); })();
+
+/* ---------- "+" em bloco, interativo ----------
+   passa o mouse: o bloco cresce e o "+" gira; clique: abre a busca rápida (dentro do sistema)
+   ou dá um giro (na entrada). O "+" é vazado: assume a cor do fundo onde está. */
+function fundoDe(el) {
+    for (let e = el.parentElement; e; e = e.parentElement) {
+        const c = getComputedStyle(e).backgroundColor;
+        if (c && c !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(c)) return c;
+    }
+    return getComputedStyle(document.body).backgroundColor || '#000';
+}
+const dentroSistema = () => { const lg = $('login'); return !!USUARIO && (!lg || lg.hidden || !lg.offsetParent); };
+function ajustarMais() {
+    document.querySelectorAll('.mais-tec.mb').forEach(m => {
+        m.style.setProperty('--mb-fundo', fundoDe(m));
+        const dentro = dentroSistema();
+        if (!m.dataset.lig) {
+            m.dataset.lig = '1'; m.setAttribute('role', 'button'); m.tabIndex = 0;
+            const vai = e => {
+                e.stopPropagation(); e.preventDefault();
+                m.classList.remove('gira'); void m.offsetWidth; m.classList.add('gira');
+                if (dentroSistema() && typeof abrirPaleta === 'function') setTimeout(() => abrirPaleta(), 220);
+            };
+            m.addEventListener('click', vai);
+            m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') vai(e); });
+            m.addEventListener('animationend', () => m.classList.remove('gira'));
+        }
+        m.title = dentro ? 'Busca rápida (Ctrl+K)' : 'EducaSEG+';
+        m.setAttribute('aria-label', m.title);
+    });
+}
+(function () {
+    const depois = fn => function () { const r = fn.apply(this, arguments); setTimeout(ajustarMais, 60); return r; };
+    aposEntrar = depois(aposEntrar);
+    mostrarLogin = depois(mostrarLogin);
+    if (typeof apxIniciar === 'function') apxIniciar = depois(apxIniciar);
+    try { new MutationObserver(() => setTimeout(ajustarMais, 60)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema', 'class', 'data-theme'] }); } catch (e) { }
+    if (document.readyState !== 'loading') setTimeout(ajustarMais, 300); else document.addEventListener('DOMContentLoaded', () => setTimeout(ajustarMais, 300));
+})();
 
 </script>
 </body>
