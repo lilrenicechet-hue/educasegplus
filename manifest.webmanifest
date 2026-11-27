@@ -10,7 +10,7 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#0b1424",
+  "background_color": "#000000",
   "theme_color": "#0b1424",
   "categories": ["education", "productivity", "government"],
   "launch_handler": { "client_mode": ["focus-existing", "auto"] },

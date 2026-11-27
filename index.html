@@ -3668,6 +3668,44 @@ html.simulando #conteudo, html.simulando .principal { box-shadow: inset 0 0 0 3p
 @media (max-width: 1100px) { .rr-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .rr-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .rr-ic { display: none; } .rr-t { padding: 10px 12px; } .rr-tx b { font-size: 22px; } .rr-regras { grid-template-columns: minmax(0, 1fr); } .rr .card-tit { flex-wrap: wrap; } .rr-limpa { margin-left: 0; } }
 </style>
+<style>
+/* ===== 5.7 ícone coruja · entrada preta e branco suave ===== */
+.lat-emblema svg, .lg4-logo svg { filter: none !important; }
+.lat-emblema svg { box-shadow: 0 0 0 1px rgba(255,255,255,.06); }
+#login.login-v2.login-noite { --lg-fundo: #050505; --lg-painel: #0c0c0d; --lg-campo: #141415; --lg-borda: #232325; --lg-borda2: #313134; --lg-texto: #E9E7E2; --lg-mut: #8d8b86; --lg-azul: #E9E7E2; --lg-azul2: #E9E7E2; }
+#login.login-noite .login-arte { background: radial-gradient(700px 420px at 50% 18%, rgba(233,231,226,.07), transparent 70%), #050505 !important; }
+#login.login-noite .login-arte::before { background-image: linear-gradient(rgba(233,231,226,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(233,231,226,.035) 1px, transparent 1px) !important; }
+#login.login-noite .login-form { background: #0a0a0b !important; border-left-color: #1c1c1e !important; }
+#login.login-noite .login-caixa { background: #101011 !important; border-color: #232325 !important; box-shadow: 0 30px 80px -30px rgba(0,0,0,.9) !important; }
+#login.login-noite .login-caixa h1, #login.login-noite .rot, #login.login-noite .chk-linha label { color: #E9E7E2 !important; }
+#login.login-noite .campo { background: #151516 !important; border-color: #2c2c2f !important; color: #E9E7E2 !important; }
+#login.login-noite .campo:focus { border-color: #8d8b86 !important; box-shadow: 0 0 0 3px rgba(233,231,226,.1) !important; }
+#login.login-noite .campo::placeholder { color: #5f5e5a !important; }
+#login.login-noite .btn-p { background: #E9E7E2 !important; color: #0b0b0c !important; box-shadow: 0 12px 26px -14px rgba(233,231,226,.5) !important; }
+#login.login-noite .btn-p:hover { background: #fff !important; }
+#login.login-noite .btn-s { border-color: #2c2c2f !important; color: #cfcdc8 !important; }
+#login.login-noite input[type="checkbox"] { accent-color: #E9E7E2; }
+#login.login-noite .lg4-logo { width: auto; }
+#login.login-noite .lg4-logo .lg-coruja { width: 150px; height: 150px; display: block; margin: 0 auto -6px; overflow: visible; }
+#login.login-noite .lg-coruja circle:nth-of-type(3), #login.login-noite .lg-coruja circle:nth-of-type(4) { transform-box: fill-box; transform-origin: center; animation: cjPisca 6s ease-in-out infinite; }
+@keyframes cjPisca { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: reduce) { #login.login-noite .lg-coruja circle { animation: none !important; } }
+#login.login-noite .lg3-nome b { color: #E9E7E2 !important; }
+#login.login-noite .lg3-nome b span { background: none !important; -webkit-text-fill-color: #8d8b86; color: #8d8b86 !important; }
+#login.login-noite .lg3-nome small { color: #8d8b86 !important; }
+#login.login-noite .login-mt .uf { fill: rgba(233,231,226,.035) !important; stroke: rgba(233,231,226,.55) !important; }
+#login.login-noite .login-mt .muns { stroke: rgba(233,231,226,.08) !important; }
+#login.login-noite .login-mt .rede line { stroke: rgba(233,231,226,.22) !important; }
+#login.login-noite .login-mt .no circle { fill: #E9E7E2 !important; stroke: #050505 !important; }
+#login.login-noite .login-mt .no .halo { fill: rgba(233,231,226,.16) !important; }
+#login.login-noite .login-mt .varredura path { fill: rgba(233,231,226,.05) !important; }
+#login.login-noite .login-unide b { color: #E9E7E2; } #login.login-noite .login-unide { color: #8d8b86; border-color: #1c1c1e !important; }
+#login.login-noite a, #login.login-noite .lk { color: #cfcdc8; }
+@media (max-width: 860px) { #login.login-noite .lg4-logo .lg-coruja { width: 96px; height: 96px; } }
+</style>
+<style>#login.login-noite .login-unide span { color: #8d8b86; }</style>
+<style>.tm-coruja { display: inline-flex; margin-right: 8px; } .tm-coruja svg { border-radius: 8px; display: block; }</style>
+<style>.topo-movel .marca-txt { white-space: nowrap; } @media (max-width: 420px) { .topo-movel .marca-txt { font-size: 17px; } .tm-coruja { margin-right: 6px; } }</style>
 
 </head>
 <body>
@@ -3734,8 +3772,8 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.6.0+4cf160e8';
-const APP_NOTAS = 'Versão 5.6.0 — Release identifica a rede de cada caso: estadual (Seduc), municipal (prefeituras), outra rede ou não identificada, com indícios, confiança, filtro, correção manual e cruzamento Mídia × Livro só com casos da rede estadual.';
+const APP_VERSAO = '5.7.0+6e2c3910';
+const APP_NOTAS = 'Versão 5.7.0 — novo ícone do sistema: coruja com capelo de formatura e livro, minimalista, em preto com traços brancos e azuis.';
 /* =====================================================================
    EDUCASEG-PLUS — núcleo de dados e análise (sem DOM)
    ===================================================================== */
@@ -16090,6 +16128,45 @@ function docRedeHtml(lista) {
 if (typeof LEGENDAS !== 'undefined' && LEGENDAS.release) {
     LEGENDAS.release.calc = (LEGENDAS.release.calc || []).concat(['Rede de ensino: indícios no texto ("escola estadual", "rede municipal", "creche", "EMEB", "Seduc", "prefeitura"…) e se a escola citada está no cadastro estadual. Notícias da rede municipal ficam fora do cruzamento Mídia × Livro.']);
 }
+
+/* =====================================================================
+   EDUCASEG-PLUS 5.7 — ícone do sistema: coruja "Olhar"
+   capelo + dois olhos, branco suave sobre preto, sem cores
+   ===================================================================== */
+const COR_ICONE = { fundo: ['#111111', '#000000'], traco: '#E9E7E2' };
+function emblemaCoruja(tam, id, fundoTotal, escala) {
+    if (typeof escala !== 'number') escala = 1;
+    id = (id || 'cj') + Math.random().toString(36).slice(2, 6);
+    const sq = 'M32 1c-17.5 0-24.6 1.3-27.7 4.3S1 14.5 1 32s1.3 24.6 4.3 27.7S14.5 63 32 63s24.6-1.3 27.7-4.3S63 49.5 63 32s-1.3-24.6-4.3-27.7S49.5 1 32 1Z';
+    const forma = fundoTotal ? 'M0 0h64v64H0Z' : sq, W = COR_ICONE.traco;
+    const tr = escala === 1 ? '' : ` transform="translate(${32 - 32 * escala} ${32 - 32 * escala}) scale(${escala})"`;
+    return `<svg viewBox="0 0 64 64" width="${tam}" height="${tam}" aria-hidden="true" class="emblema emblema-coruja">
+    <defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${COR_ICONE.fundo[0]}"/><stop offset="1" stop-color="${COR_ICONE.fundo[1]}"/></linearGradient></defs>
+    <path d="${forma}" fill="url(#${id}b)"/>${fundoTotal ? '' : `<path d="${sq}" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1"/>`}
+    ${marcaCoruja(W, tr)}</svg>`;
+}
+/* só o desenho (sem o quadrado preto), para usar grande em fundos escuros */
+function marcaCoruja(cor, tr) {
+    return `<g${tr || ''}><path d="M32 12 52 21 32 30 12 21Z" fill="${cor}"/>
+      <circle cx="24.4" cy="38" r="7.4" fill="none" stroke="${cor}" stroke-width="4.2"/><circle cx="39.6" cy="38" r="7.4" fill="none" stroke="${cor}" stroke-width="4.2"/>
+      <circle cx="24.4" cy="38" r="2.3" fill="${cor}"/><circle cx="39.6" cy="38" r="2.3" fill="${cor}"/>
+      <path d="M30 46.5h4L32 50Z" fill="${cor}"/><path d="M52 21v8.5" stroke="${cor}" stroke-width="2" stroke-linecap="round"/><circle cx="52" cy="31" r="1.7" fill="${cor}"/></g>`;
+}
+emblema = emblemaCoruja;
+if (typeof aplicarEmblema === 'function') aplicarEmblema();
+try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = '#000000'; } catch (e) { }
+
+/* ---------- Página inicial (entrada) no mesmo visual do ícone: preto e branco suave ---------- */
+const _mostrarLoginV41 = mostrarLogin;
+mostrarLogin = function (msg) {
+    _mostrarLoginV41(msg);
+    const l = $('login'); if (!l) return;
+    l.classList.add('login-noite');
+    const lg = l.querySelector('.lg4-logo');
+    if (lg) lg.innerHTML = `<svg viewBox="0 0 64 64" class="lg-coruja" aria-hidden="true">${marcaCoruja(COR_ICONE.traco)}</svg>`;
+};
+/* ícone também na barra do topo no celular */
+(function () { const t = document.querySelector('.topo-movel .marca-txt'); if (t && !document.querySelector('.topo-movel .tm-coruja')) t.insertAdjacentHTML('beforebegin', `<span class="tm-coruja">${emblemaCoruja(30, 'tmc')}</span>`); })();
 
 </script>
 </body>
