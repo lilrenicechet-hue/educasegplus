@@ -3744,6 +3744,12 @@ html.simulando #conteudo, html.simulando .principal { box-shadow: inset 0 0 0 3p
 .lg3-nome b .mais-tec.mb { width: .7em; height: .7em; vertical-align: .32em; }
 .apx-id b .mais-tec.mb { width: .82em; height: .82em; vertical-align: .14em; }
 </style>
+<style>html.menu-recolhido #lateral .marca-unide { display: none !important; } html.menu-recolhido #lateral .lat-marca, html.menu-recolhido #lateral .marca { justify-content: center; } html.menu-recolhido #lateral .tm-coruja { margin: 0; }</style>
+<style>@media (max-width: 640px) { .gx-tr.pq b, .gx-tr.pq span { display: none; } }</style>
+<style>
+.graf-aviso { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 16px; font-size: 13px; font-weight: 600; color: var(--muted); background: color-mix(in srgb, var(--card) 82%, transparent); border-radius: 10px; z-index: 2; pointer-events: none; line-height: 1.45; }
+.graf-aviso svg.i { width: 18px; height: 18px; flex: none; }
+</style>
 
 </head>
 <body>
@@ -3810,8 +3816,8 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.7.4+19a76f61';
-const APP_NOTAS = 'Versão 5.7.4 — "+" em bloco, interativo: cresce e gira ao passar o mouse; no sistema, um clique abre a busca rápida.';
+const APP_VERSAO = '5.7.6+27064822';
+const APP_NOTAS = 'Versão 5.7.6 — gráficos nunca ficam em branco: segundo endereço para a biblioteca, aviso de "sem registros", redesenho ao voltar à aba e ao abrir tópicos.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
    ===================================================================== */
@@ -4051,13 +4057,13 @@ function chaveMes(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).p
 /* ---------- Análise principal ---------- */
 function analisar(regs, opt) {
     opt = Object.assign({ janela: 30, meiaVida: 90 }, opt || {});
-    const hoje = refHoje(regs);
+    const hoje = refHoje(regs), limFut = new Date(+hoje + 2 * 864e5);   // datas além disso são erro de digitação (ficam na Verificação)
     const escolas = new Map(), muns = new Map(), dres = new Map(), tipos = new Map(), meses = new Map(), pessoas = new Map();
     const novoGrupo = (extra) => Object.assign({ n: 0, pontos: 0, crit: { 'CRÍTICO': 0, 'ALTO': 0, 'MÉDIO': 0, 'BAIXO': 0 }, severos: 0, ultima: null, regs: [], tipos: new Map(), r30: 0, r90: 0 }, extra);
     const somar = (g, r, dec) => {
         g.n++; g.pontos += r.peso * dec; g.crit[r.crit]++; g.regs.push(r);
         if (ehSevero(r.tipo)) g.severos++;
-        if (r.dt && (!g.ultima || r.dt > g.ultima)) g.ultima = r.dt;
+        if (r.dt && r.dt <= limFut && (!g.ultima || r.dt > g.ultima)) g.ultima = r.dt;
         g.tipos.set(r.tipo, (g.tipos.get(r.tipo) || 0) + 1);
         if (r.dt) { const d = diasEntre(r.dt, hoje); if (d <= 30) g.r30++; else if (d <= 120) g.r90++; }
     };
@@ -4073,7 +4079,7 @@ function analisar(regs, opt) {
         if (!dres.has(r.dre)) dres.set(r.dre, novoGrupo({ k: r.dre, nome: nomeDre(r.dre), escolas: new Set(), muns: new Set() }));
         const g = dres.get(r.dre); somar(g, r, dec); g.escolas.add(r.escK); g.muns.add(r.mun);
         tipos.set(r.tipo, (tipos.get(r.tipo) || 0) + 1);
-        if (r.dt) { const mk = chaveMes(r.dt); const o = meses.get(mk) || { n: 0, crit: 0 }; o.n++; if (r.crit === 'CRÍTICO') o.crit++; meses.set(mk, o); }
+        if (r.dt && r.dt <= limFut) { const mk = chaveMes(r.dt); const o = meses.get(mk) || { n: 0, crit: 0 }; o.n++; if (r.crit === 'CRÍTICO') o.crit++; meses.set(mk, o); }
         const addP = (nome, papel, tipoP) => {
             const k = chave(nome); if (k.length < 5) return;
             if (!pessoas.has(k)) pessoas.set(k, { k, nome: nome.trim(), agr: 0, vit: 0, regs: [], escolas: new Set(), tipos: new Map(), perfil: new Map(), ultima: null, pontos: 0 });
@@ -4081,7 +4087,7 @@ function analisar(regs, opt) {
             p.tipos.set(r.tipo, (p.tipos.get(r.tipo) || 0) + 1);
             if (tipoP) p.perfil.set(tipoP, (p.perfil.get(tipoP) || 0) + 1);
             if (papel === 'agr') p.pontos += r.peso;
-            if (r.dt && (!p.ultima || r.dt > p.ultima)) p.ultima = r.dt;
+            if (r.dt && r.dt <= limFut && (!p.ultima || r.dt > p.ultima)) p.ultima = r.dt;
         };
         r.agr.forEach((n, i) => addP(n, 'agr', r.tAgr[i]));
         r.vit.forEach((n, i) => addP(n, 'vit', r.tVit[i]));
@@ -4266,6 +4272,9 @@ function gerarDemo() {
     return regs;
 }
 
+/* data válida para ordenar por "mais recente": datas no futuro (erro de digitação) vão para o fim */
+function tdt(r) { return r && r.dt && +r.dt <= Date.now() + 864e5 ? +r.dt : 0; }
+const dataFutura = r => !!(r && r.dt && +r.dt > Date.now() + 864e5);
 
 /* =====================================================================
    EducaSEG+ — análises avançadas: alertas, rotas prováveis, agravamento
@@ -4880,7 +4889,7 @@ function abrirCadeia(i) {
         corpo: linhaTempo(c.regs), pe: `<button class="btn btn-s" onclick="abrirEscola('${esc(c.escola.k)}');fecharModal()">${ic('escola')}Ver escola</button><button class="btn btn-p" data-fechar>Fechar</button>` });
 }
 function linhaTempo(regs, lim) {
-    const rs = regs.slice().sort((a, b) => (b.dt || 0) - (a.dt || 0)).slice(0, lim || 200);
+    const rs = regs.slice().sort((a, b) => tdt(b) - tdt(a)).slice(0, lim || 200);
     return `<div class="tl">${rs.map(r => `<div><div class="bola" style="--c:${corCrit(r.crit)}">${r.crit[0]}</div><div class="txt"><a href="#" onclick="abrirOcorrencia('${esc(r.id)}');return false"><b>${esc(tipoCurto(r.tipo))}</b></a> · ${seloCrit(r.crit)}<div class="met">${fmtDH(r.dt)} · nº ${esc(r.id)} · ${esc(r.esc)}${r.agr.length ? ' · autor(es): ' + esc(r.agr.join(', ')) : ''}</div><div class="peq mut" style="margin-top:3px">${esc(limparRelato(r.resumo).slice(0, 220))}${r.resumo.length > 220 ? '…' : ''}</div></div></div>`).join('')}</div>${regs.length > (lim || 200) ? `<p class="peq mut">Mostrando ${lim || 200} de ${regs.length}.</p>` : ''}`;
 }
 const limparRelato = s => String(s || '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
@@ -5027,7 +5036,7 @@ const csvCampo = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'
 const hojeArq = () => new Date().toISOString().slice(0, 10);
 
 function listaModal(titulo, regs, sub) {
-    const rs = regs.slice().sort((a, b) => (b.dt || 0) - (a.dt || 0));
+    const rs = regs.slice().sort((a, b) => tdt(b) - tdt(a));
     abrirModal({ titulo, sub: (sub ? esc(sub) + ' · ' : '') + fmtN(regs.length) + ' registro(s)', icone: 'book', tam: 'grd',
         corpo: `<div class="tab-wrap" style="max-height:62vh;margin:-6px -8px"><table class="tab"><thead><tr><th>Nº</th><th>Data</th><th>Escola</th><th>Tipo</th><th>Criticidade</th><th>Status</th></tr></thead><tbody>${rs.slice(0, 500).map(r => `<tr class="clic" style="--faixa:${corCrit(r.crit)}" onclick="abrirOcorrencia('${esc(r.id)}')"><td class="mono">${esc(r.id)}</td><td class="num peq">${fmtDH(r.dt)}</td><td class="esc-cel"><b>${esc(r.esc)}</b><span>${esc(nomeMun(r.mun))}</span></td><td class="peq">${esc(tipoCurto(r.tipo))}</td><td>${seloCrit(r.crit)}</td><td>${seloStatus(r.status)}</td></tr>`).join('')}</tbody></table></div>${rs.length > 500 ? `<p class="peq mut">Mostrando 500 de ${fmtN(rs.length)}. Use o Livro de Ocorrências para ver todos.</p>` : ''}`,
         pe: `<button class="btn btn-s" onclick="exportarCSV(LISTA_MODAL,'lista')">${ic('download')}Exportar CSV</button><button class="btn btn-p" data-fechar>Fechar</button>` });
@@ -5055,7 +5064,7 @@ function livroFiltrado() {
     const q = chave(LV.q);
     let rs = REG.filter(r => (!LV.status || (LV.status === 'V' ? /VALIDAD/.test(chave(r.status)) : LV.status === 'P' ? !/VALIDAD/.test(chave(r.status)) : PROB_POR_REG.has(r)))
         && (!q || r.id === LV.q.trim() || chave(r.esc + ' ' + r.agr.join(' ') + ' ' + r.vit.join(' ') + ' ' + r.resumo + ' ' + r.tipo + ' ' + r.munTxt).includes(q)));
-    const o = { dt: (a, b) => (b.dt || 0) - (a.dt || 0), dta: (a, b) => (a.dt || 0) - (b.dt || 0), crit: (a, b) => b.peso - a.peso || (b.dt || 0) - (a.dt || 0) }[LV.ord];
+    const o = { dt: (a, b) => tdt(b) - tdt(a), dta: (a, b) => (a.dt || 0) - (b.dt || 0), crit: (a, b) => b.peso - a.peso || tdt(b) - tdt(a) }[LV.ord];
     return rs.sort(o);
 }
 function tabLivro() {
@@ -5063,7 +5072,7 @@ function tabLivro() {
     LV.pag = Math.min(LV.pag, pags - 1);
     const pg = rs.slice(LV.pag * PP, LV.pag * PP + PP);
     $('lv-tab').innerHTML = `<div class="tab-wrap"><table class="tab"><thead><tr><th>Nº</th><th>Data/hora</th><th>Escola</th><th>Tipo de ocorrência</th><th>Criticidade</th><th>Envolvidos</th><th>Status</th><th></th></tr></thead><tbody>
-        ${pg.map(r => { const pr = PROB_POR_REG.get(r) || []; const prA = pr.filter(p => p.nivel !== 'info'); return `<tr class="clic" style="--faixa:${corCrit(r.crit)}" onclick="abrirOcorrencia('${esc(r.id)}')"><td class="mono">${esc(r.id)}</td><td class="num peq" style="white-space:nowrap">${fmtDH(r.dt)}</td><td class="esc-cel"><b>${esc(r.esc)}</b><span>${esc(nomeMun(r.mun))} · ${esc(nomeDre(r.dre))}</span></td><td class="peq" style="max-width:240px">${esc(tipoCurto(r.tipo))}</td><td>${seloCrit(r.crit)}</td><td class="peq num">${r.agr.length ? r.agr.length + ' autor(es)' : ''}${r.agr.length && r.vit.length ? ' · ' : ''}${r.vit.length ? r.vit.length + ' vítima(s)' : ''}${!r.agr.length && !r.vit.length ? '<span class="mut">—</span>' : ''}</td><td>${seloStatus(r.status)}</td><td>${prA.length ? `<span class="selo" style="--c:var(--ambar)" title="${esc(prA.map(p => p.titulo).join(' · '))}">${ic('alerta')}${prA.length}</span>` : ''}</td></tr>`; }).join('') || `<tr><td colspan="8"><div class="vazio">${ic('search')}Nenhum registro encontrado.</div></td></tr>`}
+        ${pg.map(r => { const pr = PROB_POR_REG.get(r) || []; const prA = pr.filter(p => p.nivel !== 'info'); return `<tr class="clic" style="--faixa:${corCrit(r.crit)}" onclick="abrirOcorrencia('${esc(r.id)}')"><td class="mono">${esc(r.id)}</td><td class="num peq" style="white-space:nowrap">${fmtDH(r.dt)}${dataFutura(r) ? `<br><span class="selo" style="--c:var(--c-crit)" title="Data depois de hoje: provável erro de digitação. Fica fora das análises de período.">data no futuro</span>` : ''}</td><td class="esc-cel"><b>${esc(r.esc)}</b><span>${esc(nomeMun(r.mun))} · ${esc(nomeDre(r.dre))}</span></td><td class="peq" style="max-width:240px">${esc(tipoCurto(r.tipo))}</td><td>${seloCrit(r.crit)}</td><td class="peq num">${r.agr.length ? r.agr.length + ' autor(es)' : ''}${r.agr.length && r.vit.length ? ' · ' : ''}${r.vit.length ? r.vit.length + ' vítima(s)' : ''}${!r.agr.length && !r.vit.length ? '<span class="mut">—</span>' : ''}</td><td>${seloStatus(r.status)}</td><td>${prA.length ? `<span class="selo" style="--c:var(--ambar)" title="${esc(prA.map(p => p.titulo).join(' · '))}">${ic('alerta')}${prA.length}</span>` : ''}</td></tr>`; }).join('') || `<tr><td colspan="8"><div class="vazio">${ic('search')}Nenhum registro encontrado.</div></td></tr>`}
     </tbody></table></div>
     <div class="paginacao"><span>${fmtN(rs.length)} registro(s) · página ${LV.pag + 1} de ${pags}</span><span style="display:flex;gap:6px"><button class="btn btn-s btn-sm" ${LV.pag ? '' : 'disabled'} onclick="LV.pag--;tabLivro()">${ic('chevL')}Anterior</button><button class="btn btn-s btn-sm" ${LV.pag < pags - 1 ? '' : 'disabled'} onclick="LV.pag++;tabLivro()">Próxima${ic('chevR')}</button></span></div>`;
 }
@@ -5270,7 +5279,7 @@ function folhaRelatorio() {
     }
     if (RL.sec.rec2) { const R = recomendacoes(); h += S('Recomendações') + (R.length ? `<ol style="padding-left:18px;margin:0">${R.map(r => `<li style="margin-bottom:5px">${esc(r)}</li>`).join('')}</ol>` : '<p>Sem recomendações para o recorte.</p>') + '</div>'; }
     if (RL.sec.livro) {
-        const cr = REG.filter(r => r.crit === 'CRÍTICO').sort((a, b) => (b.dt || 0) - (a.dt || 0)).slice(0, 40);
+        const cr = REG.filter(r => r.crit === 'CRÍTICO').sort((a, b) => tdt(b) - tdt(a)).slice(0, 40);
         h += S('Anexo: ocorrências críticas mais recentes') + `<table><thead><tr><th>Nº</th><th>Data</th><th>Escola</th><th>Tipo</th><th>Status</th></tr></thead><tbody>${cr.map(r => `<tr><td>${esc(r.id)}</td><td>${fmtD(r.dt)}</td><td>${esc(r.esc)} <span style="color:#64748b">(${esc(nomeMun(r.mun))})</span></td><td>${esc(tipoCurto(r.tipo))}</td><td>${esc(r.status)}</td></tr>`).join('')}</tbody></table><p style="color:#64748b">Nomes de envolvidos omitidos para proteção de crianças e adolescentes.</p></div>`;
     }
     h += `<div class="rel-rodape"><span>EducaSEG+ · Documento ${esc(RL.cls.toLowerCase())}. A divulgação não autorizada sujeita o infrator às sanções da Lei 12.527/2011 e da Lei 13.709/2018.</span><span>Código <span class="cod">${codigo}</span></span></div></div>`;
@@ -5365,7 +5374,7 @@ async function importarArquivo(f) {
         const mesclar = $('imp-mesclar') && $('imp-mesclar').checked && !FONTE.demo;
         let nova = regs;
         if (mesclar) { const m = new Map(BASE.map(r => [r.id, r])); regs.forEach(r => m.set(r.id, r)); nova = [...m.values()]; }
-        BASE = nova.sort((a, b) => (b.dt || 0) - (a.dt || 0));
+        BASE = nova.sort((a, b) => tdt(b) - tdt(a));
         FONTE = { nome: f.name, demo: false, selo: meta.selo, geradoPor: meta.geradoPor, geradoEm: meta.geradoEm };
         const escs = new Set(regs.map(r => r.escK)), escOk = new Set(regs.filter(r => r.ref).map(r => r.escK));
         ULT_IMPORT = { linhas, nome: f.name, tam: f.size, ms: Math.round(performance.now() - t0), n: regs.length, idx, meta, munOk: regs.filter(r => r.munOk).length, escTot: escs.size, escOk: escOk.size, periodo: '' };
@@ -5393,7 +5402,7 @@ async function carregarGuardados() {
         if (!v || !v.linhas) return false;
         const { regs } = linhasParaRegistros(v.linhas.map(l => l.map(c => (c && typeof c === 'object' && !(c instanceof Date)) ? '' : c)));
         if (!regs.length) return false;
-        BASE = regs.sort((a, b) => (b.dt || 0) - (a.dt || 0));
+        BASE = regs.sort((a, b) => tdt(b) - tdt(a));
         FONTE = { nome: v.nome, demo: false, selo: v.meta && v.meta.selo, geradoPor: v.meta && v.meta.geradoPor, geradoEm: v.meta && v.meta.geradoEm };
         return true;
     } catch (e) { return false; }
@@ -5605,7 +5614,7 @@ async function sincronizar(inicial) {
         const linhas = [...m.values()];
         cacheSrv('gravar', { cab, linhas, sync: agora });
         const { regs } = linhasParaRegistros([cab].concat(linhas));
-        BASE = regs.sort((a, b) => (b.dt || 0) - (a.dt || 0));
+        BASE = regs.sort((a, b) => tdt(b) - tdt(a));
         FONTE = { nome: 'Base Google Sheets', demo: false, servidor: true, selo: 'sincronizado ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) };
         preencherFiltros(); aplicar();
         if (!inicial) toast(novas.length ? fmtN(novas.length) + ' registro(s) atualizados' : 'Base já estava atualizada', 'database');
@@ -5718,7 +5727,7 @@ function rPainel() {
     const sev30 = r30.filter(r => ehSevero(r.tipo)).length, sev60 = r60.filter(r => ehSevero(r.tipo)).length;
     const vit = new Set(), agr = new Set(); REG.forEach(r => { r.vit.forEach(x => vit.add(chave(x))); r.agr.forEach(x => agr.add(chave(x))); });
     const valid = REG.filter(r => /VALIDAD/.test(chave(r.status))).length;
-    const dias = (() => { const ts = REG.filter(r => r.dt).map(r => +r.dt); return ts.length ? Math.max(1, diasEntre(new Date(minDe(ts)), h)) : 1; })();
+    const dias = (() => { const ts = REG.map(tdt).filter(Boolean).sort((a, b) => a - b); if (!ts.length) return 1; const ini = ts[Math.floor(ts.length * 0.01)]; return Math.max(1, diasEntre(new Date(ini), h)); })();   // ignora 1% das datas mais antigas (erros de digitação)
     const delta = (a, b) => b ? `<span style="color:${a > b ? 'var(--c-crit)' : 'var(--verde)'}">${a > b ? '▲' : '▼'} ${fmtVar(variacao(a, b))}</span> vs 30 dias anteriores` : 'sem base de comparação';
     $('acoes-painel').innerHTML = `<button class="btn btn-v btn-sm" onclick="abrirPaleta()">${ic('search')}Buscar <kbd style="background:transparent;color:#cbd5e1;border-color:rgba(255,255,255,.25)">Ctrl K</kbd></button>${conectado() ? `<button class="btn btn-v btn-sm" onclick="sincronizar()">${ic('repeat')}Sincronizar</button>` : ''}<button class="btn btn-v btn-sm" onclick="irPara('graficos')">${ic('bar')}Gráficos</button><button class="btn btn-l btn-sm" onclick="irPara('relatorio')">${ic('doc')}Gerar relatório</button>`;
     // comparativo por tipo
@@ -5726,7 +5735,7 @@ function rPainel() {
     const comp = [...new Set([...c30.keys(), ...c60.keys()])].map(t => ({ t, a: c30.get(t) || 0, b: c60.get(t) || 0 })).sort((x, y) => (y.a - y.b) - (x.a - x.b) || y.a - x.a);
     const dresT = [...A.dres.values()].sort((a, b) => b.idx - a.idx);
     const pendD = new Map(); REG.forEach(r => { if (!/VALIDAD/.test(chave(r.status))) pendD.set(r.dre, (pendD.get(r.dre) || 0) + 1); });
-    const crRec = REG.filter(r => r.crit === 'CRÍTICO').slice().sort((a, b) => (b.dt || 0) - (a.dt || 0)).slice(0, 8);
+    const crRec = REG.filter(r => r.crit === 'CRÍTICO').slice().sort((a, b) => tdt(b) - tdt(a)).slice(0, 8);
     const crs = CRIT_ORD.map(c => ({ t: c, v: REG.filter(r => r.crit === c).length, c: corCrit(c), s: fmtP(REG.filter(r => r.crit === c).length, n), on: `filtrarPor('crit','${c}')` }));
     const tps = tiposOrd().slice(0, 8).map(([t, v]) => ({ t: tipoCurto(t), v, c: ehSevero(t) ? 'var(--c-crit)' : 'var(--prim)', s: fmtP(v, n), on: `filtrarPor('tipo',${JSON.stringify(t).replace(/"/g, '&quot;')})` }));
     const top = escolasOrd().slice(0, 8);
@@ -7709,7 +7718,7 @@ rTermos = function () {
     let busca = '';
     if (TR2.q.trim().length >= 3) {
         const q = chave(TR2.q), re = new RegExp('\\b' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-        const rs = REG.filter(r => re.test(kRes(r))).sort((a, b) => (b.dt || 0) - (a.dt || 0));
+        const rs = REG.filter(r => re.test(kRes(r))).sort((a, b) => tdt(b) - tdt(a));
         const porMes = T.meses.map(m => rs.filter(r => r.dt && chaveMes(r.dt) === m).length);
         const escs = new Map(); rs.forEach(r => escs.set(r.escK, (escs.get(r.escK) || 0) + 1));
         window.BUSCA_TR = rs;
@@ -7717,7 +7726,7 @@ rTermos = function () {
             ${rs.length ? `<div class="grade g2" style="align-items:start"><div>${sparkline(porMes, css('--prim'), 70)}<div class="pulso-rod"><span>${T.meses[0] ? MES_ABR[+T.meses[0].slice(5) - 1] + '/' + T.meses[0].slice(2, 4) : ''}</span><span>últimos 12 meses</span></div></div>
             <div class="peq">${pode ? rs.slice(0, 3).map(r => `<p class="tr-ex" onclick="abrirOcorrencia('${esc(r.id)}')"><b>${fmtD(r.dt)} · ${esc(r.esc)}</b><br>${trechoCom(r.resumo, re)}</p>`).join('') : '<p class="mut">Trechos dos relatos disponíveis para Administrador e Inteligência.</p>'}</div></div>` : '<p class="mut">Nenhum relato contém este termo no recorte.</p>'}</div>`;
     }
-    const emerg = T.emerg.slice(0, 12).map(x => { const rs = T.regsDe.get(x.w) || []; const re = new RegExp('\\b' + x.w + '\\b'); const ult = rs.slice().sort((a, b) => (b.dt || 0) - (a.dt || 0))[0]; return Object.assign(x, { ex: ult ? trechoCom(ult.resumo, re) : '', escs: new Set(rs.map(r => r.escK)).size }); });
+    const emerg = T.emerg.slice(0, 12).map(x => { const rs = T.regsDe.get(x.w) || []; const re = new RegExp('\\b' + x.w + '\\b'); const ult = rs.slice().sort((a, b) => tdt(b) - tdt(a))[0]; return Object.assign(x, { ex: ult ? trechoCom(ult.resumo, re) : '', escs: new Set(rs.map(r => r.escK)).size }); });
     const top = T.top.slice(0, 20);
     $('cont-termos').innerHTML = `
     <div class="card card-pad"><div class="busca" style="max-width:640px">${ic('search')}<input class="campo" id="tr2-q" placeholder="Pesquisar uma palavra ou expressão nos relatos (ex.: vape, faca, desafio, pix)" value="${esc(TR2.q)}"></div><p class="dica" style="margin-bottom:0">Mostra quantas vezes aparece por mês, em quantas escolas e os trechos mais recentes.</p></div>
@@ -10658,7 +10667,7 @@ function trPainel() {
     const viz = n.viz.map(e => ({ o: R.nos[e.a === n.i ? e.b : e.a], e })).sort((a, b) => b.e.c - a.e.c), mx = viz.length ? viz[0].e.c : 1;
     const escs = new Set(rs.map(r => r.escK)).size;
     const varr = ant ? Math.round(100 * (rec - ant) / ant) : null;
-    const ult = rs.slice().sort((a, b) => (b.dt || 0) - (a.dt || 0))[0];
+    const ult = rs.slice().sort((a, b) => tdt(b) - tdt(a))[0];
     p.innerHTML = `<div class="tr3-p-cab"><span class="ico" style="--c:${n.cor}">${ic('search')}</span><div><b class="tr3-p-w">${esc(n.w.toLowerCase())}${n.em ? ' <span class="selo" style="--c:var(--c-crit)">em alta</span>' : ''}</b><small>${n.grp ? 'grupo: ' + n.grp.ns.slice(0, 2).map(x => esc(x.w.toLowerCase())).join(' · ') : 'sem grupo'}</small></div><button class="ic-btn" title="Limpar seleção" onclick="TX.sel=null;trPainel();REDE_SIM&&REDE_SIM.acordar(.05)">${ic('x')}</button></div>
         <div class="tr3-p-kpis"><div><b data-contar>${fmtN(rs.length)}</b><small>relatos</small></div><div><b data-contar>${fmtN(escs)}</b><small>escolas</small></div><div><b>${fmtN(rec)}</b><small>em ${J} dias${varr != null ? ` <em style="color:${varr > 10 ? 'var(--c-crit)' : varr < -10 ? 'var(--verde)' : 'var(--muted)'}">${varr > 0 ? '▲' : varr < 0 ? '▼' : '■'}${Math.abs(varr)}%</em>` : ''}</small></div></div>
         ${sparkline(porMes, n.cor, 44)}
@@ -10812,7 +10821,7 @@ function trBuscaRender() {
     }
     const dados = termos.map((q, k) => {
         const re = reTermo(q), idx = []; I.txt.forEach((t, i) => { if (re.test(t)) idx.push(i); });
-        const rs = idx.map(i => REG[i]).sort((a, b) => (b.dt || 0) - (a.dt || 0));
+        const rs = idx.map(i => REG[i]).sort((a, b) => tdt(b) - tdt(a));
         const rec = rs.filter(r => r.dt && diasEntre(r.dt, hoje) <= J && diasEntre(r.dt, hoje) >= 0).length, ant = rs.filter(r => r.dt && diasEntre(r.dt, hoje) > J && diasEntre(r.dt, hoje) <= 2 * J).length;
         return { q, re, idx, rs, rec, ant, porMes: T.meses.map(m => rs.filter(r => r.dt && chaveMes(r.dt) === m).length), escs: new Set(rs.map(r => r.escK)).size, muns: new Set(rs.map(r => r.mun)).size, cor: PAL_REDE[k] };
     });
@@ -10859,7 +10868,7 @@ rTermos = function () {
     const I = termosIndice();
     const J = TR.janela, hoje = A.hoje, pode = podeVerPessoas();
     const radar = T.radar.map(x => { const ant = x.regs.filter(r => r.dt && diasEntre(r.dt, hoje) > J && diasEntre(r.dt, hoje) <= 2 * J).length; const esc_ = new Map(); x.regs.filter(r => r.dt && diasEntre(r.dt, hoje) <= J).forEach(r => esc_.set(r.esc, (esc_.get(r.esc) || 0) + 1)); return Object.assign(x, { ant, var_: ant ? (x.rec - ant) / ant : (x.rec ? 1 : 0), escRec: [...esc_.entries()].sort((a, b) => b[1] - a[1]) }); }).sort((a, b) => b.rec - a.rec || b.regs.length - a.regs.length);
-    const emerg = T.emerg.slice(0, 10).map(x => { const rs = T.regsDe.get(x.w) || []; const re = new RegExp('\\b' + x.w + '\\b'); const ult = rs.slice().sort((a, b) => (b.dt || 0) - (a.dt || 0))[0]; return Object.assign(x, { ex: ult ? trechoCom(ult.resumo, re) : '', escs: new Set(rs.map(r => r.escK)).size }); });
+    const emerg = T.emerg.slice(0, 10).map(x => { const rs = T.regsDe.get(x.w) || []; const re = new RegExp('\\b' + x.w + '\\b'); const ult = rs.slice().sort((a, b) => tdt(b) - tdt(a))[0]; return Object.assign(x, { ex: ult ? trechoCom(ult.resumo, re) : '', escs: new Set(rs.map(r => r.escK)).size }); });
     // perdendo força: aparecia bastante e caiu na janela recente
     const nRec = Math.max(1, T.nRec), nAnt = Math.max(1, T.nAnt);
     const rec = new Map(), ant = new Map();
@@ -11757,7 +11766,7 @@ importarArquivo = async function (arqs) {
         if (mesclar) { const m = new Map(BASE.map(r => [r.id, r])); regs.forEach(r => m.set(r.id, r)); nova = [...m.values()]; }
         progresso('Atualizando os painéis', fmtN(nova.length) + ' registros', .97);
         await pausa();
-        BASE = nova.sort((a, b) => (b.dt || 0) - (a.dt || 0));
+        BASE = nova.sort((a, b) => tdt(b) - tdt(a));
         const meta0 = R.arquivos[0].meta || {};
         FONTE = { nome: lista.length > 1 ? lista.length + ' arquivos importados' : lista[0].name, demo: false, selo: meta0.selo, geradoPor: meta0.geradoPor, geradoEm: meta0.geradoEm };
         const escs = new Set(regs.map(r => r.escK)), escOk = new Set(regs.filter(r => r.ref).map(r => r.escK));
@@ -11844,7 +11853,7 @@ sincronizar = async function (inicial) {
         const linhas = [...m.values()];
         cacheSrv('gravar', { cab, linhas, sync: agora });
         const regs = await registrosDeLinhas([cab].concat(linhas), fr => progresso(null, `Montando a análise · ${fmtN(Math.round(fr * linhas.length))} de ${fmtN(linhas.length)}`, .7 + fr * .28));
-        BASE = regs.sort((a, b) => (b.dt || 0) - (a.dt || 0));
+        BASE = regs.sort((a, b) => tdt(b) - tdt(a));
         FONTE = { nome: 'Base Google Sheets', demo: false, servidor: true, selo: 'sincronizado ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) };
         preencherFiltros(); aplicar();
         if (!inicial) toast(novas.length ? fmtN(novas.length) + ' registro(s) atualizados' : 'Base já estava atualizada', 'database');
@@ -11860,7 +11869,7 @@ carregarGuardados = async function () {
         if (!v || !v.linhas) return false;
         const regs = await registrosDeLinhas(v.linhas.map(l => l.map(c => (c && typeof c === 'object' && !(c instanceof Date)) ? '' : c)));
         if (!regs.length) return false;
-        BASE = regs.sort((a, b) => (b.dt || 0) - (a.dt || 0));
+        BASE = regs.sort((a, b) => tdt(b) - tdt(a));
         FONTE = { nome: v.nome, demo: false, selo: v.meta && v.meta.selo, geradoPor: v.meta && v.meta.geradoPor, geradoEm: v.meta && v.meta.geradoEm };
         return true;
     } catch (e) { return false; }
@@ -12094,7 +12103,7 @@ async function sincronizarReal(inicial) {
         if (!fundoIni || novasN || removidos.length) {
             aviso(SYNC.fundo ? 'Atualizando os painéis…' : 'Montando a análise…', .7);
             const regs = await registrosDeLinhas([cab].concat(linhas), fr => !SYNC.fundo && progresso(null, `Montando a análise · ${fmtN(Math.round(fr * linhas.length))} de ${fmtN(linhas.length)}`, .7 + fr * .28));
-            BASE = regs.sort((a, b) => (b.dt || 0) - (a.dt || 0));
+            BASE = regs.sort((a, b) => tdt(b) - tdt(a));
         }
         FONTE = { nome: 'Base Google Sheets', demo: false, servidor: true, selo: 'sincronizado ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) };
         if (!fundoIni || novasN || removidos.length) { preencherFiltros(); aplicar(); if (SYNC.fundo && ABA && !document.querySelector('#cont-' + ABA + ' input:focus, #cont-' + ABA + ' textarea:focus')) renderAba(); }
@@ -12134,7 +12143,7 @@ entrarServidor = async function () {
         progresso('Abrindo', fmtN(c.linhas.length) + ' registros salvos neste aparelho', null);
         try {
             const regs = await registrosDeLinhas([c.cab].concat(c.linhas), fr => progresso(null, `${fmtN(Math.round(fr * c.linhas.length))} de ${fmtN(c.linhas.length)} registros salvos neste aparelho`, fr));
-            BASE = regs.sort((a, b) => (b.dt || 0) - (a.dt || 0));
+            BASE = regs.sort((a, b) => tdt(b) - tdt(a));
             let quando = ''; try { quando = new Date(c.sync).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { }
             FONTE = { nome: 'Base Google Sheets', demo: false, servidor: true, selo: 'dados salvos ' + quando };
             preencherFiltros(); aplicar();
@@ -12499,7 +12508,7 @@ rTermos = function () {
 function montarDestaque(dest) {
     const T = window.TERMOS, I = termosIndice(), J = TR.janela, hoje = A.hoje, pode = podeVerPessoas();
     // dados de cada lista
-    const alta = T.emerg.slice(0, 16).map(x => { const rs = T.regsDe.get(x.w) || []; const re = new RegExp('\\b' + x.w + '\\b'); const ult = rs.slice().sort((a, b) => (b.dt || 0) - (a.dt || 0))[0]; return { w: x.w, n: x.n, selo: x.novo ? 'novo' : '×' + fmt1(x.cresc), sub: new Set(rs.map(r => r.escK)).size + ' escola(s)', ex: pode && ult ? trechoCom(ult.resumo, re) : '', serie: T.meses.map(m => rs.filter(r => r.dt && chaveMes(r.dt) === m).length), cor: 'var(--c-crit)' }; });
+    const alta = T.emerg.slice(0, 16).map(x => { const rs = T.regsDe.get(x.w) || []; const re = new RegExp('\\b' + x.w + '\\b'); const ult = rs.slice().sort((a, b) => tdt(b) - tdt(a))[0]; return { w: x.w, n: x.n, selo: x.novo ? 'novo' : '×' + fmt1(x.cresc), sub: new Set(rs.map(r => r.escK)).size + ' escola(s)', ex: pode && ult ? trechoCom(ult.resumo, re) : '', serie: T.meses.map(m => rs.filter(r => r.dt && chaveMes(r.dt) === m).length), cor: 'var(--c-crit)' }; });
     const rec = new Map(), ant = new Map(), nRec = Math.max(1, T.nRec), nAnt = Math.max(1, T.nAnt);
     REG.forEach((r, i) => { if (!r.dt) return; const d = diasEntre(r.dt, hoje), emR = d >= 0 && d <= J, emA = d > J && d <= 4 * J; if (!emR && !emA) return; I.sets[i].forEach(w => { if (emR) rec.set(w, (rec.get(w) || 0) + 1); if (emA) ant.set(w, (ant.get(w) || 0) + 1); }); });
     const topSet = new Set(T.top.slice(0, 300).map(x => x[0]));
@@ -12563,7 +12572,7 @@ function gxMosaico() {
     const itens = tt.map(([t, v]) => ({ t, v, sev: ehSevero(t) })); if (outros) itens.push({ t: '__outros', v: outros });
     const W = 1000, H = 420, R = squarify(itens, 0, 0, W, H), mx = maxDe(itens.map(i => i.v), 1);
     el.innerHTML = `<div class="gx-tree">${R.map((r, i) => { const k = .35 + .65 * Math.sqrt(r.v / mx), cor = r.t === '__outros' ? 'var(--muted2)' : r.sev ? `color-mix(in srgb, var(--c-crit) ${Math.round(k * 100)}%, #fff1f2)` : `color-mix(in srgb, var(--prim) ${Math.round(k * 100)}%, #eef2ff)`; const nome = r.t === '__outros' ? 'Outros tipos' : tipoCurto(r.t);
-        return `<button class="gx-tr" style="left:${r.x / W * 100}%;top:${r.y / H * 100}%;width:${r.w / W * 100}%;height:${r.h / H * 100}%;--c:${cor};--an-i:${i}" data-t="${esc(r.t)}" data-dica="<b>${esc(nome)}</b><br>${fmtN(r.v)} registros · ${fmtP(r.v, REG.length)}${r.sev ? '<br><em>tipo sensível</em>' : ''}">${r.w / W * 100 > 7 && r.h / H * 100 > 9 ? `<b>${esc(nome)}</b><span>${fmtN(r.v)}</span>` : ''}</button>`; }).join('')}</div>
+        return `<button class="gx-tr${r.w / W * 100 < 16 || r.h / H * 100 < 20 ? ' pq' : ''}" style="left:${r.x / W * 100}%;top:${r.y / H * 100}%;width:${r.w / W * 100}%;height:${r.h / H * 100}%;--c:${cor};--an-i:${i}" data-t="${esc(r.t)}" data-dica="<b>${esc(nome)}</b><br>${fmtN(r.v)} registros · ${fmtP(r.v, REG.length)}${r.sev ? '<br><em>tipo sensível</em>' : ''}">${r.w / W * 100 > 7 && r.h / H * 100 > 9 ? `<b>${esc(nome)}</b><span>${fmtN(r.v)}</span>` : ''}</button>`; }).join('')}</div>
         <div class="gx-leg"><span><i style="background:var(--c-crit)"></i>Tipo sensível</span><span><i style="background:var(--prim)"></i>Demais tipos</span><span class="mut">Área = quantidade de registros · clique para abrir</span></div>`;
     el.querySelector('.gx-tree').onclick = e => { const b = e.target.closest('.gx-tr'); if (!b) return; const t = b.dataset.t; const top = new Set(tt.map(x => x[0])); listaModal(t === '__outros' ? 'Outros tipos' : tipoCurto(t), REG.filter(r => t === '__outros' ? !top.has(r.tipo) : r.tipo === t)); };
     ligarDicas(el);
@@ -16244,6 +16253,88 @@ function ajustarMais() {
     try { new MutationObserver(() => setTimeout(ajustarMais, 60)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema', 'class', 'data-theme'] }); } catch (e) { }
     if (document.readyState !== 'loading') setTimeout(ajustarMais, 300); else document.addEventListener('DOMContentLoaded', () => setTimeout(ajustarMais, 300));
 })();
+
+/* =====================================================================
+   EducaSEG+ 5.7.6 — gráficos sempre visíveis
+   1) se a biblioteca de gráficos não carregar (rede lenta ou bloqueio do CDN), busca em um
+      segundo endereço e desenha os gráficos que ficaram na fila;
+   2) gráfico sem dados mostra uma mensagem em vez de ficar em branco;
+   3) redesenha ao voltar para a aba/janela, ao abrir um tópico recolhido e ao mudar de tamanho;
+   4) cartões que aparecem com animação ao rolar nunca ficam escondidos.
+   ===================================================================== */
+const GRAF_FILA = new Map();
+let _chartCarregando = null;
+function garantirChart() {
+    if (typeof Chart !== 'undefined') return Promise.resolve(true);
+    if (_chartCarregando) return _chartCarregando;
+    const fontes = ['https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js', 'https://unpkg.com/chart.js@4.4.1/dist/chart.umd.min.js'];
+    _chartCarregando = new Promise(res => {
+        const tenta = i => {
+            if (typeof Chart !== 'undefined') return res(true);
+            if (i >= fontes.length) return res(false);
+            const s = document.createElement('script'); s.src = fontes[i]; s.async = true;
+            s.onload = () => res(typeof Chart !== 'undefined' || tenta(i + 1));
+            s.onerror = () => tenta(i + 1);
+            document.head.appendChild(s);
+        };
+        tenta(0);
+    }).then(ok => { _chartCarregando = null; if (ok) GRAF_FILA.forEach((cfg, id) => { GRAF_FILA.delete(id); if ($(id)) grafico(id, cfg); }); return ok; });
+    return _chartCarregando;
+}
+function grafSemDados(cfg) {
+    try {
+        const ds = (cfg.data && cfg.data.datasets) || [];
+        if (!ds.length) return true;
+        return ds.every(d => !(d.data || []).some(v => v && (typeof v === 'object' ? (v.y || v.x || v.r) : +v)));
+    } catch (e) { return false; }
+}
+function grafAviso(el, txt, ic0) {
+    const pai = el.parentElement; if (!pai) return;
+    let av = pai.querySelector(':scope > .graf-aviso');
+    if (!txt) { if (av) av.remove(); return; }
+    if (getComputedStyle(pai).position === 'static') pai.style.position = 'relative';
+    if (!av) { av = document.createElement('div'); av.className = 'graf-aviso'; pai.appendChild(av); }
+    av.innerHTML = `${ic(ic0 || 'info')}<span>${txt}</span>`;
+}
+const _graficoV42 = grafico;
+grafico = function (id, cfg) {
+    const el = $(id); if (!el) return;
+    if (typeof Chart === 'undefined') {
+        GRAF_FILA.set(id, cfg);
+        grafAviso(el, 'Carregando o gráfico…', 'clock');
+        garantirChart().then(ok => { if (!ok && $(id)) grafAviso($(id), 'Não foi possível carregar a biblioteca de gráficos. Verifique a internet e toque em Sincronizar. A tabela de cada gráfico continua disponível no botão "Tabela".', 'alerta'); });
+        return;
+    }
+    if (document.hidden) { cfg.options = cfg.options || {}; cfg.options.animation = false; }   // aba em segundo plano não anima: desenha direto
+    _graficoV42(id, cfg);
+    grafAviso(el, grafSemDados(cfg) ? (/^ch-md/.test(id) ? 'Nenhum registro neste dia até agora.' : 'Sem registros para mostrar neste recorte. Tente um período maior ou limpe os filtros.') : '');
+    // criado enquanto o cartão estava escondido (tamanho zero): redimensiona quando aparecer
+    setTimeout(() => { const g = graficos[id]; if (g && (!g.width || !g.height) && el.offsetParent) try { g.resize(); } catch (e) { } }, 350);
+};
+function redesenharTudo() {
+    try { Object.values(graficos || {}).forEach(g => { try { if (g.canvas && g.canvas.offsetParent) { g.resize(); g.update('none'); } } catch (e) { } }); } catch (e) { }
+    revelarVisiveis();
+    try { if (typeof MAPA !== 'undefined' && MAPA) MAPA.invalidateSize(); } catch (e) { }
+}
+function revelarVisiveis() {
+    const H = innerHeight;
+    document.querySelectorAll('.an-rev:not(.an-on)').forEach(e => {
+        if (!e.offsetParent) return;
+        const r = e.getBoundingClientRect();
+        if (r.top < H && r.bottom > 0) e.classList.add('an-on');
+    });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(redesenharTudo, 80); });
+window.addEventListener('pageshow', () => setTimeout(redesenharTudo, 80));
+window.addEventListener('focus', () => setTimeout(revelarVisiveis, 80));
+let _revT = null;
+document.addEventListener('scroll', () => { clearTimeout(_revT); _revT = setTimeout(revelarVisiveis, 160); }, true);
+const _renderAbaV42 = renderAba;
+renderAba = function () { const r = _renderAbaV42.apply(this, arguments); setTimeout(revelarVisiveis, 900); setTimeout(revelarVisiveis, 2200); return r; };
+/* ao reabrir um tópico recolhido, todos os gráficos e mapas de dentro se ajustam */
+const _tpRedimV42 = tpRedimensionar;
+tpRedimensionar = function (s) { _tpRedimV42(s); setTimeout(() => { window.dispatchEvent(new Event('resize')); redesenharTudo(); }, 60); };
+if (typeof Chart === 'undefined') garantirChart();
 
 </script>
 </body>
