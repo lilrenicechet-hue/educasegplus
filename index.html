@@ -3750,6 +3750,30 @@ html.simulando #conteudo, html.simulando .principal { box-shadow: inset 0 0 0 3p
 .graf-aviso { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 16px; font-size: 13px; font-weight: 600; color: var(--muted); background: color-mix(in srgb, var(--card) 82%, transparent); border-radius: 10px; z-index: 2; pointer-events: none; line-height: 1.45; }
 .graf-aviso svg.i { width: 18px; height: 18px; flex: none; }
 </style>
+<style>
+/* ===== 5.7.7 entrada: esquerda = coruja, nome e mapa · direita = unidade e acesso ===== */
+#login.login-noite .login-arte { justify-content: center !important; padding-top: clamp(20px, 4vh, 48px) !important; }
+#login.login-noite .login-marca { gap: 10px; }
+#login.login-noite .lg3-nome b { font-size: 46px; letter-spacing: -.035em; }
+#login.login-noite .login-mt { margin-top: 30px !important; width: min(560px, 88%) !important; }
+#login.login-noite .login-form { flex-direction: column; gap: 22px; }
+#login.login-noite .lg-unid { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin: 0; padding: 0; border: 0 !important; width: min(420px, 100%); }
+#login.login-noite .lg-unid img { height: 118px !important; filter: drop-shadow(0 14px 30px rgba(0,0,0,.6)); }
+#login.login-noite .lg-unid b { font-size: 15px; color: #E9E7E2; line-height: 1.35; }
+#login.login-noite .lg-unid span { margin-top: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .18em; color: #8d8b86; }
+@media (max-width: 860px) {
+  #login.login-noite .lg3-nome b { font-size: 34px; }
+  #login.login-noite .login-mt { margin-top: 14px !important; }
+  #login.login-noite .login-form { gap: 14px; padding-top: 18px; }
+  #login.login-noite .lg-unid { flex-direction: row; text-align: left; gap: 14px; }
+  #login.login-noite .lg-unid img { height: 74px !important; }
+  #login.login-noite .lg-unid b { font-size: 14px; }
+}
+</style>
+<style>
+#login.login-noite .login-mt .varredura line, #login.login-noite .login-mt .varredura path[stroke] { stroke: rgba(233,231,226,.35) !important; }
+@media (max-width: 860px) { #login.login-noite .login-mt { width: min(230px, 60%) !important; } #login.login-noite .login-arte { padding-bottom: 18px !important; } }
+</style>
 
 </head>
 <body>
@@ -3816,8 +3840,8 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.7.6+27064822';
-const APP_NOTAS = 'Versão 5.7.6 — gráficos nunca ficam em branco: segundo endereço para a biblioteca, aviso de "sem registros", redesenho ao voltar à aba e ao abrir tópicos.';
+const APP_VERSAO = '5.7.7+eb067405';
+const APP_NOTAS = 'Versão 5.7.7 — entrada: à esquerda coruja, EducaSEG+ e mapa; à direita brasão e nome da UNIDE, SEDUC-MT e o acesso.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
    ===================================================================== */
@@ -14739,7 +14763,7 @@ const logoUnide = (h, cls) => `<img src="${LOGO_UNIDE}" alt="UNIDE · SEDUC-MT" 
 /* menu lateral e login */
 function unideMarca() {
     document.querySelectorAll('.marca-txt').forEach(m => { const p = m.parentElement; if (p && !p.querySelector('.marca-unide')) m.insertAdjacentHTML('afterend', logoUnide(44, 'marca-unide')); });
-    const la = document.querySelector('.login-arte'); if (la && !la.querySelector('.login-unide')) la.insertAdjacentHTML('beforeend', `<div class="login-unide">${logoUnide(150)}<div><b>Unidade de Inteligência de Dados na Educação</b><span>UNIDE · Secretaria de Estado de Educação de Mato Grosso</span></div></div>`);
+    const lf = document.querySelector('#login .login-form'); if (lf && !lf.querySelector('.login-unide')) lf.insertAdjacentHTML('afterbegin', `<div class="login-unide lg-unid">${logoUnide(118)}<div><b>Unidade de Inteligência de Dados na Educação</b><span>SEDUC-MT</span></div></div>`);
 }
 new MutationObserver(() => unideMarca()).observe(document.body, { childList: true, subtree: false });
 unideMarca(); setTimeout(unideMarca, 500);
@@ -16209,6 +16233,8 @@ mostrarLogin = function (msg) {
     _mostrarLoginV41(msg);
     const l = $('login'); if (!l) return;
     l.classList.add('login-noite');
+    const sub = l.querySelector('.lg3-nome small'); if (sub) sub.remove();
+    l.querySelectorAll('.login-arte .login-unide').forEach(x => x.remove());
     const lg = l.querySelector('.lg4-logo');
     if (lg) lg.innerHTML = `<svg viewBox="0 0 64 64" class="lg-coruja" aria-hidden="true">${marcaCoruja(COR_ICONE.traco)}</svg>`;
 };
