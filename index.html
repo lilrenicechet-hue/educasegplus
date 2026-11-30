@@ -3790,6 +3790,53 @@ html.simulando #conteudo, html.simulando .principal { box-shadow: inset 0 0 0 3p
 @media print { .cp-marca { opacity: .09 !important; } }
 </style>
 <style>.dx-capa .cp-heroi > .cp-marca { position: absolute !important; left: auto !important; top: auto !important; right: 44px !important; bottom: 30px !important; width: 190px !important; margin: 0 !important; z-index: 0; } .dx-capa .cp-heroi > .cp-tit, .dx-capa .cp-heroi > .cp-org { position: relative; z-index: 1; }</style>
+<style>
+/* ===== 5.8 Release em abas ===== */
+#cont-release { display: flex; flex-direction: column; gap: 14px; }
+.rx-topo { display: flex; flex-direction: column; gap: 10px; }
+.rx-topo .rl-status { margin: 0; }
+.rx-topo .kpis { margin: 0; }
+.rx-abas { position: sticky; top: 0; z-index: 30; display: flex; gap: 4px; align-items: center; flex-wrap: wrap; padding: 6px; border-radius: 14px; background: var(--card); border: 1px solid var(--borda); box-shadow: 0 10px 24px -18px rgba(15,23,42,.5); }
+.rx-aba { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; font-weight: 700; font-size: 13.5px; color: var(--texto2); transition: background .15s, color .15s; }
+.rx-aba svg.i { width: 16px; height: 16px; color: var(--muted); }
+.rx-aba i { font-style: normal; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--suave2); color: var(--texto2); font-variant-numeric: tabular-nums; }
+.rx-aba i.alerta { background: color-mix(in srgb, var(--c-crit) 14%, transparent); color: var(--c-crit); }
+.rx-aba:hover { background: var(--suave); }
+.rx-aba.on { background: var(--prim); color: #fff; }
+.rx-aba.on svg.i { color: #fff; }
+.rx-aba.on i { background: rgba(255,255,255,.22); color: #fff; }
+.rx-filtro { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--ambar); padding: 0 10px; }
+.rx-filtro svg.i { width: 14px; height: 14px; }
+.rx-pn { display: flex; flex-direction: column; gap: 14px; animation: rxIn .25s ease-out; }
+@keyframes rxIn { from { opacity: 0; transform: translateY(6px); } }
+.rx-pn > .grade, .rx-pn > .card { margin: 0 !important; }
+.grade.rx-g2 { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: stretch; }
+.rx-dl { list-style: none; margin: 0; padding: 4px 8px 10px; }
+.rx-dl li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 10px; border-bottom: 1px solid var(--borda); border-left: 3px solid var(--g); border-radius: 0 8px 8px 0; margin-bottom: 4px; }
+.rx-dl li:last-child { border-bottom: 0; }
+.rx-g { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--g); background: color-mix(in srgb, var(--g) 12%, transparent); padding: 3px 8px; border-radius: 6px; text-align: center; }
+.rx-dt { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.rx-dt a { font-weight: 700; font-size: 13.5px; line-height: 1.35; color: var(--texto); }
+.rx-dt a:hover { color: var(--prim); text-decoration: underline; }
+.rx-dt small { font-size: 11.5px; color: var(--muted); }
+.rx-livro .rl-falta-n { margin-bottom: 8px; }
+.rl-lista.compacta { display: flex !important; flex-direction: column; gap: 0 !important; padding: 0 16px 10px !important; }
+.rl-lista.compacta .rl-not { display: grid; grid-template-columns: 200px minmax(0, 1fr) 260px; gap: 6px 16px; align-items: center; border-radius: 0; border: 0; border-bottom: 1px solid var(--borda); box-shadow: none; padding: 12px 6px 12px 12px; border-left: 3px solid var(--c); min-height: 0; }
+.rl-lista.compacta .rl-not-top { grid-column: 1; grid-row: 1 / 3; }
+.rl-lista.compacta .rl-tit { grid-column: 2; font-size: 13.5px; }
+.rl-lista.compacta .rl-tags { grid-column: 2; }
+.rl-lista.compacta .rl-not-rod { grid-column: 3; grid-row: 1 / 3; flex-direction: column; align-items: flex-start; gap: 4px; border: 0; padding: 0; margin: 0; }
+.rl-lista.compacta .rr-fora { margin-left: 0; }
+@media (max-width: 1100px) { .grade.rx-g2 { grid-template-columns: minmax(0, 1fr); } .rl-lista.compacta .rl-not { grid-template-columns: minmax(0, 1fr); } .rl-lista.compacta .rl-not > * { grid-column: 1 !important; grid-row: auto !important; } }
+@media (max-width: 640px) {
+  .rx-abas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; top: 56px; }
+  .rx-aba { flex: none; padding: 0 11px; height: 38px; font-size: 13px; }
+  .rx-filtro { display: none; }
+  .rx-dl li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .rx-g { justify-self: start; }
+}
+</style>
+<style>.rx-abas { z-index: 1001; } .rx-pn .leaflet-container { z-index: 0; }</style>
 
 </head>
 <body>
@@ -3856,8 +3903,8 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.7.8+3089e377';
-const APP_NOTAS = 'Versão 5.7.8 — coruja do EducaSEG+ nos documentos (selo, rodapé, capa) e nas apresentações (topo, rodapé, capa, encerramento).';
+const APP_VERSAO = '5.8.1+49d9c1b6';
+const APP_NOTAS = 'Versão 5.8.1 — vigia dos gráficos: redesenha na hora os gráficos que ficarem em branco.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
    ===================================================================== */
@@ -7928,6 +7975,9 @@ const _renderAbaV10 = renderAba;
 renderAba = function () { if (A && ABA === 'release') { rRelease(); garantirLegenda('release'); return; } _renderAbaV10(); };
 
 const NWS = { dias: 30, cat: '', mun: '', env: '', q: '', lim: 30, d: null, janela: 0, carregando: false, erro: '' };
+const rlPer = () => NWS.dias === 1 ? '24 horas' : NWS.dias + ' dias';
+const rlUlt = () => NWS.dias === 1 ? 'últimas 24 horas' : 'últimos ' + NWS.dias + ' dias';
+const rlNos = () => NWS.dias === 1 ? 'nas últimas 24 horas' : 'nos últimos ' + NWS.dias + ' dias';
 const rlPrecisa = () => Math.min(365, NWS.dias * 2);
 const NWS_VIOL = ['Arma', 'Ameaça de ataque', 'Violência sexual', 'Morte', 'Violência física'];
 const NWS_COR = { 'Arma': 'var(--c-crit)', 'Ameaça de ataque': 'var(--c-crit)', 'Violência sexual': 'var(--c-crit)', 'Morte': 'var(--c-crit)', 'Violência física': 'var(--c-alto)', 'Drogas': 'var(--c-alto)', 'Saúde mental': 'var(--roxo)', 'Bullying e discriminação': 'var(--roxo)', 'Crime e polícia': 'var(--c-medio)', 'Estrutura e gestão': 'var(--c-baixo)', 'Outros': 'var(--muted)' };
@@ -7980,8 +8030,8 @@ function textoRelease(lista, todas) {
     const ini = new Date(Date.now() - NWS.dias * DIA), viol = lista.filter(rlViol);
     const cont = (arr, f) => { const m = new Map(); arr.forEach(x => f(x).forEach(k => k && m.set(k, (m.get(k) || 0) + 1))); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
     const linhas = [
-        `RELEASE · ESCOLAS DE MATO GROSSO NA MÍDIA`,
-        `Período: ${fmtD(ini)} a ${fmtD(new Date())} (${NWS.dias} dias)${NWS.cat || NWS.mun || NWS.env || NWS.q ? ' · filtros: ' + [NWS.cat, NWS.mun && nomeMun(NWS.mun), NWS.env, NWS.q && '"' + NWS.q + '"'].filter(Boolean).join(', ') : ''}`,
+        (NWS.dias === 1 ? `RELEASE DIÁRIO · ESCOLAS DE MATO GROSSO NA MÍDIA` : `RELEASE · ESCOLAS DE MATO GROSSO NA MÍDIA`),
+        `Período: ${fmtD(ini)} a ${fmtD(new Date())} (${rlPer()})${NWS.cat || NWS.mun || NWS.env || NWS.q ? ' · filtros: ' + [NWS.cat, NWS.mun && nomeMun(NWS.mun), NWS.env, NWS.q && '"' + NWS.q + '"'].filter(Boolean).join(', ') : ''}`,
         `Gerado pelo EducaSEG+ em ${fmtDH(new Date())}`, '',
         `RESUMO`,
         `- ${lista.length} notícia(s) sobre escolas de MT; ${viol.length} sobre casos de violência.`,
@@ -8005,7 +8055,7 @@ function abrirTextoRelease() {
 
 function rRelease() {
     const pode = USUARIO && perm('noticias');
-    $('acoes-release').innerHTML = `<div class="seg" style="background:rgba(255,255,255,.08)" id="rl-dias">${[7, 30, 90, 180].map(d => `<button data-d="${d}" class="${NWS.dias === d ? 'ativo' : ''}" style="${NWS.dias === d ? '' : 'color:#cbd5e1'}">${d} dias</button>`).join('')}</div>
+    $('acoes-release').innerHTML = `<div class="seg" style="background:rgba(255,255,255,.08)" id="rl-dias">${[1, 7, 30, 90, 180].map(d => `<button data-d="${d}" class="${NWS.dias === d ? 'ativo' : ''}" style="${NWS.dias === d ? '' : 'color:#cbd5e1'}" title="${d === 1 ? 'Diário: últimas 24 horas' : 'Últimos ' + d + ' dias'}">${d === 1 ? 'Diário' : d + ' dias'}</button>`).join('')}</div>
         ${API.token && pode ? `<button class="btn btn-v btn-sm" onclick="carregarRelease(true)" ${NWS.carregando ? 'disabled' : ''}>${ic('repeat')}Buscar agora</button>` : ''}
         ${NWS.d ? `<button class="btn btn-v btn-sm" onclick="abrirTextoRelease()">${ic('doc')}Gerar release</button>` : ''}`;
     $('rl-dias').onclick = e => { const b = e.target.closest('button'); if (b) { NWS.dias = +b.dataset.d; NWS.lim = 30; rRelease(); } };
@@ -8027,7 +8077,7 @@ function rRelease() {
     const nProf = todas.filter(n => n.env.includes('Professores')).length, nProfA = ant.filter(n => n.env.includes('Professores')).length;
     const munsC = new Set(todas.map(n => n.munK).filter(Boolean)), fontes = new Set(todas.map(n => n.fonte));
     const kpi = (c, i, t, v, s, vr) => `<div class="kpi" style="--c:${c}"><div class="r">${ic(i)}${t}</div><div class="v">${fmtN(v)} ${vr || ''}</div><div class="s">${s}</div></div>`;
-    const kpis = `<div class="kpis">${kpi('var(--prim)', 'jornal', 'Notícias', todas.length, `nos últimos ${NWS.dias} dias`, varia(todas.length, ant.length))}${kpi('var(--c-crit)', 'alerta', 'Casos de violência', nViol, 'agressão, arma, ameaça, abuso ou morte', varia(nViol, nViolA))}${kpi('var(--roxo)', 'user', 'Com professores', nProf, 'professores como vítimas ou envolvidos', varia(nProf, nProfA))}${kpi('var(--c-baixo)', 'pin', 'Municípios citados', munsC.size, `${fontes.size} veículo(s) de imprensa`)}</div>`;
+    const kpis = `<div class="kpis">${kpi('var(--prim)', 'jornal', 'Notícias', todas.length, `${rlNos()}`, varia(todas.length, ant.length))}${kpi('var(--c-crit)', 'alerta', 'Casos de violência', nViol, 'agressão, arma, ameaça, abuso ou morte', varia(nViol, nViolA))}${kpi('var(--roxo)', 'user', 'Com professores', nProf, 'professores como vítimas ou envolvidos', varia(nProf, nProfA))}${kpi('var(--c-baixo)', 'pin', 'Municípios citados', munsC.size, `${fontes.size} veículo(s) de imprensa`)}</div>`;
 
     const cont = (arr, f) => { const m = new Map(); arr.forEach(x => f(x).forEach(k => k && m.set(k, (m.get(k) || 0) + 1))); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
     const porCat = cont(todas, n => n.cats), porMun = cont(todas, n => [n.munK]).slice(0, 10), porFonte = cont(todas, n => [n.fonte]).slice(0, 8);
@@ -8497,7 +8547,7 @@ function documentoRelease() {
     const semLivro = viol.filter(n => n.munK && !rlRedeFora(n) && !rlLivro(n).length);
     const secoes = [
         { t: 'Síntese', html: `<div class="dx-kpis"><div><small>Notícias</small><b>${fmtN(lista.length)}</b></div><div style="--c:#be123c"><small>Casos de violência</small><b>${fmtN(viol.length)}</b></div><div style="--c:#7c3aed"><small>Com professores</small><b>${fmtN(prof.length)}</b></div><div style="--c:#0f9488"><small>Municípios citados</small><b>${fmtN(new Set(lista.map(n => n.munK).filter(Boolean)).size)}</b></div></div>
-            <ul style="margin:6px 0 0;padding-left:16px"><li>${fmtN(todas.length)} notícias sobre escolas de Mato Grosso nos últimos ${NWS.dias} dias (${pct(todas.length, ant.length)}).</li>
+            <ul style="margin:6px 0 0;padding-left:16px"><li>${fmtN(todas.length)} notícias sobre escolas de Mato Grosso ${rlNos()} (${pct(todas.length, ant.length)}).</li>
             <li>${fmtN(todas.filter(rlViol).length)} tratam de casos de violência (${pct(todas.filter(rlViol).length, ant.filter(rlViol).length)}).</li>
             <li>${fmtN(new Set(todas.map(n => n.fonte)).size)} veículos de imprensa publicaram sobre o tema no período.</li>
             ${semLivro.length ? `<li><b>${semLivro.length}</b> notícia(s) de violência não têm registro correspondente no Livro de Ocorrências no mesmo município (±7 dias).</li>` : ''}
@@ -8511,9 +8561,9 @@ function documentoRelease() {
         { t: 'Nota metodológica', html: `<p>As notícias são coletadas automaticamente no Google Notícias pelo servidor do sistema, a cada 6 horas, com ${NWS.d.consultas || 'várias'} buscas sobre escolas de Mato Grosso. A última coleta foi em ${NWS.d.ultimaColeta ? fmtDH(new Date(NWS.d.ultimaColeta)) : '—'}.</p><p>Assunto, envolvidos e município são identificados por palavras-chave no título e podem conter erros. Cada caso deve ser confirmado na matéria original e, quando for o caso, com a escola e a DRE.</p>` }
     ];
     const codigo = codigoVerificacao('release|' + NWS.dias + '|' + lista.map(n => n.id).join(','));
-    const titulo = 'Release · Escolas de Mato Grosso na mídia';
-    const html = montarDocumento({ tipo: 'Relatório de Release', titulo, subtitulo: `Monitoramento de imprensa · últimos ${NWS.dias} dias (${ini.toLocaleDateString('pt-BR')} a ${new Date().toLocaleDateString('pt-BR')})`, cls: 'DOCUMENTO RESTRITO', codigo, destinatario: NWS.dest || '', secoes,
-        ficha: [['Nº do documento', codigo], ['Período', `${ini.toLocaleDateString('pt-BR')} a ${new Date().toLocaleDateString('pt-BR')} (${NWS.dias} dias)`], ['Filtros', filtros || 'nenhum'], ['Notícias no documento', fmtN(lista.length)], ['Fonte', 'Google Notícias (coleta automática) e Livro de Ocorrências']] });
+    const titulo = (NWS.dias === 1 ? 'Release diário' : 'Release') + ' · Escolas de Mato Grosso na mídia';
+    const html = montarDocumento({ tipo: 'Relatório de Release', titulo, subtitulo: `Monitoramento de imprensa · ${rlUlt()} (${ini.toLocaleDateString('pt-BR')} a ${new Date().toLocaleDateString('pt-BR')})`, cls: 'DOCUMENTO RESTRITO', codigo, destinatario: NWS.dest || '', secoes,
+        ficha: [['Nº do documento', codigo], ['Período', `${ini.toLocaleDateString('pt-BR')} a ${new Date().toLocaleDateString('pt-BR')} (${rlPer()})`], ['Filtros', filtros || 'nenhum'], ['Notícias no documento', fmtN(lista.length)], ['Fonte', 'Google Notícias (coleta automática) e Livro de Ocorrências']] });
     return { html, codigo, titulo, n: lista.length };
 }
 function baixarRelatorioRelease(fmt) {
@@ -8545,9 +8595,9 @@ rRelease = function () {
         const per = todas.filter(n => n.data >= ini), ant = todas.filter(n => n.data >= iniAnt && n.data < ini);
         const fontes = new Set(per.map(n => n.fonte)).size;
         return `<div class="card rl-mon"><div class="rl-mon-cab"><span class="rl-mon-ic">${ic('user')}</span><div style="flex:1;min-width:0"><h3>${esc(r)}</h3><p>Monitorando: ${termos.map(t => `<b>${esc(t)}</b>`).join(' · ')}</p></div>
-            <div class="rl-mon-n"><b>${fmtN(per.length)}</b><small>menções em ${NWS.dias} dias${ant.length ? ` · ${per.length >= ant.length ? '▲' : '▼'} ${Math.abs(Math.round(100 * (per.length - ant.length) / ant.length))}%` : ''}</small></div>
+            <div class="rl-mon-n"><b>${fmtN(per.length)}</b><small>menções em ${rlPer()}${ant.length ? ` · ${per.length >= ant.length ? '▲' : '▼'} ${Math.abs(Math.round(100 * (per.length - ant.length) / ant.length))}%` : ''}</small></div>
             ${per.length ? `<button class="btn btn-s btn-sm" onclick="NWS.cat='${esc(r)}';NWS.lim=30;rRelease();setTimeout(()=>{const l=document.querySelector('#cont-release .rl-lista');if(l)l.scrollIntoView({behavior:'smooth',block:'start'})},50)">Ver todas</button>` : ''}</div>
-            ${per.length ? `<div class="rl-mon-lista">${per.slice(0, 4).map(n => `<a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer"><span class="d">${n.data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span><span class="t">${esc(n.titulo)}<small>${esc(n.fonte)}${n.cats.filter(c => c !== r).length ? ' · ' + esc(n.cats.filter(c => c !== r).join(', ')) : ''}</small></span>${ic('link')}</a>`).join('')}</div><div class="rl-mon-rod mut">${fontes} veículo(s) no período</div>` : `<div class="vazio peq">Nenhuma menção nos últimos ${NWS.dias} dias.</div>`}</div>`;
+            ${per.length ? `<div class="rl-mon-lista">${per.slice(0, 4).map(n => `<a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer"><span class="d">${n.data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span><span class="t">${esc(n.titulo)}<small>${esc(n.fonte)}${n.cats.filter(c => c !== r).length ? ' · ' + esc(n.cats.filter(c => c !== r).join(', ')) : ''}</small></span>${ic('link')}</a>`).join('')}</div><div class="rl-mon-rod mut">${fontes} veículo(s) no período</div>` : `<div class="vazio peq">Nenhuma menção ${rlNos()}.</div>`}</div>`;
     }).join('');
     k.insertAdjacentHTML('afterend', cards);
 };
@@ -8559,7 +8609,7 @@ documentoRelease = function () {
     if (!mons.length) return D;
     const ini = Date.now() - NWS.dias * DIA;
     const html = mons.map(r => { const per = NWS.d.noticias.filter(n => n.cats.includes(r) && n.data >= ini); const termos = NWS.d.monitorados.filter(m => m.rotulo === r).map(m => m.termo).join('; ');
-        return `<p><b>${esc(r)}</b> (termos: ${esc(termos)}): ${per.length} menção(ões) nos últimos ${NWS.dias} dias, em ${new Set(per.map(n => n.fonte)).size} veículo(s).</p>${per.length ? `<table class="t"><thead><tr><th style="width:62px">Data</th><th>Notícia</th><th>Veículo</th></tr></thead><tbody>${per.slice(0, 60).map(n => `<tr><td>${n.data.toLocaleDateString('pt-BR')}</td><td><a href="${esc(n.link)}">${esc(n.titulo)}</a></td><td>${esc(n.fonte)}</td></tr>`).join('')}</tbody></table>` : ''}`; }).join('');
+        return `<p><b>${esc(r)}</b> (termos: ${esc(termos)}): ${per.length} menção(ões) ${rlNos()}, em ${new Set(per.map(n => n.fonte)).size} veículo(s).</p>${per.length ? `<table class="t"><thead><tr><th style="width:62px">Data</th><th>Notícia</th><th>Veículo</th></tr></thead><tbody>${per.slice(0, 60).map(n => `<tr><td>${n.data.toLocaleDateString('pt-BR')}</td><td><a href="${esc(n.link)}">${esc(n.titulo)}</a></td><td>${esc(n.fonte)}</td></tr>`).join('')}</tbody></table>` : ''}`; }).join('');
     // insere como seção 2 (depois da Síntese), refazendo o documento
     const sec = { t: 'Monitoramento institucional', html };
     const m = D.html.match(/<div class="dx-sec"><h2><span>1\.<\/span>Síntese<\/h2>/);
@@ -12771,7 +12821,7 @@ rRelease = function () {
     if (!NWS.d || !NWS.d.noticias) return;
     const alvo = document.querySelector('#cont-release .rl-g1') || document.querySelector('#cont-release .rl-filtros');
     if (!alvo || document.querySelector('#cont-release .rl-mapa')) return;
-    alvo.insertAdjacentHTML('beforebegin', `<div class="card rl-g1 rl-mapa"><div class="card-pad" style="padding-bottom:0"><div class="card-tit" style="margin:0"><div class="ico" style="--c:var(--marca2)">${ic('map')}</div><div><h3>Mapa das notícias</h3><p>Municípios citados pela imprensa nos últimos ${NWS.dias} dias. Clique num município para ver as notícias dele.</p></div>
+    alvo.insertAdjacentHTML('beforebegin', `<div class="card rl-g1 rl-mapa"><div class="card-pad" style="padding-bottom:0"><div class="card-tit" style="margin:0"><div class="ico" style="--c:var(--marca2)">${ic('map')}</div><div><h3>Mapa das notícias</h3><p>Municípios citados pela imprensa ${rlNos()}. Clique num município para ver as notícias dele.</p></div>
         <div class="dir"><div class="seg" id="rlm-modo">${[['todas', 'Todas'], ['viol', 'Violência'], ['livro', 'Imprensa × Livro']].map(([k, t]) => `<button data-m="${k}" class="${RLM.modo === k ? 'ativo' : ''}">${t}</button>`).join('')}</div></div></div></div>
         <div class="rl-mapa-g"><div class="mapa-box" style="height:460px"><div id="mapa-rl" role="application" aria-label="Mapa das notícias por município"></div>
             <div class="mapa-painel mapa-legenda" id="rlm-leg"></div></div><div class="rl-mapa-lista" id="rlm-lista"></div></div></div>`);
@@ -16114,6 +16164,7 @@ function nwsDemo() {
         const tit = t[0].replace('{M}', m).replace('{B}', b);
         out.push({ id: 'demo' + ti + '_' + i, dt: dt.toISOString(), data: dt, titulo: tit + ' (exemplo)', fonte: fontes[(ti + i) % fontes.length], link: '#', mun: m, munK: chave(m), cats: t[1], env: t[2], escola: t[3].replace('{B}', b), consulta: '', rede: '', trecho: '' });
     } });
+    [0, 9, 17, 25, 33, 41].forEach((ix, i) => { const n = out[ix]; if (n) { n.data = new Date(agora - (i * 3 + 1) * 3600e3); n.dt = n.data.toISOString(); } });   // algumas nas últimas 24 h (release diário)
     out.sort((a, b) => b.data - a.data);
     return { demo: true, noticias: out, total: out.length, ultimaColeta: new Date(agora - 2 * 3600e3).toISOString(), consultas: 0, monitorados: [] };
 }
@@ -16399,6 +16450,156 @@ apxSlides = function (D) {
         return s;
     });
 };
+
+/* =====================================================================
+   EducaSEG+ 5.8 — Release reorganizado em abas
+   topo fixo (coleta + números) · Resumo · Notícias · Território · Mídia × Livro · Monitoramento
+   ===================================================================== */
+try { delete TOPICOS.release; } catch (e) { }
+NWS.aba = NWS.aba || 'resumo';
+NWS.vista = NWS.vista || 'cartoes';
+const RX_ABAS = [
+    ['resumo', 'Resumo', 'grid', 'O que importa no período, em uma tela'],
+    ['noticias', 'Notícias', 'jornal', 'Todas as matérias, com busca e filtros'],
+    ['territorio', 'Território', 'map', 'Mapa, municípios e veículos'],
+    ['livro', 'Mídia × Livro', 'book', 'Casos noticiados sem registro no Livro'],
+    ['monit', 'Monitoramento', 'user', 'Nomes e instituições acompanhados']
+];
+const rlFiltroSig = () => [NWS.cat, NWS.mun, NWS.env, NWS.q].join('|');
+const _rReleaseV44 = rRelease;
+rRelease = function () {
+    const sig = rlFiltroSig();
+    if (NWS._sig != null && sig !== NWS._sig && sig !== '|||' && NWS.aba !== 'noticias') NWS.aba = 'noticias';   // clicou num assunto/município: mostra as notícias filtradas
+    NWS._sig = sig;
+    _rReleaseV44.apply(this, arguments);
+    try { rlReorganizar(); } catch (e) { console.error('release', e); }
+};
+function rlAba(k) {
+    NWS.aba = k;
+    document.querySelectorAll('#cont-release .rx-aba').forEach(b => { const on = b.dataset.a === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    document.querySelectorAll('#cont-release .rx-pn').forEach(p => { p.hidden = p.dataset.p !== k; });
+    if (k === 'territorio') setTimeout(() => { try { if (MAPA_RL) { MAPA_RL.invalidateSize(); MAPA_RL.fitBounds([[-18.1, -61.7], [-7.3, -50.2]]); } else desenharMapaRelease(); } catch (e) { } }, 40);
+    setTimeout(() => { try { redesenharTudo(); } catch (e) { } }, 60);
+    const ab = document.querySelector('#cont-release .rx-abas'); if (ab && ab.getBoundingClientRect().top < 0) ab.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+function rlVista(v) { NWS.vista = v; const l = document.querySelector('#cont-release .rl-lista'); if (l) l.classList.toggle('compacta', v === 'lista'); document.querySelectorAll('#rx-vista button').forEach(b => b.classList.toggle('ativo', b.dataset.v === v)); }
+function rlReorganizar() {
+    const C = $('cont-release'); if (!C || !NWS.d || !NWS.d.noticias) return;
+    const q = s => C.querySelector(s);
+    const st = q('.rl-status'), kp = q(':scope > .kpis'); if (!st || !kp || q('.rx-abas')) return;
+    const demo = q('.rr-demo'), rede = q('#rl-rede'), g1 = q('#rl-g1'), g2 = q('#rl-g2'), mapa = q('.rl-mapa'), filt = q('.rl-filtros');
+    const listaCard = [...C.querySelectorAll(':scope > .card')].find(c => c.querySelector('.rl-lista'));
+    const mons = [...C.querySelectorAll(':scope > .rl-mon')];
+    const [cTempo, cAssun] = g1 ? [...g1.children] : [];
+    const [cMun, cVeic, cLivro] = g2 ? [...g2.children] : [];
+    // números para as abas
+    const ini = new Date(Date.now() - NWS.dias * DIA);
+    const per = NWS.d.noticias.filter(n => n.data >= ini && (!NWS.rede || redeDe(n).k === NWS.rede));
+    const nLista = (() => { const m = listaCard && (listaCard.querySelector('.card-tit p') || {}).textContent; const r = m && m.match(/^(\d+)/); return r ? +r[1] : per.length; })();
+    const semLivro = per.filter(n => rlViol(n) && n.munK && !rlRedeFora(n) && !rlLivro(n).length).length;
+    const filtroOn = rlFiltroSig() !== '|||';
+    const cont = { resumo: '', noticias: nLista, territorio: new Set(per.filter(n => n.munK).map(n => n.munK)).size, livro: semLivro, monit: mons.length };
+    const abas = RX_ABAS.filter(a => a[0] !== 'monit' || mons.length);
+    if (!abas.some(a => a[0] === NWS.aba)) NWS.aba = 'resumo';
+    // destaques: as mais graves e recentes
+    const peso = n => ({ critico: 3, alto: 2 }[rlGrav(n)] || 1);
+    const dest = per.slice().sort((a, b) => peso(b) - peso(a) || b.data - a.data).slice(0, 6);
+    const grTxt = { critico: ['Grave', 'var(--c-crit)'], alto: ['Atenção', 'var(--c-alto)'] };
+    const destHtml = `<div class="card rx-dest"><div class="card-pad" style="padding-bottom:4px"><div class="card-tit" style="margin:0"><div class="ico" style="--c:var(--c-crit)">${ic('alerta')}</div><div><h3>Destaques do período</h3><p>As matérias mais graves ${rlNos()}, das mais sérias para as mais leves</p></div><div class="dir"><button class="btn btn-s btn-sm" onclick="rlAba('noticias')">Ver todas →</button></div></div></div>
+        ${dest.length ? `<ol class="rx-dl">${dest.map(n => { const g = grTxt[rlGrav(n)], r = redeDe(n), c = REDE_CAT[r.k]; return `<li style="--g:${g ? g[1] : 'var(--prim)'}">
+            <span class="rx-g">${g ? g[0] : 'Info'}</span>
+            <div class="rx-dt"><a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a>
+            <small>${esc(n.fonte || '')} · ${n.data.toLocaleDateString('pt-BR')} ${n.data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}${n.mun ? ' · ' + esc(n.mun) : ''}</small></div>
+            <button class="rl-rede" style="--c:${c.c}" onclick="rlRedeAbrir('${esc(n.id)}')">${ic(c.ico)}${c.t}</button></li>`; }).join('')}</ol>` : `<div class="vazio peq">${ic('info')}Nenhuma notícia ${rlNos()}.</div>`}</div>`;
+    // monta
+    const topo = document.createElement('div'); topo.className = 'rx-topo';
+    st.classList.add('rx-status'); topo.append(st, kp);
+    const barra = document.createElement('div'); barra.className = 'rx-abas'; barra.setAttribute('role', 'tablist');
+    barra.innerHTML = abas.map(([k, t, i, d]) => `<button class="rx-aba ${NWS.aba === k ? 'on' : ''}" data-a="${k}" role="tab" aria-selected="${NWS.aba === k}" title="${d}">${ic(i)}<span>${t}</span>${cont[k] !== '' ? `<i class="${k === 'livro' && cont[k] ? 'alerta' : ''}">${fmtN(cont[k])}</i>` : ''}</button>`).join('')
+        + (filtroOn || NWS.rede ? `<span class="rx-filtro">${ic('filter')}Filtros ativos<button class="lk" onclick="NWS.cat='';NWS.mun='';NWS.env='';NWS.q='';NWS.rede='';rRelease()">limpar</button></span>` : '');
+    barra.onclick = e => { const b = e.target.closest('.rx-aba'); if (b) rlAba(b.dataset.a); };
+    const pn = (k, ...els) => { const d = document.createElement('div'); d.className = 'rx-pn'; d.dataset.p = k; d.setAttribute('role', 'tabpanel'); d.hidden = NWS.aba !== k; els.filter(Boolean).forEach(e => d.append(e)); return d; };
+    const grade = (cls, ...els) => { const d = document.createElement('div'); d.className = 'grade ' + cls; els.filter(Boolean).forEach(e => { e.classList.remove('an-rev'); d.append(e); }); return d; };
+    const frag = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+    // Resumo
+    const pResumo = pn('resumo', grade('rx-g2', frag(destHtml), cAssun), rede, cTempo);
+    // Notícias
+    if (listaCard) {
+        const tit = listaCard.querySelector('.card-tit');
+        if (tit && !tit.querySelector('#rx-vista')) tit.insertAdjacentHTML('beforeend', `<div class="dir"><div class="seg" id="rx-vista"><button data-v="cartoes" class="${NWS.vista === 'cartoes' ? 'ativo' : ''}" onclick="rlVista('cartoes')">${ic('grid')}Cartões</button><button data-v="lista" class="${NWS.vista === 'lista' ? 'ativo' : ''}" onclick="rlVista('lista')">${ic('menu')}Lista</button></div></div>`);
+        listaCard.classList.remove('an-rev');
+    }
+    const pNot = pn('noticias', filt, listaCard);
+    // Território
+    const pTer = pn('territorio', mapa, grade('rx-g2', cMun, cVeic));
+    // Mídia × Livro
+    if (cLivro) { cLivro.classList.add('rx-livro'); const p = cLivro.querySelector('.card-tit p'); if (p) p.textContent = 'Notícias de violência da rede estadual (ou sem rede identificada) sem nenhum registro no Livro no mesmo município, de 7 dias antes a 7 dias depois da matéria. Pode indicar subnotificação.'; }
+    const pLiv = pn('livro', cLivro);
+    const pMon = mons.length ? pn('monit', grade('rx-g2', ...mons)) : null;
+    // o que sobrar (cartões novos de outras versões) vai para o Resumo
+    [...C.children].forEach(el => { if (el !== demo && el.tagName !== 'SCRIPT') pResumo.append(el); });
+    C.innerHTML = '';
+    C.append(topo); if (demo) C.append(demo);
+    C.append(barra, pResumo, pNot, pTer, pLiv); if (pMon) C.append(pMon);
+    [g1, g2].forEach(g => g && !g.children.length && g.remove());
+    rlVista(NWS.vista);
+    C.querySelectorAll('.an-rev').forEach(e => e.classList.add('an-on'));
+    if (NWS.aba === 'territorio') rlAba('territorio');
+}
+
+/* =====================================================================
+   EducaSEG+ 5.8.1 — vigia dos gráficos
+   Um gráfico pode ficar em branco quando a janela muda de tamanho, de zoom ou volta do segundo plano
+   (o navegador apaga a tela do gráfico e o redesenho animado não chega a acontecer).
+   O vigia confere os gráficos visíveis e redesenha na hora, sem animação, os que estiverem vazios.
+   ===================================================================== */
+const GRAF_CFG = {};
+const _graficoV45 = grafico;
+grafico = function (id, cfg) { GRAF_CFG[id] = cfg; return _graficoV45(id, cfg); };
+function canvasVazio(c) {
+    try {
+        if (!c.width || !c.height) return true;
+        const x = c.getContext('2d'), w = c.width, h = c.height, passo = Math.max(1, Math.floor(Math.min(w, h) / 24));
+        const d = x.getImageData(0, 0, w, h).data;
+        for (let yy = 0; yy < h; yy += passo) for (let xx = 0; xx < w; xx += passo) if (d[(yy * w + xx) * 4 + 3] > 8) return false;
+        return true;
+    } catch (e) { return false; }
+}
+function vigiarGraficos() {
+    if (document.hidden || typeof Chart === 'undefined') return;
+    const H = innerHeight;
+    document.querySelectorAll('.aba:not([hidden]) canvas[id], #apx canvas[id]').forEach(c => {
+        const r = c.getBoundingClientRect();
+        if (!c.offsetParent || r.bottom < -50 || r.top > H + 50 || r.width < 20) return;
+        let g = graficos[c.id];
+        if (g && g.canvas !== c) g = null;                  // gráfico preso a um elemento antigo
+        if (g && !g._animando && !canvasVazio(c)) return;
+        if (g && g._animando && Date.now() - g._animando < 1500) return;
+        try {
+            if (g) { g.resize(); g.update('none'); g.draw(); }
+            if ((!g || canvasVazio(c)) && GRAF_CFG[c.id]) {   // ainda vazio: recria sem animação
+                const cfg = GRAF_CFG[c.id]; cfg.options = cfg.options || {}; cfg.options.animation = false;
+                _graficoV45(c.id, cfg);
+            }
+        } catch (e) { }
+    });
+}
+/* marca o período de animação para não "corrigir" um gráfico que ainda está crescendo */
+if (typeof Chart !== 'undefined') try {
+    Chart.register({ id: 'vigiaAnim', beforeRender(ch) { if (!ch._animIni) { ch._animIni = 1; ch._animando = Date.now(); } }, afterRender(ch) { ch._animando = 0; } });
+    // redimensionar nunca anima (o navegador apaga a tela e redesenha na hora)
+    Chart.defaults.transitions = Chart.defaults.transitions || {};
+    Chart.defaults.transitions.resize = { animation: { duration: 0 } };
+} catch (e) { }
+let _vgT = null;
+const vigiarLogo = (ms) => { clearTimeout(_vgT); _vgT = setTimeout(vigiarGraficos, ms || 250); };
+['resize', 'focus', 'pageshow'].forEach(ev => window.addEventListener(ev, () => vigiarLogo(400)));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) vigiarLogo(300); });
+document.addEventListener('scroll', () => vigiarLogo(350), true);
+try { matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => vigiarLogo(400)); } catch (e) { }
+setInterval(vigiarGraficos, 2500);
+const _renderAbaV45 = renderAba;
+renderAba = function () { const r = _renderAbaV45.apply(this, arguments); vigiarLogo(1600); return r; };
 
 </script>
 </body>
