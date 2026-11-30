@@ -15,6 +15,7 @@
 <title>EducaSEG+</title>
 <meta name="theme-color" content="#0f172a">
 <script>try { var t = localStorage.getItem('esp_tema'); if (t === 'escuro') document.documentElement.setAttribute('data-theme', 'dark'); else if (t === 'claro') document.documentElement.setAttribute('data-theme', 'light'); if (localStorage.getItem('esp_menu') === 'recolhido') document.documentElement.classList.add('menu-recolhido'); } catch (e) {}</script>
+<script>try { if (window.matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)').matches && localStorage.getItem('esp_menu2') !== 'fixo') document.documentElement.classList.add('menu-auto'); } catch (e) { }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -3906,6 +3907,29 @@ html.simulando #conteudo, html.simulando .principal { box-shadow: inset 0 0 0 3p
 #cont-vigia .rx-aba i.alerta { background: var(--c-crit); color: #fff; }
 </style>
 <style>.fa-num { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; } .fa-num div { display: grid; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--borda); } .fa-num b { font-size: 22px; } .fa-num small { color: var(--muted); font-size: 11.5px; }</style>
+<style>
+/* 5.10 menu lateral automático */
+#lat-gatilho { display: none; }
+@media (min-width: 901px) {
+  html.menu-auto #lateral { position: fixed; inset: 0 auto 0 0; width: 258px !important; transform: translateX(-100%); transition: transform .26s cubic-bezier(.2,.8,.2,1), box-shadow .26s; box-shadow: none; z-index: 1200; }
+  html.menu-auto.lat-on #lateral { transform: none; box-shadow: 18px 0 48px -12px rgba(2,6,23,.55); }
+  html.menu-auto .lat-btn span, html.menu-auto .lat-grupo, html.menu-auto .marca-txt, html.menu-auto .lat-quem { display: initial; }
+  html.menu-auto .lat-btn .bolha { display: flex; }
+  html.menu-auto #lateral .marca-unide { display: initial !important; }
+  html.menu-auto .lat-rodape { flex-direction: row; }
+  html.menu-auto .lat-acoes { flex-direction: row; }
+  html.menu-auto #lat-gatilho { display: block; position: fixed; left: 0; top: 0; bottom: 0; width: 12px; z-index: 1199; cursor: e-resize; }
+  html.menu-auto #lat-gatilho::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--prim) 55%, transparent) 30%, color-mix(in srgb, var(--prim) 55%, transparent) 70%, transparent); opacity: .35; transition: opacity .2s, width .2s; }
+  html.menu-auto #lat-gatilho:hover::before { opacity: 1; width: 4px; }
+  html.menu-auto #lat-gatilho .lg-alca { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 16px; height: 52px; border-radius: 0 10px 10px 0; background: var(--side); color: #cbd5e1; display: grid; place-items: center; box-shadow: 2px 0 10px rgba(2,6,23,.25); opacity: .8; transition: opacity .2s, width .2s; }
+  html.menu-auto #lat-gatilho .lg-alca svg { width: 13px; height: 13px; }
+  html.menu-auto #lat-gatilho:hover .lg-alca { opacity: 1; width: 20px; }
+  html.menu-auto.lat-on #lat-gatilho { pointer-events: none; }
+  html.menu-auto.lat-on #lat-gatilho .lg-alca { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html.menu-auto #lateral { transition: none; } }
+</style>
+<style>@media (min-width: 901px) { html.menu-auto.lat-bloq #lat-gatilho { display: none; } }</style>
 
 </head>
 <body>
@@ -3972,8 +3996,8 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.9.0b6b3894a';
-const APP_NOTAS = 'Versão 5.9.0 — nova página Vigia Mais MT: câmeras, patrimônio, solicitações e mapa, com importação da planilha de controle (sem IP, portas, usuários ou senhas).';
+const APP_VERSAO = '5.10.03fa2ed9d';
+const APP_NOTAS = 'Versão 5.10.0 — menu lateral automático no computador: aparece ao encostar o mouse na borda esquerda e some ao sair; o alfinete no rodapé do menu fixa ou solta.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
    ===================================================================== */
@@ -17116,6 +17140,67 @@ const _sairVerComoV46 = typeof sairVerComo === 'function' ? sairVerComo : null;
 const _verComoV46 = typeof verComo === 'function' ? verComo : null;
 if (_verComoV46) verComo = function (u) { VG._calc = null; return _verComoV46.apply(this, arguments); };
 if (_sairVerComoV46) sairVerComo = function () { VG._calc = null; return _sairVerComoV46.apply(this, arguments); };
+
+/* =====================================================================
+   EducaSEG+ 5.10 — menu lateral automático (computador)
+   o menu fica escondido e aparece quando o mouse encosta na borda esquerda da tela;
+   some sozinho quando o mouse sai dele. O botão do rodapé do menu fixa ou solta o menu.
+   Em celular e tablet (sem mouse) nada muda.
+   ===================================================================== */
+ICONES.fixar = '<path d="M12 17v5"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3Z"/>';
+ICONES.soltar = '<path d="M12 17v5"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3Z"/><path d="M3 3l18 18"/>';
+const MENU_AUTO = {
+    mq: window.matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)'),
+    t: 0,
+    ligado() { return document.documentElement.classList.contains('menu-auto'); },
+    pode() { return this.mq.matches && (function () { try { return localStorage.getItem('esp_menu2') !== 'fixo'; } catch (e) { return true; } })(); },
+    bloqueado() { return ['modal', 'gaveta', 'paleta'].some(i => { const e = $(i); return e && !e.hidden; }) || ($('login') && !$('login').hidden); },
+    sincBloqueio() { const b = this.bloqueado(); document.documentElement.classList.toggle('lat-bloq', b); if (b) { clearTimeout(this.t); document.documentElement.classList.remove('lat-on'); } },
+    mostrar() { clearTimeout(this.t); if (!this.ligado() || this.bloqueado()) return; this.t = setTimeout(() => document.documentElement.classList.add('lat-on'), 60); },
+    esconder(ja) { clearTimeout(this.t); if (!this.ligado()) return; const f = () => { if (document.querySelector('#lateral:hover')) return; document.documentElement.classList.remove('lat-on'); }; if (ja) f(); else this.t = setTimeout(f, 380); },
+    aplicar() {
+        const h = document.documentElement, antes = this.ligado(), auto = this.pode();
+        h.classList.toggle('menu-auto', auto);
+        if (auto) h.classList.remove('menu-recolhido'); else { h.classList.remove('lat-on'); try { if (localStorage.getItem('esp_menu') === 'recolhido' && this.mq.matches) h.classList.add('menu-recolhido'); } catch (e) { } }
+        const b = $('btn-recolher');
+        if (b) { const t = auto ? 'Fixar o menu aberto' : 'Esconder o menu automaticamente'; b.title = t; b.setAttribute('aria-label', t); b.innerHTML = ic(auto ? 'fixar' : 'soltar'); }
+        if (antes !== auto) setTimeout(() => { try { if (typeof MAPA !== 'undefined' && MAPA) MAPA.invalidateSize(); } catch (e) { } try { redesenharTudo(); } catch (e) { } window.dispatchEvent(new Event('resize')); }, 320);
+    },
+    alternar() {
+        const fixo = this.ligado();
+        try { localStorage.setItem('esp_menu2', fixo ? 'fixo' : 'auto'); localStorage.setItem('esp_menu', ''); } catch (e) { }
+        this.aplicar();
+        if (fixo) toast('Menu fixado. Clique no alfinete para ele voltar a se esconder sozinho.', 'fixar');
+        else { toast('Menu automático: encoste o mouse na borda esquerda para abrir.', 'soltar'); this.esconder(); }
+    },
+    iniciar() {
+        const lat = $('lateral'); if (!lat || $('lat-gatilho')) return;
+        const g = document.createElement('div'); g.id = 'lat-gatilho'; g.setAttribute('aria-hidden', 'true');
+        g.innerHTML = `<span class="lg-alca">${ic('chevR')}</span>`;
+        lat.parentNode.insertBefore(g, lat);
+        g.addEventListener('mouseenter', () => this.mostrar());
+        g.addEventListener('click', () => { clearTimeout(this.t); if (!this.bloqueado()) document.documentElement.classList.add('lat-on'); });
+        const mo = new MutationObserver(() => this.sincBloqueio());
+        ['modal', 'gaveta', 'paleta', 'login'].forEach(i => { const e = $(i); if (e) mo.observe(e, { attributes: true, attributeFilter: ['hidden'] }); });
+        this.sincBloqueio();
+        lat.addEventListener('mouseenter', () => { if (this.ligado() && !this.bloqueado()) { clearTimeout(this.t); document.documentElement.classList.add('lat-on'); } });
+        lat.addEventListener('mouseleave', () => this.esconder());
+        // encostou na borda esquerda (mesmo com algo por cima do gatilho)
+        document.addEventListener('mousemove', e => { if (e.clientX <= 3 && this.ligado() && !document.documentElement.classList.contains('lat-on')) this.mostrar(); }, { passive: true });
+        document.addEventListener('mouseleave', () => this.esconder());
+        // teclado: Tab para dentro do menu abre; sair do menu fecha
+        lat.addEventListener('focusin', () => { if (this.ligado() && lat.matches(':focus-within') && document.querySelector('#lateral :focus-visible')) document.documentElement.classList.add('lat-on'); });
+        lat.addEventListener('focusout', () => setTimeout(() => { if (!lat.contains(document.activeElement)) this.esconder(); }, 10));
+        // escolheu uma página: fecha logo, para mostrar a página inteira
+        lat.addEventListener('click', e => { if (this.ligado() && e.target.closest('.lat-btn')) setTimeout(() => this.esconder(true), 150); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.documentElement.classList.contains('lat-on')) this.esconder(true); });
+        const b = $('btn-recolher'); if (b) b.addEventListener('click', e => { e.stopImmediatePropagation(); e.preventDefault(); this.alternar(); }, true);
+        const f = () => this.aplicar(); this.mq.addEventListener ? this.mq.addEventListener('change', f) : this.mq.addListener(f);
+        this.aplicar();
+    }
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => MENU_AUTO.iniciar()); else MENU_AUTO.iniciar();
+setTimeout(() => MENU_AUTO.iniciar(), 0);
 
 </script>
 </body>
