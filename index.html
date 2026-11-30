@@ -4072,6 +4072,11 @@ section.tp:nth-of-type(5n) { --tpc: #db2777; }
 .login-caixa .mn-link { margin-top: 6px; }
 </style>
 <style>#login .mn-link { color: #cbd5e1; } #login .mn-link:hover { color: #fff; }</style>
+<style>
+.apx-donut.vg-donut-s .vg-n { font-size: 34px; dominant-baseline: middle; letter-spacing: -.02em; }
+.apx-donut.vg-donut-s .vg-l { font-size: 12.5px; dominant-baseline: middle; }
+.apx-donut.vg-donut-s .trilha, .apx-donut.vg-donut-s .arc { stroke-width: 22; }
+</style>
 
 </head>
 <body>
@@ -4138,7 +4143,7 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.13.191e640f2';
+const APP_VERSAO = '5.13.34084319b';
 const APP_NOTAS = 'Versão 5.13.1 — Manual de Utilização (PDF) para abrir ou baixar dentro do sistema.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
@@ -17677,8 +17682,8 @@ function vgApresentar(sc, i) {
 }
 function vgDonutSvg(st, tot, centro, sub) {
     const R = 80, C = 2 * Math.PI * R; let acc = 0; tot = tot || 1;
-    return `<svg viewBox="0 0 200 200" class="apx-donut"><circle r="${R}" cx="100" cy="100" class="trilha"/>${st.map((v, k) => { const f = v / tot, s = v ? `<circle r="${R}" cx="100" cy="100" class="arc" style="--c:${VG_COR[k]};stroke-dasharray:${(f * C).toFixed(1)} ${C.toFixed(1)};stroke-dashoffset:${(-acc * C).toFixed(1)}" data-dica="${VG_ST[k].t}: ${fmtN(v)} (${vgF1(f * 100)})"/>` : ''; acc += f; return s; }).join('')}
-        <text x="100" y="98" class="n">${centro}</text><text x="100" y="120" class="l">${sub}</text></svg>`;
+    return `<svg viewBox="0 0 200 200" class="apx-donut vg-donut-s"><circle r="${R}" cx="100" cy="100" class="trilha"/>${st.map((v, k) => { const f = v / tot, s = v ? `<circle r="${R}" cx="100" cy="100" class="arc" style="--c:${VG_COR[k]};stroke-dasharray:${(f * C).toFixed(1)} ${C.toFixed(1)};stroke-dashoffset:${(-acc * C).toFixed(1)}" data-dica="${VG_ST[k].t}: ${fmtN(v)} (${vgF1(f * 100)})"/>` : ''; acc += f; return s; }).join('')}
+        <text x="100" y="96" class="n vg-n"${String(centro).length > 5 ? ' textLength="106" lengthAdjust="spacingAndGlyphs"' : ''}>${centro}</text><text x="100" y="124" class="l vg-l">${sub}</text></svg>`;
 }
 function vgMapaSvg(K) {
     const W = 560, pts = K.escolas.filter(e => e.lat && e.lon);
@@ -17730,8 +17735,8 @@ function vgSlides(K) {
         <div class="apx-kpis">${[['cctv', 'Câmeras no NOC', fmtN(K.total), `${fmtN(K.escolas.filter(e => e.nCam).length)} escolas com câmera`, '#38bdf8'], ['check', 'No ar', fmtN(K.st[0] + K.st[1]), vgF1(vgPctN(K.st[0] + K.st[1], K.total)) + ' das câmeras', '#22c55e'], ['alerta', 'Fora do ar', fmtN(K.fora), vgF1(K.pFora) + ' · ' + b[1].toLowerCase(), b[2]], ['escola', 'Escolas sem imagem', fmtN(K.off100.length), 'todas as câmeras fora', '#f43f5e']].map((x, k) => kp(x[0], x[1], x[2], x[3], x[4], k)).join('')}</div>
         <div class="apx-kpis peq" style="margin-top:2vh">${[['shield', 'Unidades integradas', fmtN(K.integ), `de ${fmtN(K.escolas.length)} na planilha`, '#0891b2'], ['eye', 'Leitura de placas no ar', fmtN(K.lprSt[0]), `de ${fmtN(K.lpr.length)} câmeras LPR`, '#a78bfa'], ['target', 'Câmera fora e ocorrências', fmtN(K.prio.length), 'escolas, últimos 90 dias', '#fb923c'], ['doc', 'Solicitações', fmtN(K.solic.length), 'pedidos de câmeras e equipamentos', '#facc15']].map((x, k) => kp(x[0], x[1], x[2], x[3], x[4], k + 4)).join('')}</div>` });
     S.push({ t: 'Situação das câmeras', h: `<div class="apx-2"><div class="apx-viz">${vgDonutSvg(K.st, K.total, vgF1(K.pFora), 'fora do ar')}<div class="apx-leg">${VG_ST.map(s => `<span><i style="background:${s.c}"></i>${s.t} <b>${fmtN(K.st[s.k])}</b></span>`).join('')}</div></div>
-        <div><div class="apx-txt"><small class="k">02 · Situação</small><h2>Faixa: ${b[1]}</h2><p>O NOC considera aceitável até 10% das câmeras fora do ar. Excelente é até 3%.</p></div>
-        <div class="apx-barras">${[['Menos de 1 dia', K.tempos[0]], ['1 a 3 dias', K.tempos[1]], ['4 a 7 dias', K.tempos[2]], ['Mais de 7 dias', K.tempos[3]]].map(([t, v], k) => `<div style="--an-i:${k}"><span class="nm">${t} fora do ar</span><span class="br"><i style="width:${(v / Math.max(1, ...K.tempos) * 100).toFixed(1)}%;background:${['#f59e0b', '#ea580c', '#dc2626', '#be123c'][k]}"></i></span><b>${fmtN(v)}</b><span class="apx-var">${vgF1(vgPctN(v, K.fora))}</span></div>`).join('')}</div></div></div>` });
+        <div><div class="apx-txt"><small class="k">02 · Situação</small><h2>Faixa: ${b[1]}</h2><p>O NOC considera aceitável até 10% das câmeras fora do ar. Excelente é até 3%. Abaixo, há quanto tempo as câmeras estão fora do ar.</p></div>
+        <div class="apx-barras">${[['Menos de 1 dia', K.tempos[0]], ['1 a 3 dias', K.tempos[1]], ['4 a 7 dias', K.tempos[2]], ['Mais de 7 dias', K.tempos[3]]].map(([t, v], k) => `<div style="--an-i:${k}"><span class="nm">${t}</span><span class="br"><i style="width:${(v / Math.max(1, ...K.tempos) * 100).toFixed(1)}%;background:${['#f59e0b', '#ea580c', '#dc2626', '#be123c'][k]}"></i></span><b>${fmtN(v)}</b><span class="apx-var">${vgF1(vgPctN(v, K.fora))}</span></div>`).join('')}</div></div></div>` });
     if (K.hist.length >= 2) {
         const W = 760, H = 240, n = K.hist.length, mx = Math.max(12, ...K.hist.map(h => h.p)), X = i => 40 + i * (W - 80) / (n - 1), Y = v => H - 30 - v / mx * (H - 60);
         const d = K.hist.map((h, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(h.p).toFixed(1)).join('');
@@ -18318,7 +18323,7 @@ LEGENDAS.vigia.usar.splice(2, 0, 'Na aba "Solicitações", as DREs abrem pedidos
    acesso: botão "livro" no rodapé do menu, tela de entrada, página Instalar aplicativo,
    busca rápida (digite "manual" ou "ajuda") e janelas "Como funciona".
    ===================================================================== */
-const MANUAL = { arq: 'manual-educaseg.pdf', nome: 'Manual_EducaSEG+_v5.13.pdf', edicao: '1ª edição · novembro de 2026', paginas: 39 };
+const MANUAL = { arq: 'manual-educaseg.pdf', nome: 'Manual_EducaSEG+_v5.13.pdf', edicao: '1ª edição · novembro de 2026', paginas: 42 };
 ICONES.manual = '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M12 6v7m-3-3 3 3 3-3"/>';
 async function manualDisponivel() {
     try { const r = await fetch(MANUAL.arq, { method: 'HEAD', cache: 'no-store' }); return r.ok; } catch (e) { return !navigator.onLine && !!(await caches.match(MANUAL.arq).catch(() => null)); }
@@ -18374,6 +18379,45 @@ abrirGuia = function () {
     _abrirGuiaV51.apply(this, arguments);
     const p = $('guia-pop'); if (p && !p.querySelector('.mn-rodape')) p.insertAdjacentHTML('beforeend', `<p class="mn-rodape"><button class="lk" onclick="fecharGuia();abrirManual()">${ic('manual')}Mais detalhes no Manual de Utilização (PDF)</button></p>`);
 };
+
+/* =====================================================================
+   EducaSEG+ 5.13.3 — número no centro dos gráficos de rosca
+   Em todas as roscas (briefing, resumo, apresentações, Vigia Mais), o número e a legenda são
+   medidos depois de desenhados: o número é reduzido se não couber no furo do anel e o conjunto
+   é centralizado na vertical e na horizontal.
+   ===================================================================== */
+function centralizarRosca(svg) {
+    try {
+        const n = svg.querySelector(':scope > text.n'), l = svg.querySelector(':scope > text.l'), tr = svg.querySelector(':scope > circle.trilha');
+        if (!n || !tr || !svg.getBoundingClientRect().width) return;
+        const cx = +tr.getAttribute('cx'), cy = +tr.getAttribute('cy'), R = +tr.getAttribute('r');
+        const sw = parseFloat(getComputedStyle(tr).strokeWidth) || 20;
+        const furo = 2 * (R - sw / 2);                                   // diâmetro livre dentro do anel
+        [n, l].forEach(t => { if (!t) return; t.setAttribute('x', cx); t.setAttribute('text-anchor', 'middle'); t.style.dominantBaseline = 'auto'; t.removeAttribute('textLength'); t.removeAttribute('lengthAdjust'); });
+        if (!n.dataset.fs) n.dataset.fs = parseFloat(getComputedStyle(n).fontSize) || 40;
+        let fs = +n.dataset.fs; n.style.fontSize = fs + 'px';
+        const maxW = furo * 0.74;
+        let w = n.getBBox().width;
+        if (w > maxW) { fs = Math.max(14, fs * maxW / w); n.style.fontSize = fs + 'px'; }
+        if (l) { const lw = l.getBBox().width; if (lw > furo * 0.8) l.style.fontSize = (parseFloat(getComputedStyle(l).fontSize) * furo * 0.8 / lw) + 'px'; }
+        // altura visual das letras: maiúsculas e números ocupam ~0,72 do tamanho da fonte acima da linha de base
+        const hn = fs * 0.72, fl = l ? parseFloat(getComputedStyle(l).fontSize) : 0, hl = fl * 0.72, gap = l ? Math.max(8, fs * 0.42) : 0;
+        const total = hn + gap + hl, topo = cy - total / 2;
+        n.setAttribute('y', (topo + hn).toFixed(1));
+        if (l) l.setAttribute('y', (topo + hn + gap + hl).toFixed(1));
+    } catch (e) { }
+}
+function centralizarRoscas(raiz) { (raiz || document).querySelectorAll('svg.mdx-donut, svg.apx-donut').forEach(centralizarRosca); }
+(function () {
+    let pend = false;
+    const agendar = () => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; centralizarRoscas(); }); };
+    new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(x => x.nodeType === 1 && (x.matches?.('svg.mdx-donut, svg.apx-donut') || x.querySelector?.('svg.mdx-donut, svg.apx-donut'))))) agendar(); })
+        .observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('resize', agendar);
+    document.addEventListener('visibilitychange', agendar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(agendar);
+    setInterval(() => { if (document.querySelector('svg.mdx-donut, svg.apx-donut')) centralizarRoscas(); }, 1500);
+})();
 
 </script>
 </body>
