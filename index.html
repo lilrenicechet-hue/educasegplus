@@ -4136,6 +4136,81 @@ html.sis-vigia .topo-movel .sis-marca-vg.tm { display: flex; } .sis-marca-vg.tm 
 html.tema-vigia .topo-movel { border-bottom: 3px solid #f5c400; }
 </style>
 <style>.sis-marca-vg.tm b { white-space: nowrap; font-size: 15px; }</style>
+<style>
+/* 5.15 mapa interativo do Vigia Mais */
+.vgm { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .vgm { grid-template-columns: minmax(0,1fr); } }
+.vgm-area { position: relative; overflow: hidden; padding: 0; height: 680px; }
+.vgm-area #vg-mapa { position: absolute; inset: 0; background: #e8eef4; }
+.vgm-area #vg-mapa.sat { background: #0b1220; }
+.vgm-area.cheia { position: fixed; inset: 0; z-index: 5000; height: auto; border-radius: 0; }
+@media (max-width: 640px) { .vgm-area { height: 480px; } }
+.vgm-ctl { position: absolute; z-index: 600; display: flex; gap: 6px; align-items: center; }
+.vgm-ctl.tl { top: 12px; left: 56px; } .vgm-ctl.tr { top: 12px; right: 12px; }
+.vgm-ctl .seg { background: rgba(255,255,255,.95); box-shadow: 0 6px 18px -8px rgba(2,6,23,.4); }
+.vgm-ctl .seg button { display: inline-flex; gap: 5px; align-items: center; } .vgm-ctl svg { width: 15px; height: 15px; }
+.vgm-ctl .ic-btn { background: rgba(255,255,255,.95); box-shadow: 0 6px 18px -8px rgba(2,6,23,.4); }
+.vgm-busca { position: relative; display: flex; align-items: center; } .vgm-busca svg { position: absolute; left: 10px; color: var(--muted); }
+.vgm-busca input { padding-left: 32px; width: 260px; height: 36px; background: rgba(255,255,255,.96); box-shadow: 0 6px 18px -8px rgba(2,6,23,.4); }
+@media (max-width: 640px) { .vgm-busca input { width: 150px; } .vgm-ctl.tl { top: auto; bottom: 12px; left: 12px; } .vgm-leg { display: none !important; } }
+.vgm-leg { position: absolute; z-index: 600; left: 12px; bottom: 12px; background: rgba(255,255,255,.95); border-radius: 12px; padding: 9px 12px; display: grid; gap: 4px; font-size: 11.5px; color: #334155; box-shadow: 0 6px 18px -8px rgba(2,6,23,.4); }
+.vgm-leg b { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #0f172a; margin-bottom: 2px; }
+.vgm-leg span { display: flex; align-items: center; gap: 7px; }
+/* marcadores */
+.vgm-mk { background: none !important; border: 0 !important; }
+.vgm-pin { --t: 30px; position: relative; display: grid; place-items: center; width: var(--t); height: var(--t); border-radius: 50% 50% 50% 8px; transform: rotate(-45deg); background: var(--c); border: 2px solid #fff; box-shadow: 0 6px 14px -4px rgba(2,6,23,.55); transition: transform .15s; }
+.vgm-pin svg { width: 58%; height: 58%; transform: rotate(45deg); fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.vgm-pin.s-ok svg { stroke: #fff; } .vgm-pin.s-parcial svg, .vgm-pin.s-grave svg { stroke: #111; }
+.vgm-pin.s-todas { animation: vgmPulsa 1.8s ease-out infinite; }
+@keyframes vgmPulsa { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,.6), 0 6px 14px -4px rgba(2,6,23,.55); } 70% { box-shadow: 0 0 0 12px rgba(220,38,38,0), 0 6px 14px -4px rgba(2,6,23,.55); } 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0), 0 6px 14px -4px rgba(2,6,23,.55); } }
+@media (prefers-reduced-motion: reduce) { .vgm-pin.s-todas { animation: none; } }
+.vgm-mk:hover .vgm-pin { transform: rotate(-45deg) scale(1.18); }
+.vgm-pin.mini { --t: 16px; border-width: 1.5px; box-shadow: none; animation: none; display: inline-grid; }
+.vgm-bd { position: absolute; top: -8px; right: -10px; transform: rotate(45deg); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #111; color: #f5c400; font: 800 10px/17px var(--f-corpo); text-align: center; border: 1.5px solid #f5c400; }
+.vgm-bd.demo { position: static; transform: none; display: inline-block; }
+.vgm-al { position: absolute; bottom: -6px; right: -6px; width: 11px; height: 11px; border-radius: 3px; background: #7c3aed; border: 1.5px solid #fff; transform: rotate(45deg); }
+.vgm-al.demo { position: static; display: inline-block; transform: rotate(45deg); }
+.vgm-placa { display: inline-block; font: 800 9px/14px var(--f-dado); letter-spacing: .08em; padding: 0 5px; border-radius: 3px; border: 1.5px solid #111; background: #fff; color: #111; box-shadow: 0 3px 8px -3px rgba(0,0,0,.6); }
+.vgm-placa.on { border-color: #16a34a; } .vgm-placa.off { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+.vgm-sede { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #050505; border: 2px solid #f5c400; box-shadow: 0 6px 14px -4px rgba(0,0,0,.6); }
+.vgm-sede svg { width: 16px; height: 16px; fill: none; stroke: #f5c400; stroke-width: 2; }
+.vgm-semcam { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(124,58,237,.15); border: 2px dashed #7c3aed; }
+.vgm-semcam svg { width: 13px; height: 13px; fill: none; stroke: #7c3aed; stroke-width: 2.2; }
+/* popup */
+.vgm-popup .leaflet-popup-content-wrapper { border-radius: 14px; padding: 0; overflow: hidden; }
+.vgm-popup .leaflet-popup-content { margin: 0; width: auto !important; }
+.vgm-pop { padding: 12px 14px; display: grid; gap: 6px; font-family: var(--f-corpo); }
+.vgm-pop > b { font-size: 13.5px; color: #0f172a; line-height: 1.25; } .vgm-pop > small { color: #64748b; font-size: 11.5px; }
+.vgm-sit { justify-self: start; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--c); background: color-mix(in srgb, var(--c) 12%, white); padding: 2px 8px; border-radius: 6px; }
+.vgm-ns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.vgm-ns em { font-style: normal; display: grid; text-align: center; font-size: 10px; color: #64748b; background: #f1f5f9; border-radius: 8px; padding: 4px 2px; } .vgm-ns b { font-size: 15px; color: #0f172a; }
+.vgm-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 1px; background: #e2e8f0; } .vgm-bar.big { height: 12px; margin: 10px 0 4px; }
+.vgm-av { margin: 0; font-size: 11.5px; color: #6d28d9; display: flex; gap: 5px; align-items: center; } .vgm-av svg { width: 14px; height: 14px; }
+.vgm-bts { display: flex; gap: 6px; margin-top: 2px; }
+.vgm-tip { font-family: var(--f-corpo); font-size: 12px; border-radius: 8px; }
+/* painel lateral */
+.vgm-pn { display: grid; gap: 12px; } .vgm-pn .card { margin: 0; }
+.vgm-st { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .vgm-st div { display: grid; } .vgm-st b { font-size: 22px; font-family: var(--f-tit); } .vgm-st small { color: var(--muted); font-size: 11.5px; }
+.vgm-h { margin: 0 0 8px; font-size: 13px; display: flex; gap: 7px; align-items: center; } .vgm-h svg { width: 16px; height: 16px; color: var(--prim); }
+.vgm-cam { display: grid; grid-template-columns: auto auto 1fr; gap: 9px; align-items: center; padding: 6px 2px; font-size: 13px; cursor: pointer; }
+.vgm-cam input { position: absolute; opacity: 0; pointer-events: none; }
+.vgm-cam > span:last-child { min-width: 0; } .vgm-cam svg { width: 16px; height: 16px; color: var(--muted); }
+.vgm-cam .sw-mini { width: 30px; height: 17px; border-radius: 9px; background: var(--borda2); position: relative; transition: background .15s; }
+.vgm-cam .sw-mini::after { content: ''; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.vgm-cam input:checked + .sw-mini { background: #111; } .vgm-cam input:checked + .sw-mini::after { transform: translateX(13px); background: #f5c400; }
+.vgm-cam input:focus-visible + .sw-mini { outline: 2px solid var(--prim); outline-offset: 2px; }
+.vgm-pn .rl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.vgm-rank { display: grid; gap: 2px; }
+.vgm-rank button { display: grid; grid-template-columns: 18px 1fr 70px 34px; gap: 8px; align-items: center; border: 0; background: none; padding: 5px 4px; border-radius: 8px; font: inherit; font-size: 12.5px; color: inherit; cursor: pointer; text-align: left; }
+.vgm-rank button:hover { background: var(--suave2); }
+.vgm-rank em { font-style: normal; color: var(--muted); font-weight: 700; } .vgm-rank span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vgm-rank i { height: 7px; border-radius: 4px; background: linear-gradient(90deg, var(--c) var(--w), var(--borda) var(--w)); } .vgm-rank b { text-align: right; }
+/* apresentação */
+.vgm-aleg { display: grid; gap: 6px; margin-top: 14px; font-size: 13px; color: #cbd5e1; } .vgm-aleg span { display: flex; align-items: center; gap: 9px; } .vgm-aleg b { margin-left: auto; color: #fff; }
+.vgm-num { background: #f5c400 !important; color: #050505 !important; border-color: #050505 !important; }
+.apx-vg .apg-pn .k { color: #f5c400; }
+</style>
+<style>.vgm-esc { display: flex !important; gap: 0 !important; } .vgm-esc i { width: 26px; height: 9px; } .vgm-esc i:first-child { border-radius: 4px 0 0 4px; } .vgm-esc i:last-child { border-radius: 0 4px 4px 0; } .vgm-esc-t { justify-content: space-between; color: #64748b; font-size: 10px; }</style>
 
 </head>
 <body>
@@ -4202,7 +4277,7 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.14.0e6fd7c3f';
+const APP_VERSAO = '5.15.00efe2196';
 const APP_NOTAS = 'Versão 5.13.1 — Manual de Utilização (PDF) para abrir ou baixar dentro do sistema.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
@@ -18591,6 +18666,220 @@ buscarPaleta = function (t) {
     if (ops.length) { PAL_ITENS = ops.map(([m, t]) => ({ ic: m === 'vigia' ? 'cctv' : 'shield', t, s: 'Sistema', c: m === 'vigia' ? '#c99a00' : 'var(--prim)', f: () => sisDefinir(m) })).concat(PAL_ITENS).slice(0, 24); pintarPaleta(); }
 };
 sisAplicar();
+
+/* =====================================================================
+   EducaSEG+ 5.15 — Vigia Mais: mapa interativo completo e mapas na apresentação
+   · página "Mapa": base em mapa ou satélite, camadas (escolas, municípios, calor das câmeras
+     fora do ar, leitura de placas, sedes das DREs, escolas com ocorrências e sem câmera),
+     filtros, busca de escola, ranking de municípios, ícones próprios e ficha rápida no clique
+   · apresentação do Vigia Mais: slide "Mapa das câmeras" (satélite) e "Varredura das escolas"
+   ===================================================================== */
+ICONES.camOff = '<path d="M3 7h3l2-3h8l2 3h3v12H3Z"/><circle cx="12" cy="13" r="4"/><path d="M3 3l18 18"/>';
+ICONES.placa = '<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 12h2M10 12h4M16 12h2"/>';
+ICONES.sede = '<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>';
+ICONES.camadas = '<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>';
+ICONES.satelite = '<path d="m4 14 6 6M7 11l6 6M13 5l6 6-3 3-6-6Z"/><path d="M3 21l3-3"/><circle cx="17" cy="5" r="1"/>';
+const VGM = { base: 'mapa', cam: { esc: true, mun: true, calor: false, lpr: false, sedes: false, semcam: false }, filtro: '', map: null, grupos: {}, marc: new Map() };
+try { Object.assign(VGM, JSON.parse(localStorage.getItem('esp_vgm') || '{}'), { map: null, grupos: {}, marc: new Map() }); } catch (e) { }
+const vgmSalvar = () => { try { localStorage.setItem('esp_vgm', JSON.stringify({ base: VGM.base, cam: VGM.cam, filtro: VGM.filtro })); } catch (e) { } };
+
+/* ---------- ícones dos marcadores ---------- */
+const VGM_COR = { ok: '#16a34a', parcial: '#f59e0b', grave: '#ea580c', todas: '#dc2626', sem: '#94a3b8' };
+const vgmSit = e => !e.nCam ? 'sem' : !e.fora ? 'ok' : e.fora === e.nCam ? 'todas' : e.pFora > .25 ? 'grave' : 'parcial';
+const VGM_SIT_T = { ok: 'Todas no ar', parcial: 'Até 25% fora', grave: 'Mais de 25% fora', todas: 'Nenhuma com imagem', sem: 'Sem câmera no NOC' };
+function vgmIcone(e) {
+    const s = vgmSit(e), c = VGM_COR[s], t = Math.round(Math.min(40, 26 + Math.sqrt(e.nCam || 1) * 2.2) * (innerWidth < 700 ? .72 : 1));
+    const badge = e.fora ? `<b class="vgm-bd">${e.fora}</b>` : '';
+    const alerta = e.liv && e.liv.g && e.fora ? '<i class="vgm-al"></i>' : '';
+    return L.divIcon({ className: 'vgm-mk', iconSize: [t, t + 8], iconAnchor: [t / 2, t + 6], popupAnchor: [0, -t],
+        html: `<span class="vgm-pin s-${s}" style="--c:${c};--t:${t}px"><svg viewBox="0 0 24 24">${s === 'todas' ? ICONES.camOff : ICONES.cctv}</svg>${badge}${alerta}</span>` });
+}
+const vgmIcLpr = st => L.divIcon({ className: 'vgm-mk', iconSize: [34, 16], iconAnchor: [17, -6], html: `<span class="vgm-placa ${st === 0 ? 'on' : 'off'}">LPR</span>` });
+const vgmIcSede = () => L.divIcon({ className: 'vgm-mk', iconSize: [30, 30], iconAnchor: [15, 15], html: `<span class="vgm-sede"><svg viewBox="0 0 24 24">${ICONES.sede}</svg></span>` });
+const vgmIcSemCam = () => L.divIcon({ className: 'vgm-mk', iconSize: [24, 24], iconAnchor: [12, 12], html: `<span class="vgm-semcam"><svg viewBox="0 0 24 24">${ICONES.camOff}</svg></span>` });
+
+/* ---------- ficha rápida (popup) ---------- */
+function vgmPopup(e) {
+    const s = vgmSit(e), tot = e.nCam || e.total || 0;
+    const barra = tot ? `<div class="vgm-bar">${VG_ST.map(x => e.st[x.k] ? `<i style="flex:${e.st[x.k]};background:${x.c}" title="${x.t}: ${e.st[x.k]}"></i>` : '').join('')}</div>` : '';
+    const pode = typeof VGP !== 'undefined' && (VGP.podePedir || !conectado());
+    return `<div class="vgm-pop"><span class="vgm-sit" style="--c:${VGM_COR[s]}">${VGM_SIT_T[s]}</span><b>${esc(e.nome)}</b><small>${esc(tituloPt(String(e.mun).toLowerCase()))} · ${esc(nomeDreVg(e.dre))}</small>
+        <div class="vgm-ns"><em><b style="color:#16a34a">${fmtN(e.no)}</b>no ar</em><em><b style="color:${e.fora ? '#dc2626' : 'inherit'}">${fmtN(e.fora)}</b>fora</em><em><b>${fmtN(e.liv ? e.liv.n : 0)}</b>ocorr. 90d</em><em><b>${e.lprs ? e.lprs.length : 0}</b>LPR</em></div>${barra}
+        ${e.liv && e.liv.g && e.fora ? `<p class="vgm-av">${ic('alerta')}${fmtN(e.liv.g)} ocorrência(s) grave(s) com câmera fora do ar</p>` : ''}
+        <div class="vgm-bts"><button class="btn btn-p btn-sm" onclick="vgFicha('${esc(e.cod)}')">${ic('cctv')}Ver câmeras</button>${pode ? `<button class="btn btn-s btn-sm" onclick="vgpNovo('${esc(e.cod)}')">${ic('plus')}Pedir</button>` : ''}</div></div>`;
+}
+
+/* ---------- página ---------- */
+const VGM_CAMADAS = [['esc', 'Escolas e câmeras', 'cctv'], ['mun', 'Municípios por % fora do ar', 'map'], ['calor', 'Calor das câmeras fora do ar', 'zap'], ['lpr', 'Leitura de placas (LPR)', 'placa'], ['sedes', 'Sedes das DREs', 'sede'], ['semcam', 'Ocorrências sem câmera do programa', 'camOff']];
+const VGM_FILTROS = [['', 'Todas'], ['todas', 'Nenhuma com imagem'], ['grave', 'Mais de 25% fora'], ['parcial', 'Até 25% fora'], ['ok', 'Todas no ar'], ['livro', 'Câmera fora + ocorrência grave']];
+vgMapaHtml = function (K) {
+    const comC = K.escolas.filter(e => e.lat && e.lon), sem = K.escolas.length - comC.length;
+    const cnt = s => comC.filter(e => vgmSit(e) === s).length;
+    const munR = K.muns.filter(o => o.cam).sort((a, b) => b.fora - a.fora || b.p - a.p).slice(0, 10);
+    return `<div class="vgm">
+    <div class="card vgm-area"><div id="vg-mapa" role="application" aria-label="Mapa interativo das câmeras do Vigia Mais"></div>
+        <div class="vgm-ctl tl"><div class="seg" id="vgm-base"><button data-b="mapa" class="${VGM.base === 'mapa' ? 'ativo' : ''}">${ic('map')}Mapa</button><button data-b="sat" class="${VGM.base === 'sat' ? 'ativo' : ''}">${ic('satelite')}Satélite</button></div></div>
+        <div class="vgm-ctl tr"><div class="busca vgm-busca">${ic('search')}<input class="campo" id="vgm-q" list="vgm-lista" placeholder="Ir para escola ou município"><datalist id="vgm-lista">${comC.map(e => `<option value="${esc(e.nome)} · ${esc(tituloPt(String(e.mun).toLowerCase()))}">`).join('')}</datalist></div>
+            <button class="ic-btn vgm-tela" onclick="vgmTelaCheia()" title="Tela cheia">${ic('expand')}</button><button class="ic-btn" onclick="vgmEnquadrar()" title="Enquadrar o território">${ic('target')}</button></div>
+        <div class="vgm-leg"><b>Escolas</b>${Object.keys(VGM_SIT_T).map(s => `<span><i class="vgm-pin mini s-${s}" style="--c:${VGM_COR[s]};--t:16px"><svg viewBox="0 0 24 24">${s === 'todas' ? ICONES.camOff : ICONES.cctv}</svg></i>${VGM_SIT_T[s]}</span>`).join('')}
+            <span><em class="vgm-bd demo">3</em>câmeras fora</span><span><i class="vgm-al demo"></i>ocorrência grave</span>
+            <b style="margin-top:6px">Municípios · % fora</b><span class="vgm-esc">${[[3, 'até 3%'], [7, '7%'], [12, '12%'], [20, '20%'], [35, '35%'], [99, 'mais']].map(([v, t]) => `<i style="background:${vgmEscala(v)}" title="${t}"></i>`).join('')}</span><span class="vgm-esc-t"><small>até 3%</small><small>35% ou mais</small></span></div>
+    </div>
+    <aside class="vgm-pn">
+        <div class="card card-pad vgm-st"><div><b>${fmtN(comC.length)}</b><small>escolas no mapa</small></div><div><b>${fmtN(K.total)}</b><small>câmeras</small></div><div><b style="color:${vgBanda(K.pFora)[2]}">${vgF1(K.pFora)}</b><small>fora do ar</small></div><div><b>${fmtN(cnt('todas'))}</b><small>sem imagem</small></div></div>
+        <div class="card card-pad"><h4 class="vgm-h">${ic('camadas')}Camadas</h4>${VGM_CAMADAS.map(([k, t, i]) => `<label class="vgm-cam"><input type="checkbox" data-c="${k}" ${VGM.cam[k] ? 'checked' : ''}><span class="sw-mini"></span>${ic(i)}<span>${t}</span></label>`).join('')}</div>
+        <div class="card card-pad"><h4 class="vgm-h">${ic('filter')}Mostrar escolas</h4><div class="rl-chips" id="vgm-f">${VGM_FILTROS.map(([k, t]) => `<button class="chip${VGM.filtro === k ? ' ativo' : ''}" data-f="${k}">${t}</button>`).join('')}</div></div>
+        <div class="card card-pad"><h4 class="vgm-h">${ic('trend')}Municípios com mais câmeras fora</h4><div class="vgm-rank">${munR.map((o, i) => `<button data-m="${esc(o.k)}"><em>${i + 1}</em><span>${esc(tituloPt(o.k.toLowerCase()))}</span><i style="--w:${(o.fora / Math.max(1, munR[0].fora) * 100).toFixed(0)}%;--c:${vgBanda(o.p)[2]}"></i><b>${fmtN(o.fora)}</b></button>`).join('') || '<p class="mut peq">Nenhuma câmera fora do ar.</p>'}</div></div>
+        ${sem ? `<p class="dica">${ic('info')} ${fmtN(sem)} unidade(s) sem coordenada na planilha não aparecem no mapa.</p>` : ''}
+    </aside></div>`;
+};
+function vgmEscFiltradas(K) {
+    return K.escolas.filter(e => e.lat && e.lon).filter(e => !VGM.filtro || (VGM.filtro === 'livro' ? e.fora && e.liv && e.liv.g : vgmSit(e) === VGM.filtro));
+}
+vgMapa = function () {
+    if (typeof L === 'undefined' || !$('vg-mapa')) return;
+    const K = vgCalc();
+    if (VG.mapa) { try { VG.mapa.remove(); } catch (e) { } }
+    const m = VG.mapa = VGM.map = L.map('vg-mapa', { attributionControl: true, zoomSnap: .25, zoomControl: true, preferCanvas: false, minZoom: 5 });
+    m.attributionControl.setPrefix(false);
+    VGM.grupos = {}; VGM.marc = new Map();
+    // base
+    VGM.grupos.base = L.layerGroup().addTo(m);
+    vgmBase();
+    // municípios
+    const porMun = new Map(K.muns.map(o => [vgMk(o.k), o]));
+    VGM.grupos.mun = L.geoJSON({ type: 'FeatureCollection', features: MUNS.map(x => ({ type: 'Feature', properties: { k: x.k, nome: x.nome }, geometry: x.g })) }, {
+        style: f => { const o = porMun.get(f.properties.k); return o && o.cam ? { fillColor: vgmEscala(o.p), fillOpacity: VGM.base === 'sat' ? .35 : .55, color: '#ffffff', weight: .7, opacity: .8 } : { fillColor: '#94a3b8', fillOpacity: .04, color: '#cbd5e1', weight: .4, opacity: .5 }; },
+        onEachFeature: (f, l) => { const o = porMun.get(f.properties.k); l.bindTooltip(`<b>${esc(f.properties.nome)}</b>${o && o.cam ? `<br>${fmtN(o.fora)} de ${fmtN(o.cam)} câmeras fora (${vgF1(o.p)})<br>${fmtN(o.esc)} escola(s) · ${fmtN(o.offEsc)} sem imagem` : '<br>sem câmeras do programa'}`, { sticky: true, className: 'vgm-tip' }); l.on('click', () => { if (o) { const ex = K.escolas.find(e => e.mun === o.k); VG.fDre = ex ? ex.dre : ''; VG.fMun = o.k; rVigia(); } }); }
+    });
+    // contorno do estado
+    L.geoJSON(GEO_MT.uf, { style: { fill: false, color: VGM.base === 'sat' ? '#f5c400' : '#475569', weight: 2, opacity: .9 }, interactive: false }).addTo(m);
+    // escolas
+    VGM.grupos.esc = L.layerGroup();
+    vgmEscFiltradas(K).sort((a, b) => a.pFora - b.pFora).forEach(e => {
+        const mk = L.marker([e.lat, e.lon], { icon: vgmIcone(e), riseOnHover: true, zIndexOffset: Math.round(e.pFora * 1000) });
+        mk.bindPopup(vgmPopup(e), { className: 'vgm-popup', maxWidth: 300, minWidth: 250 });
+        mk.bindTooltip(esc(e.nome), { direction: 'top', offset: [0, -24], className: 'vgm-tip' });
+        mk.addTo(VGM.grupos.esc); VGM.marc.set(e.cod, mk);
+    });
+    // calor
+    VGM.grupos.calor = L.layerGroup();
+    const pts = K.escolas.filter(e => e.lat && e.lon && e.fora).map(e => [e.lat, e.lon, Math.min(1, .25 + e.fora / 6)]);
+    if (L.heatLayer && pts.length) L.heatLayer(pts, { radius: 28, blur: 22, maxZoom: 11, minOpacity: .35, gradient: { .2: '#fde047', .5: '#f59e0b', .8: '#ea580c', 1: '#dc2626' } }).addTo(VGM.grupos.calor);
+    // LPR
+    VGM.grupos.lpr = L.layerGroup();
+    K.escolas.filter(e => e.lat && e.lon && e.lprs.length).forEach(e => { const on = e.lprs.filter(c => c[2] === 0).length; L.marker([e.lat, e.lon], { icon: vgmIcLpr(on === e.lprs.length ? 0 : 2), interactive: true }).bindTooltip(`<b>Leitura de placas</b><br>${esc(e.nome)}<br>${on} de ${e.lprs.length} no ar`, { className: 'vgm-tip' }).addTo(VGM.grupos.lpr); });
+    // sedes
+    VGM.grupos.sedes = L.layerGroup();
+    const dres = new Set(K.escolas.map(e => vgDk(e.dre)));
+    (typeof SEDES !== 'undefined' ? SEDES : []).filter(s => s.lat && dres.has(vgDk(s.dre))).forEach(s => L.marker([s.lat, s.lng], { icon: vgmIcSede() }).bindTooltip(`<b>Sede ${esc(s.nomeDre)}</b><br>${esc(s.sede)}`, { className: 'vgm-tip' }).addTo(VGM.grupos.sedes));
+    // escolas com ocorrências e sem câmera
+    VGM.grupos.semcam = L.layerGroup();
+    K.semCam.slice(0, 300).forEach(o => { const e = A && A.escolas && A.escolas.get(o.k); if (!e || e.lat == null || e.lng == null) return; L.marker([e.lat, e.lng], { icon: vgmIcSemCam() }).bindTooltip(`<b>${esc(o.nome)}</b><br>Sem câmera do Vigia Mais · ${fmtN(o.a)} ocorrência(s) em 12 meses${o.g ? `, ${o.g} grave(s) em 90 dias` : ''}`, { className: 'vgm-tip' }).on('click', () => abrirEscola(o.k)).addTo(VGM.grupos.semcam); });
+    vgmCamadas();
+    vgmEnquadrar(true);
+    vgmLigar(K);
+    setTimeout(() => m.invalidateSize(), 120);
+};
+const vgmEscala = p => p <= 3 ? '#d9f99d' : p <= 7 ? '#fef08a' : p <= 12 ? '#fdba74' : p <= 20 ? '#fb923c' : p <= 35 ? '#f87171' : '#dc2626';
+function vgmBase() {
+    const g = VGM.grupos.base; if (!g) return; g.clearLayers();
+    if (VGM.base === 'sat') {
+        L.tileLayer(SAT_URL, { maxZoom: 18, attribution: 'Imagens © Esri, Maxar', crossOrigin: true }).addTo(g);
+        L.tileLayer(ROT_URL, { maxZoom: 18, opacity: .7 }).addTo(g);
+    } else {
+        L.geoJSON(GEO_MT.uf, { style: { fillColor: css('--mapa-vazio') || '#f5f7fa', fillOpacity: 1, stroke: false }, interactive: false }).addTo(g);
+    }
+    const a = $('vg-mapa'); if (a) a.classList.toggle('sat', VGM.base === 'sat');
+}
+function vgmCamadas() {
+    const m = VGM.map; if (!m) return;
+    Object.entries(VGM.cam).forEach(([k, on]) => { const g = VGM.grupos[k]; if (!g) return; if (on && !m.hasLayer(g)) g.addTo(m); if (!on && m.hasLayer(g)) m.removeLayer(g); });
+    if (VGM.cam.esc && VGM.grupos.esc) VGM.grupos.esc.eachLayer(l => l.setZIndexOffset && l.setZIndexOffset(l.options.zIndexOffset || 0));
+}
+function vgmEnquadrar(rapido) {
+    const m = VGM.map; if (!m) return;
+    const K = vgCalc(), pts = K.escolas.filter(e => e.lat && e.lon).map(e => [e.lat, e.lon]);
+    if ((VG.fDre || VG.fMun) && pts.length) m.fitBounds(pts, { padding: [40, 40], maxZoom: 13, animate: !rapido });
+    else m.fitBounds([[-18.1, -61.7], [-7.3, -50.2]], { animate: !rapido });
+}
+function vgmTelaCheia() { const a = document.querySelector('.vgm-area'); if (!a) return; a.classList.toggle('cheia'); document.body.classList.toggle('vgm-cheia', a.classList.contains('cheia')); setTimeout(() => VGM.map && VGM.map.invalidateSize(), 120); }
+function vgmIrPara(cod) { const mk = VGM.marc.get(cod); if (!mk || !VGM.map) return; VGM.map.flyTo(mk.getLatLng(), 14, { duration: 1.2 }); setTimeout(() => mk.openPopup(), 1300); }
+function vgmLigar(K) {
+    document.querySelectorAll('#vgm-base button').forEach(b => b.onclick = () => { VGM.base = b.dataset.b; vgmSalvar(); vgMapa(); });
+    document.querySelectorAll('.vgm-cam input').forEach(i => i.onchange = () => { VGM.cam[i.dataset.c] = i.checked; vgmSalvar(); vgmCamadas(); });
+    document.querySelectorAll('#vgm-f .chip').forEach(b => b.onclick = () => { VGM.filtro = b.dataset.f; vgmSalvar(); document.querySelectorAll('#vgm-f .chip').forEach(x => x.classList.toggle('ativo', x === b)); vgMapa(); });
+    document.querySelectorAll('.vgm-rank button').forEach(b => b.onclick = () => {
+        const ms = K.escolas.filter(e => e.mun === b.dataset.m && e.lat && e.lon).map(e => [e.lat, e.lon]);
+        if (ms.length && VGM.map) VGM.map.flyToBounds(ms, { padding: [60, 60], maxZoom: 13, duration: 1.2 });
+    });
+    const q = $('vgm-q'); if (q) q.onchange = () => {
+        const v = q.value.split(' · ')[0].trim(); const e = K.escolas.find(x => x.nome === v && x.lat);
+        if (e) return vgmIrPara(e.cod);
+        const ms = K.escolas.filter(x => chave(x.mun) === chave(q.value) && x.lat).map(x => [x.lat, x.lon]);
+        if (ms.length) VGM.map.flyToBounds(ms, { padding: [60, 60], maxZoom: 13, duration: 1.2 });
+    };
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('.vgm-area.cheia')) vgmTelaCheia(); });
+
+/* ---------- apresentação: mapa satélite e varredura ---------- */
+const _vgSlidesV54 = vgSlides;
+vgSlides = function (K) {
+    const S = _vgSlidesV54(K);
+    const comC = K.escolas.filter(e => e.lat && e.lon);
+    if (!comC.length) return S;
+    const sitN = s => comC.filter(e => vgmSit(e) === s).length;
+    const mapa = { t: 'Mapa das câmeras', cls: 'geo', geo: 'vg-panorama', h: `<aside class="apg-pn vgm-apn"><small class="k">Geointeligência · Vigia Mais</small><h2>Onde as câmeras estão sem imagem</h2>
+        <p>Cada ícone é uma escola, na cor da situação das câmeras; o número mostra quantas estão fora do ar. O calor marca onde há mais câmeras sem imagem. Clique numa escola para ver os detalhes.</p>
+        <div class="apg-st"><div><b>${fmtN(comC.length)}</b><small>escolas</small></div><div><b>${fmtN(K.fora)}</b><small>câmeras fora</small></div><div><b>${fmtN(sitN('todas'))}</b><small>sem imagem</small></div></div>
+        <div class="vgm-aleg">${['ok', 'parcial', 'grave', 'todas'].map(s => `<span><i class="vgm-pin mini s-${s}" style="--c:${VGM_COR[s]};--t:18px"><svg viewBox="0 0 24 24">${s === 'todas' ? ICONES.camOff : ICONES.cctv}</svg></i>${VGM_SIT_T[s]} <b>${fmtN(sitN(s))}</b></span>`).join('')}</div></aside>` };
+    const alvos = K.prio.filter(e => e.lat && e.lon).slice(0, 6);
+    const tour = alvos.length ? { t: 'Varredura das escolas', cls: 'geo', geo: 'vg-tour', h: `<aside class="apg-pn dir vgm-apn"><small class="k">Varredura · câmera fora e ocorrências</small><div class="apg-tour"></div>
+        <div class="apg-alvos">${alvos.map((e, i) => `<button onclick="vgmTour(${i})"><span>${i + 1}</span>${esc(e.nome)}</button>`).join('')}</div></aside>` } : null;
+    const iT = S.findIndex(s => s.t === 'Território'); S.splice(iT < 0 ? 4 : iT + 1, 0, mapa);
+    if (tour) { const iL = S.findIndex(s => s.t === 'Câmeras × Livro'); S.splice(iL < 0 ? S.length - 3 : iL + 1, 0, tour); }
+    return S;
+};
+const _apgCenaV54 = apgCena;
+apgCena = function (nome) {
+    if (!/^vg-/.test(nome || '')) return _apgCenaV54.apply(this, arguments);
+    const m = APG.map, K = APX.deck && APX.deck.D; if (!m || !K || !K.escolas) return;
+    clearInterval(APG.tourT); APG.cam.clearLayers(); APG.cena = nome;
+    setTimeout(() => m.invalidateSize(), 60);
+    const comC = K.escolas.filter(e => e.lat && e.lon);
+    const b = comC.length ? L.latLngBounds(comC.map(e => [e.lat, e.lon])) : L.latLngBounds(MT_BB);
+    if (nome === 'vg-panorama') {
+        apgVoar(b, { lado: 'e', max: K.sc && K.sc.mk ? 13 : 10 });
+        const heat = comC.filter(e => e.fora).map(e => [e.lat, e.lon, Math.min(1, .25 + e.fora / 6)]);
+        if (L.heatLayer && heat.length) L.heatLayer(heat, { radius: 30, blur: 22, maxZoom: 12, minOpacity: .35, gradient: { .2: '#fde047', .5: '#f59e0b', .8: '#ea580c', 1: '#e11d48' } }).addTo(APG.cam);
+        comC.sort((a, b2) => a.pFora - b2.pFora).forEach((e, i) => {
+            const mk = L.marker([e.lat, e.lon], { icon: vgmIcone(e), zIndexOffset: Math.round(e.pFora * 1000) });
+            mk.bindPopup(vgmPopup(e).replace(/<div class="vgm-bts">[\s\S]*?<\/div><\/div>$/, '</div>'), { className: 'vgm-popup apg-popup', maxWidth: 290 });
+            setTimeout(() => { if (APG.cena === nome) mk.addTo(APG.cam); }, 700 + Math.min(1800, i * 4));
+        });
+        return;
+    }
+    if (nome === 'vg-tour') {
+        const T = K.prio.filter(e => e.lat && e.lon).slice(0, 6); if (!T.length) return;
+        T.forEach((e, i) => L.marker([e.lat, e.lon], { icon: L.divIcon({ className: '', html: `<span class="apg-num vgm-num">${i + 1}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }) }).on('click', () => vgmTour(i)).addTo(APG.cam));
+        vgmTour(0);
+        APG.tourT = setInterval(() => { if (APG.cena !== 'vg-tour') return clearInterval(APG.tourT); vgmTour((APG.tourI + 1) % T.length); }, 7000);
+    }
+};
+function vgmTour(i) {
+    const K = APX.deck && APX.deck.D; if (!K || !K.prio) return;
+    const T = K.prio.filter(e => e.lat && e.lon).slice(0, 6), e = T[i]; if (!e) return;
+    APG.tourI = i; apgVoar([e.lat, e.lon], { z: 16, dur: 2.8, lado: 'd' });
+    const mx = Math.max(0, ...e.cams.filter(c => vgFora(c[2])).map(c => K.minFora(c) || 0));
+    const card = document.querySelector('#apx .apg-tour');
+    if (card) card.innerHTML = `<div class="apg-tk"><span>ALVO ${i + 1} / ${T.length}</span><span class="mono">${dms(e.lat, 'N', 'S')} ${dms(e.lon, 'L', 'O')}</span></div>
+        <h3>${esc(e.nome)}</h3><p>${esc(tituloPt(String(e.mun).toLowerCase()))} · ${esc(nomeDreVg(e.dre))}</p>
+        <div class="apg-ns"><div><b style="color:#f87171">${fmtN(e.fora)}</b><small>câmeras fora</small></div><div><b>${fmtN(e.no)}</b><small>no ar</small></div><div><b>${fmtN(e.liv.n)}</b><small>ocorrências</small></div><div><b style="color:#fb923c">${fmtN(e.liv.g)}</b><small>graves</small></div></div>
+        <div class="vgm-bar big">${VG_ST.map(x => e.st[x.k] ? `<i style="flex:${e.st[x.k]};background:${x.c}"></i>` : '').join('')}</div>
+        <p class="apg-obs">${mx ? `A câmera mais antiga está fora do ar há <b>${vgDur(mx)}</b>. ` : ''}${e.lprs.length ? `${e.lprs.length} câmera(s) de leitura de placas. ` : ''}${e.integrado === 'SIM' ? 'Integrada ao Vigia Mais.' : 'Ainda não integrada.'}</p>`;
+    document.querySelectorAll('#apx .apg-alvos button').forEach((b, k) => b.classList.toggle('on', k === i));
+}
+LEGENDAS.vigia.usar.push('Na aba "Mapa", escolha mapa ou satélite, ligue e desligue camadas (municípios, calor, leitura de placas, sedes, escolas sem câmera), filtre as escolas e use a busca para ir direto a uma escola.');
 
 </script>
 </body>
