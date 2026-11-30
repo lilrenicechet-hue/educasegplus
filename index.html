@@ -3995,6 +3995,67 @@ div.vg-legb { cursor: default; }
 .vg-apx-top { margin-right: 4px; }
 @media (max-width: 640px) { .vg-logo-h { height: 44px !important; } .vg-apx-tx { padding-right: 70px; } .vg-apx-canto { height: 40px !important; } }
 </style>
+<style>
+/* 5.12 tópicos destacados: cada tópico é um bloco com cabeçalho em faixa colorida e fundo próprio */
+.tp { --tpc: var(--prim); position: relative; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--tpc) 22%, var(--borda)); background: color-mix(in srgb, var(--tpc) 4%, var(--bg)); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 10px 30px -24px color-mix(in srgb, var(--tpc) 60%, #0f172a); overflow: clip; }
+section.tp:nth-of-type(5n+2) { --tpc: #0d9488; }
+section.tp:nth-of-type(5n+3) { --tpc: #7c3aed; }
+section.tp:nth-of-type(5n+4) { --tpc: #d97706; }
+section.tp:nth-of-type(5n) { --tpc: #db2777; }
+.tp + .tp { margin-top: 26px; }
+.tp-cab { margin: 0; padding: 14px 18px 14px 20px; border-bottom: 1px solid color-mix(in srgb, var(--tpc) 25%, var(--borda)); background: linear-gradient(100deg, color-mix(in srgb, var(--tpc) 16%, var(--card)) 0%, color-mix(in srgb, var(--tpc) 7%, var(--card)) 45%, var(--card) 100%); }
+.tp-cab::after { left: 0; top: 0; bottom: 0; width: 5px; height: auto; border-radius: 0; background: var(--tpc); }
+.tp-n { background: var(--tpc); box-shadow: 0 6px 14px color-mix(in srgb, var(--tpc) 40%, transparent); }
+.tp-ic { background: color-mix(in srgb, var(--tpc) 14%, transparent); color: var(--tpc); }
+.tp-tx h2 { color: var(--texto); }
+.tp-corpo { padding: 18px; }
+.tp.fechado .tp-cab { border-bottom: 0; }
+.tp.fechado { box-shadow: none; }
+.tp-rec { background: color-mix(in srgb, var(--card) 85%, transparent); }
+.tp::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--tpc), transparent 70%); opacity: .35; pointer-events: none; }
+.tp.fechado::after { display: none; }
+.tp-nav button.ativo { color: var(--prim); }
+:root[data-theme="dark"] .tp { box-shadow: none; background: color-mix(in srgb, var(--tpc) 6%, var(--bg)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tp { box-shadow: none; background: color-mix(in srgb, var(--tpc) 6%, var(--bg)); } }
+@media (max-width: 640px) { .tp { border-radius: 16px; margin-inline: -6px; } .tp-cab { padding: 12px 12px 12px 16px; } .tp-corpo { padding: 12px 10px; } }
+@media print { .tp { background: none; border-color: #ccc; } .tp-cab { background: #f1f5f9; } }
+</style>
+<style>.pulso-rod { gap: 6px; flex-wrap: wrap; } .pulso-rod span:last-child { text-align: right; }</style>
+<style>
+.vg-gov { display: flex; align-items: center; gap: 16px; margin-bottom: 2.4vh; padding: 10px 16px 10px 10px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); width: fit-content; max-width: 100%; }
+.vg-gov .vg-bandeira { border-radius: 4px; box-shadow: 0 4px 14px rgba(0,0,0,.4); flex: none; }
+.vg-gov .vg-unide { flex: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,.4)); }
+.vg-gov-tx { display: grid; gap: 2px; border-left: 1px solid rgba(255,255,255,.18); padding-left: 14px; }
+.vg-gov-tx b { color: #fff; font-size: .95em; letter-spacing: .06em; } .vg-gov-tx span { color: #cbd5e1; font-size: .78em; }
+.apx-s.anima .vg-gov { animation: mdxEntra .6s .1s both; }
+.vg-fim-marcas { display: flex; align-items: center; gap: 18px; margin-bottom: 12px; }
+.vg-fim-marcas .vg-bandeira { border-radius: 4px; }
+.vg-fim-marcas .vg-apx-fim { margin: 0; }
+@media (max-width: 700px) { .vg-gov-tx { display: none; } }
+</style>
+<style>
+/* 5.13 pedidos do Vigia Mais */
+.vgp-barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 0 0 14px; }
+.vgp-barra .seg button { display: inline-flex; gap: 6px; align-items: center; } .vgp-barra .seg svg { width: 15px; height: 15px; }
+.vg-filtros .chip b { margin-left: 4px; font-size: 11px; opacity: .75; }
+.vgp-qtd { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.vgp-qtd label { display: grid; grid-template-columns: auto 1fr 74px; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--borda); border-radius: 10px; background: var(--suave); font-size: 12.5px; }
+.vgp-qtd label svg { width: 17px; height: 17px; color: var(--prim); }
+.vgp-qtd input { height: 34px; text-align: center; font-weight: 700; padding: 0 6px; }
+@media (max-width: 700px) { .vgp-qtd { grid-template-columns: minmax(0,1fr); } }
+.vgp-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 12px; border-radius: 14px; background: var(--suave); border: 1px solid var(--borda); }
+.vgp-neg { color: var(--c-crit) !important; }
+.vgp-hist { list-style: none; margin: 0; padding: 0 0 0 6px; display: grid; gap: 0; }
+.vgp-hist li { display: grid; grid-template-columns: 14px 1fr; gap: 12px; position: relative; padding-bottom: 14px; }
+.vgp-hist li::before { content: ''; position: absolute; left: 6px; top: 14px; bottom: 0; width: 2px; background: var(--borda); }
+.vgp-hist li:last-child::before { display: none; }
+.vgp-hist li > i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 20%, transparent); margin-top: 3px; }
+.vgp-hist p { margin: 4px 0 0; font-size: 13px; padding: 8px 10px; border-radius: 10px; background: var(--suave); white-space: pre-wrap; }
+.vgp-hist .peq { display: block; margin-top: 2px; }
+.vgp-mini { display: grid; grid-template-columns: auto auto 1fr auto; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 8px 10px; margin-bottom: 6px; border-radius: 10px; border: 1px solid var(--borda); background: var(--card); color: inherit; font: inherit; font-size: 12.5px; cursor: pointer; }
+.vgp-mini:hover { border-color: var(--prim); } .vgp-mini small { color: var(--muted); }
+</style>
+<style>.vg-filtros .chip { --c: var(--prim); }</style>
 
 </head>
 <body>
@@ -4061,8 +4122,8 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.11.1b8c02e5c';
-const APP_NOTAS = 'Versão 5.11.1 — logo do Vigia Mais MT na página, na ficha de câmeras, nas apresentações e nos relatórios.';
+const APP_VERSAO = '5.13.0c6490d46';
+const APP_NOTAS = 'Versão 5.13.0 — Vigia Mais: pedidos de equipamentos das DREs com resposta do órgão central e controle de patrimônio; logo do programa em alta resolução; brasões de MT e da UNIDE na abertura da apresentação.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
    ===================================================================== */
@@ -17851,9 +17912,9 @@ if (typeof apxRedeLigar === 'function') { const _r = apxRedeLigar; apxRedeLigar 
 
 /* =====================================================================
    EducaSEG+ 5.11.1 — logo do Vigia Mais MT na página, na apresentação e nos relatórios
-   (imagem enviada pela equipe; fundo branco removido para aparecer nos fundos escuros)
+   (imagem enviada pela equipe, redesenhada em alta resolução com contorno branco de adesivo, legível em fundo claro e escuro)
    ===================================================================== */
-const VG_LOGO = 'data:image/png;base64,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';
+const VG_LOGO = 'data:image/png;base64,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';
 const vgLogo = (h, cls, st) => `<img src="${VG_LOGO}" alt="Vigia Mais MT" class="${cls || ''}" style="height:${h}px;width:auto;${st || ''}">`;
 // página: logo no título e no aviso de "nenhuma planilha"
 const _rVigiaV49 = rVigia;
@@ -17873,8 +17934,8 @@ vgFicha = function (cod) {
 const _vgSlidesV49 = vgSlides;
 vgSlides = function (K) {
     return _vgSlidesV49(K).map(s => {
-        if (s.t === 'Abertura') return Object.assign({}, s, { h: s.h.replace(/<div class="apx-orb">[\s\S]*?<\/div>\s*<div class="apx-capa-tx">/, `<div class="vg-apx-logo">${vgLogo(300)}</div><div class="apx-capa-tx">`) });
-        if (s.t === 'Encerramento') return Object.assign({}, s, { h: s.h.replace('<small class="k">Encerramento</small>', `${vgLogo(110, 'vg-apx-fim')}<small class="k">Encerramento</small>`) });
+        if (s.t === 'Abertura') return Object.assign({}, s, { h: s.h.replace(/<div class="apx-orb">[\s\S]*?<\/div>\s*<div class="apx-capa-tx">/, `<div class="vg-apx-logo">${vgLogo(300)}</div><div class="apx-capa-tx">${vgGovMarcas()}`).replace(/<small class="k">GOVERNO DO ESTADO[^<]*<\/small>/, '') });
+        if (s.t === 'Encerramento') return Object.assign({}, s, { h: s.h.replace('<small class="k">Encerramento</small>', `<div class="vg-fim-marcas">${typeof bandeiraMT === 'function' ? bandeiraMT(92, 'vg-bandeira') : ''}${typeof logoUnide === 'function' ? logoUnide(84, 'vg-unide') : ''}${vgLogo(96, 'vg-apx-fim')}</div><small class="k">Encerramento</small>`) });
         return Object.assign({}, s, { h: s.h.replace('<div class="apx-txt">', `<div class="apx-txt vg-apx-tx">${vgLogo(54, 'vg-apx-canto')}`) });
     });
 };
@@ -17884,6 +17945,9 @@ vgApresentar = function (sc, i) {
     const id = document.querySelector('#apx .apx-id'); if (id && !id.querySelector('.vg-apx-top')) id.insertAdjacentHTML('afterbegin', vgLogo(34, 'vg-apx-top'));
 };
 // slide de câmeras na apresentação geral
+function vgGovMarcas() {
+    return `<div class="vg-gov">${typeof bandeiraMT === 'function' ? bandeiraMT(104, 'vg-bandeira') : ''}${typeof logoUnide === 'function' ? logoUnide(92, 'vg-unide') : ''}<div class="vg-gov-tx"><b>GOVERNO DE MATO GROSSO</b><span>Secretaria de Estado de Educação · SEDUC-MT</span><span>Unidade de Inteligência de Dados na Educação · UNIDE</span></div></div>`;
+}
 const _apxSlidesV49 = apxSlides;
 apxSlides = function (D) {
     return _apxSlidesV49(D).map(s => s.t === 'Câmeras · Vigia Mais' ? Object.assign({}, s, { h: s.h.replace('<div class="apx-txt">', `<div class="apx-txt vg-apx-tx">${vgLogo(70, 'vg-apx-canto')}`) }) : s);
@@ -17902,6 +17966,335 @@ vgSecaoDoc = function (K, curta) {
     const r = _vgSecaoDocV49(K, curta);
     return curta && typeof r === 'string' ? `<div style="float:right;margin:0 0 6px 12px"><img src="${VG_LOGO}" alt="Vigia Mais MT" style="height:64px;width:auto"></div>` + r : r;
 };
+
+/* =====================================================================
+   EducaSEG+ 5.13 — Vigia Mais · pedidos de equipamentos e controle de patrimônio
+   as regionais pedem câmeras e equipamentos para as escolas do território; o órgão central
+   analisa, aprova, registra a entrega (processo e nº de patrimônio) ou nega com justificativa.
+   Tudo com histórico. Conectado: servidor (aba VigiaPedidos). Modo local: neste navegador.
+   ===================================================================== */
+ICONES.inbox = '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>';
+ICONES.chat = '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>';
+try {
+    ACOES_CAT.push({ k: 'vigiaSolicitar', g: 'Proteção', t: 'Pedir equipamentos do Vigia Mais', d: 'Abre pedidos de câmeras, switch, nobreak e armário para escolas do próprio território.', r: 1, ico: 'cctv' });
+    ACOES_CAT.push({ k: 'vigiaAtender', g: 'Proteção', t: 'Atender pedidos do Vigia Mais', d: 'Órgão central: analisa, aprova, registra a entrega e o patrimônio, ou nega os pedidos.', r: 2, ico: 'check' });
+    ACAO.vigiaSolicitar = ACOES_CAT[ACOES_CAT.length - 2]; ACAO.vigiaAtender = ACOES_CAT[ACOES_CAT.length - 1];
+    const _ppV50 = perfisPadrao;
+    perfisPadrao = function () {
+        const P = _ppV50();
+        ['INTELIGENCIA', 'DRE', 'DRE_GESTOR', 'DRE_TECNICO'].forEach(k => { if (P[k] && !P[k].acoes.includes('vigiaSolicitar')) P[k].acoes.push('vigiaSolicitar'); });
+        if (P.INTELIGENCIA && !P.INTELIGENCIA.acoes.includes('vigiaAtender')) P.INTELIGENCIA.acoes.push('vigiaAtender');
+        return P;
+    };
+} catch (e) { }
+
+const VGP_ST = {
+    'Aberta': { c: '#2563eb', i: 'inbox', d: 'Aguardando o órgão central' },
+    'Em análise': { c: '#7c3aed', i: 'search', d: 'O órgão central está avaliando' },
+    'Aprovada': { c: '#0891b2', i: 'check', d: 'Aprovada, aguardando entrega' },
+    'Atendida parcialmente': { c: '#ca8a04', i: 'layers', d: 'Parte dos equipamentos entregue' },
+    'Atendida': { c: '#16a34a', i: 'check', d: 'Equipamentos entregues' },
+    'Negada': { c: '#dc2626', i: 'x', d: 'Não atendida, com justificativa' },
+    'Cancelada': { c: '#64748b', i: 'x', d: 'Cancelada por quem pediu' }
+};
+const VGP_MOTIVOS = ['Reposição por furto ou vandalismo', 'Reposição por defeito', 'Complementação', 'Nova instalação', 'Ampliação de cobertura', 'Outro'];
+const VGP_PRIOR = { Normal: '#64748b', Alta: '#ea580c', Urgente: '#dc2626' };
+const VGP_ABERTOS = ['Aberta', 'Em análise'], VGP_ESPERA = ['Aprovada', 'Atendida parcialmente'], VGP_FINAIS = ['Atendida', 'Negada', 'Cancelada'];
+const VGP = { lista: [], carregado: false, carregando: false, erro: '', podePedir: false, podeAtender: false, vista: 'pedidos', st: 'abertos', q: '' };
+const VGP_LS = 'esp_vgp_v1';
+const vgpChip = st => { const o = VGP_ST[st] || { c: '#64748b' }; return `<span class="vg-st" style="--c:${o.c}">${esc(st)}</span>`; };
+const vgpItensTxt = o => VG_ITENS.filter(([k]) => o && +o[k]).map(([k, t]) => `${fmtN(+o[k])} ${t.toLowerCase().replace(/^câmeras /, 'câm. ')}`).join(', ') || '–';
+const vgpTot = o => VG_ITENS.reduce((a, [k]) => a + (+((o || {})[k]) || 0), 0);
+const vgpDias = p => Math.max(0, Math.floor(((VGP_FINAIS.includes(p.status) ? new Date(p.atualizadoEm || p.em) : new Date()) - new Date(p.em)) / DIA));
+
+/* ---------- dados: servidor ou navegador ---------- */
+function vgpLocalLer() { try { return JSON.parse(localStorage.getItem(VGP_LS) || '[]'); } catch (e) { return []; } }
+function vgpLocalGravar(l) { try { localStorage.setItem(VGP_LS, JSON.stringify(l)); } catch (e) { toast('O navegador não tem espaço para guardar o pedido', 'alerta'); } }
+function vgpItensN(o) { const r = {}; VG_ITENS.forEach(([k]) => { r[k] = Math.max(0, Math.min(999, Math.round(+((o || {})[k]) || 0))); }); return r; }
+// mesmas regras do servidor (Codigo.gs, atualizarPedido_), para o modo local
+function vgpAplicar(p, d, nome, central, meu) {
+    const tipo = d.tipo, obs = String(d.obs || '').trim(), de = p.status; let para = de;
+    const exige = (c, m) => { if (!c) throw new Error(m); };
+    if (tipo === 'comentar') exige(obs.length >= 2, 'Escreva o comentário.');
+    else if (tipo === 'cancelar') { exige(meu || central, 'Só quem pediu ou o órgão central pode cancelar.'); exige(VGP_ABERTOS.includes(de), 'Só dá para cancelar pedidos ainda não aprovados.'); para = 'Cancelada'; }
+    else {
+        exige(central, 'Só o órgão central atende pedidos.');
+        if (tipo === 'analisar') { exige(de === 'Aberta', 'O pedido já saiu da fila.'); para = 'Em análise'; }
+        else if (tipo === 'aprovar') { exige(VGP_ABERTOS.includes(de), 'Só dá para aprovar pedidos abertos ou em análise.'); const a = vgpItensN(d.aprovado || p.itens); exige(vgpTot(a) > 0, 'Aprove ao menos um equipamento, ou negue o pedido.'); p.aprovado = a; para = 'Aprovada'; if (d.previsao) p.previsao = new Date(d.previsao).toISOString(); }
+        else if (tipo === 'atender') {
+            exige(['Aberta', 'Em análise', 'Aprovada', 'Atendida parcialmente'].includes(de), 'Este pedido não está aguardando entrega.');
+            const e = vgpItensN(d.entregue); exige(vgpTot(e) > 0, 'Informe o que foi entregue.');
+            if (!p.aprovado) p.aprovado = vgpItensN(p.itens);
+            p.entregue = p.entregue || {}; VG_ITENS.forEach(([k]) => { p.entregue[k] = (+p.entregue[k] || 0) + e[k]; });
+            para = VG_ITENS.every(([k]) => (p.entregue[k] || 0) >= (+p.aprovado[k] || 0)) ? 'Atendida' : 'Atendida parcialmente';
+            if (d.processo) p.processo = [p.processo, d.processo].filter(Boolean).join(' · ');
+            if (d.patrimonio) p.patrimonio = [p.patrimonio, d.patrimonio].filter(Boolean).join(' · ');
+        }
+        else if (tipo === 'negar') { exige(!VGP_FINAIS.includes(de) && de !== 'Atendida parcialmente', 'Este pedido já foi concluído.'); exige(obs.length >= 10, 'Explique por que o pedido foi negado.'); para = 'Negada'; }
+        else if (tipo === 'reabrir') { exige(['Negada', 'Cancelada'].includes(de), 'Só dá para reabrir pedidos negados ou cancelados.'); para = 'Em análise'; }
+        else throw new Error('Ação desconhecida no pedido.');
+        if (obs) p.resposta = obs;
+    }
+    const h = { em: new Date().toISOString(), por: nome, tipo, de, para, obs };
+    if (tipo === 'aprovar') h.itens = p.aprovado; if (tipo === 'atender') h.itens = vgpItensN(d.entregue);
+    p.hist = (p.hist || []).concat([h]); p.status = para; p.atualizadoEm = h.em; p.atualizadoPor = nome;
+    return p;
+}
+async function vgpApi(acao, dados) {
+    if (conectado()) return api(acao, dados);
+    const L = vgpLocalLer(), nome = (USUARIO && USUARIO.nome) || 'Modo local';
+    if (acao === 'vgPedidos') return { ok: true, pedidos: L.map(p => Object.assign({}, p, { meu: true })), podePedir: true, podeAtender: true };
+    if (acao === 'vgPedir') {
+        const d = dados.pedido, itens = vgpItensN(d.itens);
+        if (!d.dre || !d.escola) throw new Error('Informe a DRE e a escola.');
+        if (!vgpTot(itens)) throw new Error('Informe a quantidade de ao menos um equipamento.');
+        if (String(d.justificativa || '').trim().length < 10) throw new Error('Explique o motivo do pedido (ao menos uma frase).');
+        const agora = new Date().toISOString(), id = 'SOL-' + new Date().getFullYear() + '-' + String(L.length + 1).padStart(4, '0');
+        L.push({ id, em: agora, nome, dre: d.dre, mun: d.mun || '', cod: d.cod || '', escola: d.escola, motivo: d.motivo, prioridade: d.prioridade || 'Normal', itens, justificativa: d.justificativa, status: 'Aberta', aprovado: null, entregue: {}, processo: '', patrimonio: '', resposta: '', atualizadoEm: agora, atualizadoPor: nome, hist: [{ em: agora, por: nome, tipo: 'criar', para: 'Aberta', obs: '' }], previsao: '' });
+        vgpLocalGravar(L); return { ok: true, id };
+    }
+    if (acao === 'vgPedidoAtualizar') {
+        const p = L.find(x => x.id === dados.dados.id); if (!p) throw new Error('Pedido não encontrado.');
+        vgpAplicar(p, dados.dados, nome, true, true); vgpLocalGravar(L); return { ok: true, id: p.id, status: p.status };
+    }
+    throw new Error('Ação desconhecida');
+}
+async function vgpCarregar(forcar) {
+    if (VGP.carregando || (VGP.carregado && !forcar)) return;
+    VGP.carregando = true; VGP.erro = '';
+    try { const r = await vgpApi('vgPedidos'); VGP.lista = r.pedidos || []; VGP.podePedir = !!r.podePedir; VGP.podeAtender = !!r.podeAtender; VGP.carregado = true; }
+    catch (e) { VGP.erro = e.message; }
+    VGP.carregando = false;
+    vgpBolha();
+    if (ABA === 'vigia' && VG.aba === 'solic') vgPainel();
+}
+function vgpBolha() {
+    const b = $('bolha-vigia'); if (!b) return;
+    const n = VGP.podeAtender ? VGP.lista.filter(p => p.status === 'Aberta').length : 0;
+    b.hidden = !n; b.textContent = n; b.title = n ? n + ' pedido(s) de equipamento aguardando o órgão central' : '';
+}
+const vgpNoTerr = p => (!VG.fDre || vgDk(p.dre) === vgDk(VG.fDre)) && (!VG.fMun || vgMk(p.mun) === vgMk(VG.fMun));
+const vgpTerr = () => VGP.lista.filter(vgpNoTerr);
+
+/* ---------- aba Solicitações ---------- */
+const _vgSolicPlanilha = vgSolic;
+vgSolic = function (K) {
+    if (!VGP.carregado && !VGP.carregando) { vgpCarregar(); }
+    const L = vgpTerr();
+    const ab = L.filter(p => VGP_ABERTOS.includes(p.status)), es = L.filter(p => VGP_ESPERA.includes(p.status)), at = L.filter(p => p.status === 'Atendida'), ng = L.filter(p => ['Negada', 'Cancelada'].includes(p.status));
+    const resp = L.map(p => { const h = (p.hist || []).find(x => !['criar', 'comentar', 'cancelar'].includes(x.tipo)); return h ? (new Date(h.em) - new Date(p.em)) / DIA : null; }).filter(x => x != null);
+    const entregues = L.reduce((a, p) => a + vgpTot(p.entregue), 0);
+    const kp = (c, i, t, v, s, on) => `<div class="kpi${on ? ' clic' : ''}" style="--c:${c}"${on ? ` onclick="${on}"` : ''}><div class="r">${ic(i)}${t}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+    const vistas = [['pedidos', 'Pedidos', 'doc'], ['patrimonio', 'Patrimônio pedido × entregue', 'layers'], ['planilha', 'Planilha do programa', 'grid']];
+    return `<div class="kpis vg-kpis">
+        ${kp('#2563eb', 'inbox', 'Aguardando resposta', fmtN(ab.length), `${fmtN(ab.filter(p => p.prioridade !== 'Normal').length)} com prioridade alta ou urgente`, "VGP.vista='pedidos';VGP.st='abertos';vgPainel()")}
+        ${kp('#0891b2', 'clock', 'Aprovados aguardando entrega', fmtN(es.length), `${fmtN(es.reduce((a, p) => a + Math.max(0, vgpTot(p.aprovado) - vgpTot(p.entregue)), 0))} equipamentos a entregar`, "VGP.vista='pedidos';VGP.st='espera';vgPainel()")}
+        ${kp('#16a34a', 'check', 'Atendidos', fmtN(at.length), `${fmtN(entregues)} equipamentos entregues`, "VGP.vista='pedidos';VGP.st='atendida';vgPainel()")}
+        ${kp('#dc2626', 'x', 'Negados ou cancelados', fmtN(ng.length), 'com justificativa no histórico', "VGP.vista='pedidos';VGP.st='encerrada';vgPainel()")}
+        ${kp('#7c3aed', 'activity', 'Tempo de resposta', resp.length ? (resp.reduce((a, b) => a + b, 0) / resp.length).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '<small> dias</small>' : '–', 'média até a primeira resposta do órgão central')}
+    </div>
+    <div class="vgp-barra"><div class="seg" id="vgp-vista">${vistas.map(([k, t, i]) => `<button data-v="${k}" class="${VGP.vista === k ? 'ativo' : ''}">${ic(i)}${t}</button>`).join('')}</div>
+        ${VGP.podePedir || (!conectado() && USUARIO) ? `<button class="btn btn-p btn-sm" onclick="vgpNovo()">${ic('plus')}Nova solicitação</button>` : ''}</div>
+    ${VGP.erro ? `<div class="aviso alerta">${ic('alerta')}<div>${esc(VGP.erro)}</div></div>` : ''}
+    <div id="vgp-cont">${VGP.vista === 'planilha' ? `<p class="dica" style="margin:0 0 10px">Pedidos registrados pela equipe do programa na planilha de controle (aba SOLICITAÇÃO DE CÂMERAS). Os pedidos feitos pelo sistema ficam em "Pedidos".</p>${_vgSolicPlanilha(K)}` : VGP.vista === 'patrimonio' ? vgpPatrimonioHtml(L) : vgpListaHtml(L)}</div>`;
+};
+const _vgPainelV50 = vgPainel;
+vgPainel = function () {
+    _vgPainelV50.apply(this, arguments);
+    if (VG.aba !== 'solic') return;
+    document.querySelectorAll('#vgp-vista button').forEach(b => b.onclick = () => { VGP.vista = b.dataset.v; vgPainel(); });
+    document.querySelectorAll('#vgp-st button').forEach(b => b.onclick = () => { VGP.st = b.dataset.s; vgPainel(); });
+    const q = $('vgp-q'); if (q) { let t; q.oninput = () => { clearTimeout(t); t = setTimeout(() => { VGP.q = q.value; vgPainel(); const i = $('vgp-q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); }; }
+};
+// contador da aba: pedidos aguardando
+const _rVigiaV50 = rVigia;
+rVigia = function () {
+    _rVigiaV50.apply(this, arguments);
+    const b = document.querySelector('#cont-vigia .rx-aba[data-a="solic"]'); if (!b) return;
+    const n = vgpTerr().filter(p => VGP_ABERTOS.includes(p.status) || VGP_ESPERA.includes(p.status)).length;
+    let i = b.querySelector('i'); if (!i) { i = document.createElement('i'); b.appendChild(i); }
+    i.textContent = fmtN(n); i.className = n ? 'alerta' : ''; i.title = 'Pedidos aguardando resposta ou entrega';
+    if (!VGP.carregado && !VGP.carregando && VG.d) vgpCarregar().then(() => { if (ABA === 'vigia') { const x = document.querySelector('#cont-vigia .rx-aba[data-a="solic"] i'); const m = vgpTerr().filter(p => VGP_ABERTOS.includes(p.status) || VGP_ESPERA.includes(p.status)).length; if (x) { x.textContent = fmtN(m); x.className = m ? 'alerta' : ''; } } });
+};
+const VGP_FILTROS = [['abertos', 'Aguardando resposta', p => VGP_ABERTOS.includes(p.status)], ['espera', 'Aguardando entrega', p => VGP_ESPERA.includes(p.status)], ['atendida', 'Atendidos', p => p.status === 'Atendida'], ['encerrada', 'Negados e cancelados', p => ['Negada', 'Cancelada'].includes(p.status)], ['meus', 'Meus pedidos', p => p.meu], ['todos', 'Todos', () => true]];
+function vgpListaHtml(L) {
+    const f = (VGP_FILTROS.find(x => x[0] === VGP.st) || VGP_FILTROS[0])[2], q = chave(VGP.q);
+    const pr = { Urgente: 0, Alta: 1, Normal: 2 };
+    const V = L.filter(f).filter(p => !q || chave(p.id + ' ' + p.escola + ' ' + p.mun + ' ' + p.dre + ' ' + p.motivo + ' ' + (p.nome || '')).includes(q))
+        .sort((a, b) => (VGP_FINAIS.includes(a.status) - VGP_FINAIS.includes(b.status)) || (pr[a.prioridade] - pr[b.prioridade]) || String(b.em).localeCompare(String(a.em)));
+    return `<div class="card card-pad vg-filtros"><div class="busca">${ic('search')}<input class="campo" id="vgp-q" placeholder="Buscar pedido, escola, município ou motivo" value="${esc(VGP.q)}"></div>
+        <div class="rl-chips" id="vgp-st">${VGP_FILTROS.map(([k, t, fn]) => `<button class="chip${VGP.st === k ? ' ativo' : ''}" data-s="${k}">${t} <b>${fmtN(L.filter(fn).length)}</b></button>`).join('')}</div></div>
+    <div class="card">${V.length ? `<div class="tab-wrap"><table class="tab vg-tab"><thead><tr><th>Pedido</th><th>Escola</th><th>Motivo</th><th>Equipamentos</th><th>Situação</th><th class="num">Dias</th></tr></thead><tbody>
+    ${V.map(p => `<tr class="clic" onclick="vgpFicha('${esc(p.id)}')"><td><b>${esc(p.id)}</b><small class="mut" style="display:block">${fmtD(new Date(p.em))}${p.nome ? ' · ' + esc(p.nome) : ''}</small></td><td><b>${esc(p.escola)}</b><small class="mut" style="display:block">${esc(tituloPt(String(p.mun || '').toLowerCase()))} · ${esc(nomeDreVg(p.dre))}</small></td><td>${esc(p.motivo)}${p.prioridade !== 'Normal' ? ` <span class="vg-st" style="--c:${VGP_PRIOR[p.prioridade]}">${esc(p.prioridade.toLowerCase())}</span>` : ''}</td><td class="peq">${esc(vgpItensTxt(p.itens))}${vgpTot(p.entregue) ? `<small class="mut" style="display:block">entregue: ${esc(vgpItensTxt(p.entregue))}</small>` : ''}</td><td>${vgpChip(p.status)}</td><td class="num">${fmtN(vgpDias(p))}</td></tr>`).join('')}
+    </tbody></table></div>` : `<div class="vazio">${ic('inbox')}${VGP.carregando ? 'Carregando os pedidos…' : L.length ? 'Nenhum pedido com esse filtro.' : 'Nenhum pedido de equipamento ainda.' + (VGP.podePedir || !conectado() ? ' Use "Nova solicitação" para abrir o primeiro.' : '')}</div>`}</div>`;
+}
+function vgpPatrimonioHtml(L) {
+    const val = L.filter(p => !['Negada', 'Cancelada'].includes(p.status));
+    const soma = (arr, campo, k) => arr.reduce((a, p) => a + (+((p[campo] || {})[k]) || 0), 0);
+    const linhas = VG_ITENS.map(([k, t, i]) => { const ped = soma(val, 'itens', k), apr = soma(val.filter(p => p.aprovado), 'aprovado', k), ent = soma(val, 'entregue', k); return { k, t, i, ped, apr, ent, pend: Math.max(0, apr - ent) }; });
+    const porDre = new Map(); val.forEach(p => { const o = porDre.get(p.dre) || { dre: p.dre, n: 0, ped: 0, apr: 0, ent: 0, ab: 0 }; o.n++; o.ped += vgpTot(p.itens); o.apr += vgpTot(p.aprovado); o.ent += vgpTot(p.entregue); if (!VGP_FINAIS.includes(p.status)) o.ab++; porDre.set(p.dre, o); });
+    const entregas = []; L.forEach(p => (p.hist || []).filter(h => h.tipo === 'atender').forEach(h => entregas.push({ p, h })));
+    entregas.sort((a, b) => String(b.h.em).localeCompare(String(a.h.em)));
+    return `<div class="card"><div class="card-pad" style="padding-bottom:6px"><div class="card-tit" style="margin:0"><div class="ico" style="--c:#b45309">${ic('layers')}</div><div><h3>Controle de patrimônio</h3><p>Equipamentos pedidos pelo sistema, aprovados pelo órgão central e efetivamente entregues (pedidos negados e cancelados ficam fora)</p></div></div></div>
+        <div class="tab-wrap"><table class="tab vg-tab"><thead><tr><th>Equipamento</th><th class="num">Pedido</th><th class="num">Aprovado</th><th class="num">Entregue</th><th class="num">A entregar</th><th style="width:28%">Entregue do aprovado</th></tr></thead><tbody>
+        ${linhas.map(o => `<tr><td>${ic(o.i)} ${o.t}</td><td class="num">${fmtN(o.ped)}</td><td class="num">${fmtN(o.apr)}</td><td class="num"><b>${fmtN(o.ent)}</b></td><td class="num">${o.pend ? `<b style="color:var(--c-alto)">${fmtN(o.pend)}</b>` : '0'}</td><td><div class="vg-tb"><i style="width:${o.apr ? Math.min(100, o.ent / o.apr * 100) : 0}%;background:#16a34a"></i></div></td></tr>`).join('')}
+        </tbody></table></div></div>
+    <div class="grade vg-g2">
+        <div class="card"><div class="card-pad" style="padding-bottom:6px"><div class="card-tit" style="margin:0"><div class="ico" style="--c:#0891b2">${ic('map')}</div><div><h3>Por DRE</h3><p>Quantidade de equipamentos</p></div></div></div>
+            ${porDre.size ? `<div class="tab-wrap"><table class="tab vg-tab"><thead><tr><th>DRE</th><th class="num">Pedidos</th><th class="num">Em aberto</th><th class="num">Pedido</th><th class="num">Aprovado</th><th class="num">Entregue</th></tr></thead><tbody>${[...porDre.values()].sort((a, b) => b.ped - a.ped).map(o => `<tr><td><b>${esc(nomeDreVg(o.dre))}</b></td><td class="num">${fmtN(o.n)}</td><td class="num">${fmtN(o.ab)}</td><td class="num">${fmtN(o.ped)}</td><td class="num">${fmtN(o.apr)}</td><td class="num">${fmtN(o.ent)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="vazio peq">Sem pedidos.</div>`}</div>
+        <div class="card"><div class="card-pad" style="padding-bottom:6px"><div class="card-tit" style="margin:0"><div class="ico" style="--c:#16a34a">${ic('check')}</div><div><h3>Entregas registradas</h3><p>Com processo e número de patrimônio</p></div></div></div>
+            ${entregas.length ? `<div class="tab-wrap"><table class="tab vg-tab"><thead><tr><th>Data</th><th>Escola</th><th>Entregue</th><th>Processo · patrimônio</th></tr></thead><tbody>${entregas.slice(0, 80).map(({ p, h }) => `<tr class="clic" onclick="vgpFicha('${esc(p.id)}')"><td class="peq">${fmtD(new Date(h.em))}</td><td><b>${esc(p.escola)}</b><small class="mut" style="display:block">${esc(p.id)}</small></td><td class="peq">${esc(vgpItensTxt(h.itens))}</td><td class="peq">${esc([p.processo, p.patrimonio].filter(Boolean).join(' · ') || '–')}</td></tr>`).join('')}</tbody></table></div>` : `<div class="vazio peq">Nenhuma entrega registrada.</div>`}</div>
+    </div>`;
+}
+
+/* ---------- nova solicitação ---------- */
+function vgpNovo(cod) {
+    if (!VG.d) return toast('Importe a planilha do Vigia Mais primeiro', 'alerta');
+    const T = vgCalc({});
+    const dres = [...new Set(T.escolas.map(e => e.dre))].sort();
+    if (!dres.length) return toast('Não há escolas do Vigia Mais no seu território', 'alerta');
+    const e0 = cod ? T.escolas.find(e => e.cod === cod) : null;
+    const dre0 = e0 ? e0.dre : VG.fDre && dres.includes(VG.fDre) ? VG.fDre : dres[0];
+    abrirModal({ titulo: 'Nova solicitação de equipamentos', sub: 'Vigia Mais MT · o pedido vai para o órgão central', icone: 'cctv', tam: 'grd',
+        corpo: `<div class="form-grade">
+            <div><label class="rot" for="vgp-dre">DRE</label><select class="campo" id="vgp-dre">${dres.map(d => `<option value="${esc(d)}" ${d === dre0 ? 'selected' : ''}>${esc(nomeDreVg(d))}</option>`).join('')}</select></div>
+            <div><label class="rot" for="vgp-mun">Município</label><select class="campo" id="vgp-mun"></select></div>
+            <div class="inteiro"><label class="rot" for="vgp-esc">Escola</label><select class="campo" id="vgp-esc"></select><input class="campo" id="vgp-esc-o" placeholder="Nome da escola" hidden style="margin-top:8px"></div>
+            <div class="inteiro" id="vgp-ctx"></div>
+            <div><label class="rot" for="vgp-mot">Motivo</label><select class="campo" id="vgp-mot">${VGP_MOTIVOS.map(m => `<option>${m}</option>`).join('')}</select></div>
+            <div><label class="rot">Prioridade</label><div class="seg" id="vgp-pri">${Object.keys(VGP_PRIOR).map((p, i) => `<button type="button" data-p="${p}" class="${i === 0 ? 'ativo' : ''}">${p}</button>`).join('')}</div></div>
+            <div class="inteiro"><label class="rot">Equipamentos pedidos</label><div class="vgp-qtd">${VG_ITENS.map(([k, t, i]) => `<label>${ic(i)}<span>${t}</span><input class="campo" type="number" min="0" max="999" step="1" value="0" data-k="${k}" inputmode="numeric"></label>`).join('')}</div></div>
+            <div class="inteiro"><label class="rot" for="vgp-just">Justificativa</label><textarea class="campo" id="vgp-just" rows="3" placeholder="O que aconteceu, onde a câmera faz falta, se há boletim de ocorrência ou ocorrências no Livro…"></textarea></div>
+        </div><div id="vgp-erro"></div>`,
+        pe: `<button class="btn btn-s" data-fechar>Cancelar</button><button class="btn btn-p" id="vgp-ok">${ic('check')}Enviar pedido</button>` });
+    const sel = () => ({ dre: $('vgp-dre').value, mun: $('vgp-mun').value, cod: $('vgp-esc').value });
+    const munsDe = d => [...new Set(T.escolas.filter(e => e.dre === d).map(e => e.mun))].sort((a, b) => a.localeCompare(b, 'pt'));
+    const preMun = (m0) => { const ms = munsDe($('vgp-dre').value); $('vgp-mun').innerHTML = ms.map(m => `<option value="${esc(m)}" ${m === m0 ? 'selected' : ''}>${esc(tituloPt(m.toLowerCase()))}</option>`).join(''); preEsc(); };
+    const preEsc = (c0) => { const { dre, mun } = sel(); const es = T.escolas.filter(e => e.dre === dre && e.mun === mun).sort((a, b) => a.nome.localeCompare(b.nome, 'pt')); $('vgp-esc').innerHTML = es.map(e => `<option value="${esc(e.cod)}" ${e.cod === c0 ? 'selected' : ''}>${esc(e.nome)}</option>`).join('') + '<option value="_outra">Outra escola (não está na planilha do programa)</option>'; ctx(); };
+    const ctx = () => {
+        const c = $('vgp-esc').value; $('vgp-esc-o').hidden = c !== '_outra';
+        const e = T.porCod.get(c);
+        const abertos = VGP.lista.filter(p => p.cod === c && !VGP_FINAIS.includes(p.status));
+        $('vgp-ctx').innerHTML = e ? `<div class="vg-gav" style="--c:${vgBanda(e.pFora * 100)[2]};margin:0"><span class="ic">${ic('cctv')}</span><div><b>${fmtN(e.nCam || e.total)} câmera(s) · ${fmtN(e.no)} no ar · ${fmtN(e.fora)} fora do ar</b><small>Entregue: ${esc(vgpItensTxt(e))}${e.liv.n ? ` · ${fmtN(e.liv.n)} ocorrência(s) no Livro em 90 dias${e.liv.g ? `, ${fmtN(e.liv.g)} graves` : ''}` : ''}${e.furto ? ` · <b style="color:var(--c-crit)">${esc(e.furto)}</b>` : ''}</small></div></div>${abertos.length ? `<div class="aviso alerta" style="margin-top:8px">${ic('alerta')}<div>Esta escola já tem ${abertos.length} pedido(s) em andamento: ${abertos.map(p => esc(p.id) + ' (' + esc(p.status.toLowerCase()) + ')').join(', ')}.</div></div>` : ''}` : '';
+    };
+    $('vgp-dre').onchange = () => preMun(); $('vgp-mun').onchange = () => preEsc(); $('vgp-esc').onchange = ctx;
+    preMun(e0 ? e0.mun : VG.fMun); if (e0) preEsc(e0.cod);
+    let pri = 'Normal'; $('vgp-pri').querySelectorAll('button').forEach(b => b.onclick = () => { pri = b.dataset.p; $('vgp-pri').querySelectorAll('button').forEach(x => x.classList.toggle('ativo', x === b)); });
+    $('vgp-ok').onclick = async () => {
+        const { dre, mun, cod } = sel(), e = T.porCod.get(cod);
+        const itens = {}; document.querySelectorAll('.vgp-qtd input').forEach(i => itens[i.dataset.k] = +i.value || 0);
+        const pedido = { dre, mun, cod: e ? cod : '', escola: e ? e.nome : $('vgp-esc-o').value.trim(), motivo: $('vgp-mot').value, prioridade: pri, itens, justificativa: $('vgp-just').value.trim() };
+        const er = m => { $('vgp-erro').innerHTML = `<div class="aviso alerta" style="margin-top:12px">${ic('alerta')}<div>${esc(m)}</div></div>`; };
+        if (!pedido.escola) return er('Informe a escola.');
+        if (!vgpTot(itens)) return er('Informe a quantidade de ao menos um equipamento.');
+        if (pedido.justificativa.length < 10) return er('Explique o motivo do pedido (ao menos uma frase).');
+        $('vgp-ok').disabled = true; $('vgp-ok').innerHTML = `${ic('clock')}Enviando…`;
+        try { const r = await vgpApi('vgPedir', { pedido }); fecharModal(); toast('Pedido ' + r.id + ' enviado ao órgão central', 'check'); await vgpCarregar(true); VG.aba = 'solic'; VGP.vista = 'pedidos'; VGP.st = 'abertos'; if (ABA === 'vigia') rVigia(); vgpFicha(r.id); }
+        catch (x) { er(x.message); $('vgp-ok').disabled = false; $('vgp-ok').innerHTML = `${ic('check')}Enviar pedido`; }
+    };
+}
+
+/* ---------- ficha do pedido ---------- */
+const VGP_ROT = { criar: 'Pedido aberto', analisar: 'Em análise', aprovar: 'Aprovado', atender: 'Entrega registrada', negar: 'Negado', cancelar: 'Cancelado', reabrir: 'Reaberto', comentar: 'Comentário' };
+function vgpFicha(id) {
+    const p = VGP.lista.find(x => x.id === id); if (!p) return;
+    const o = VGP_ST[p.status] || {}, central = VGP.podeAtender || !conectado(), meu = p.meu || !conectado();
+    const e = VG.d ? (vgCalc({}).porCod.get(p.cod)) : null;
+    const lin = (t, a) => `<td class="num">${a && +a[t] ? fmtN(+a[t]) : '–'}</td>`;
+    const acoes = [];
+    if (central && p.status === 'Aberta') acoes.push(['analisar', 'search', 'Colocar em análise', 'btn-s']);
+    if (central && VGP_ABERTOS.includes(p.status)) acoes.push(['aprovar', 'check', 'Aprovar', 'btn-p']);
+    if (central && ['Aberta', 'Em análise', 'Aprovada', 'Atendida parcialmente'].includes(p.status)) acoes.push(['atender', 'cctv', 'Registrar entrega', p.status === 'Aprovada' || p.status === 'Atendida parcialmente' ? 'btn-p' : 'btn-s']);
+    if (central && !VGP_FINAIS.includes(p.status) && p.status !== 'Atendida parcialmente') acoes.push(['negar', 'x', 'Negar', 'btn-s vgp-neg']);
+    if ((meu || central) && VGP_ABERTOS.includes(p.status)) acoes.push(['cancelar', 'x', 'Cancelar pedido', 'btn-s']);
+    if (central && ['Negada', 'Cancelada'].includes(p.status)) acoes.push(['reabrir', 'repeat', 'Reabrir', 'btn-s']);
+    acoes.push(['comentar', 'chat', 'Comentar', 'btn-s']);
+    const topo = `<div class="fa-topo"><span class="ua-av g" style="--c:${o.c}">${ic(o.i || 'doc')}</span><div><h3>${esc(p.id)} · ${esc(p.escola)}</h3><p>${esc(tituloPt(String(p.mun || '').toLowerCase()))} · ${esc(nomeDreVg(p.dre))} · aberto em ${fmtDH(new Date(p.em))}${p.nome ? ' por ' + esc(p.nome) : ''}</p><div class="fa-ch">${vgpChip(p.status)}<span class="vg-st" style="--c:${VGP_PRIOR[p.prioridade] || '#64748b'}">prioridade ${esc(String(p.prioridade).toLowerCase())}</span><span class="vg-st" style="--c:#475569">${esc(p.motivo)}</span></div></div></div>`;
+    const corpo = `${acoes.length ? `<div class="vgp-acoes">${acoes.map(([t, i, r, c]) => `<button class="btn ${c} btn-sm" data-t="${t}">${ic(i)}${r}</button>`).join('')}</div>` : ''}
+    <p class="dica" style="margin:0 0 12px">${ic(o.i || 'info')} ${esc(o.d || '')}${p.previsao ? ` · previsão de entrega: <b>${fmtD(new Date(p.previsao))}</b>` : ''} · ${fmtN(vgpDias(p))} dia(s) ${VGP_FINAIS.includes(p.status) ? 'até a conclusão' : 'em andamento'}</p>
+    ${e ? `<div class="vg-gav" style="--c:${vgBanda(e.pFora * 100)[2]}"><span class="ic">${ic('cctv')}</span><div><b>Hoje na escola: ${fmtN(e.nCam || e.total)} câmera(s) · ${fmtN(e.no)} no ar · ${fmtN(e.fora)} fora do ar</b><small>${e.liv.n ? `${fmtN(e.liv.n)} ocorrência(s) no Livro em 90 dias${e.liv.g ? ', ' + fmtN(e.liv.g) + ' graves' : ''}` : 'Sem ocorrências no Livro em 90 dias'}</small></div><button class="btn btn-s btn-sm" onclick="vgFicha('${esc(e.cod)}')">Ver câmeras</button></div>` : ''}
+    <section class="fa-sec"><h4>${ic('layers')}Equipamentos</h4><div class="tab-wrap"><table class="tab vg-tab"><thead><tr><th>Item</th><th class="num">Pedido</th><th class="num">Aprovado</th><th class="num">Entregue</th></tr></thead><tbody>${VG_ITENS.filter(([k]) => +p.itens[k] || (p.aprovado && +p.aprovado[k]) || (p.entregue && +p.entregue[k])).map(([k, t]) => `<tr><td>${t}</td>${lin(k, p.itens)}${lin(k, p.aprovado)}${lin(k, p.entregue)}</tr>`).join('')}</tbody></table></div>
+        ${p.processo || p.patrimonio ? `<dl class="dados-lista" style="margin-top:10px">${p.processo ? `<div><dt>Processo</dt><dd>${esc(p.processo)}</dd></div>` : ''}${p.patrimonio ? `<div><dt>Nº de patrimônio</dt><dd>${esc(p.patrimonio)}</dd></div>` : ''}</dl>` : ''}</section>
+    <section class="fa-sec"><h4>${ic('doc')}Justificativa</h4><p style="margin:0;white-space:pre-wrap">${esc(p.justificativa)}</p>${p.resposta ? `<div class="aviso" style="margin-top:10px">${ic('chat')}<div><b>Resposta do órgão central</b><br>${esc(p.resposta)}</div></div>` : ''}</section>
+    <section class="fa-sec"><h4>${ic('clock')}Histórico</h4><ol class="vgp-hist">${(p.hist || []).slice().reverse().map(h => `<li style="--c:${(VGP_ST[h.para] || {}).c || '#64748b'}"><i></i><div><b>${VGP_ROT[h.tipo] || esc(h.tipo)}</b>${h.de && h.para && h.de !== h.para ? ` <small class="mut">${esc(h.de)} → ${esc(h.para)}</small>` : ''}<small class="mut" style="display:block">${fmtDH(new Date(h.em))} · ${esc(h.por || '')}</small>${h.itens ? `<span class="peq">${esc(vgpItensTxt(h.itens))}</span>` : ''}${h.obs ? `<p>${esc(h.obs)}</p>` : ''}</div></li>`).join('')}</ol></section>`;
+    abrirGaveta(topo, corpo);
+    document.querySelectorAll('#gaveta .vgp-acoes button').forEach(b => b.onclick = () => vgpAcao(p, b.dataset.t));
+}
+function vgpAcao(p, tipo) {
+    const qtd = (pre, val) => `<div class="vgp-qtd">${VG_ITENS.map(([k, t, i]) => `<label>${ic(i)}<span>${t}</span><input class="campo" type="number" min="0" max="999" value="${val[k] || 0}" data-k="${k}" data-g="${pre}" inputmode="numeric"></label>`).join('')}</div>`;
+    const falta = {}; const base = p.aprovado || p.itens; VG_ITENS.forEach(([k]) => falta[k] = Math.max(0, (+base[k] || 0) - (+((p.entregue || {})[k]) || 0)));
+    const T = {
+        analisar: ['Colocar em análise', 'O pedido sai da fila e quem pediu é avisado no histórico.', '', 'Observação (opcional)'],
+        aprovar: ['Aprovar pedido', 'Ajuste as quantidades aprovadas, se for o caso.', `<label class="rot">Quantidades aprovadas</label>${qtd('a', p.itens)}<div style="margin-top:10px"><label class="rot" for="vgp-prev">Previsão de entrega (opcional)</label><input class="campo" type="date" id="vgp-prev"></div>`, 'Observação para a DRE (opcional)'],
+        atender: ['Registrar entrega', 'Informe o que foi entregue agora. Entregas em partes somam até completar o aprovado.', `<label class="rot">Entregue agora</label>${qtd('e', falta)}<div class="form-grade" style="margin-top:10px"><div><label class="rot" for="vgp-proc">Processo (SEI ou outro)</label><input class="campo" id="vgp-proc" placeholder="Ex.: SEDUC-PRO-2026/12345"></div><div><label class="rot" for="vgp-pat">Nº de patrimônio (tombamento)</label><input class="campo" id="vgp-pat" placeholder="Separe por vírgula"></div></div>`, 'Observação (opcional)'],
+        negar: ['Negar pedido', 'A justificativa fica registrada e aparece para a DRE.', '', 'Justificativa (obrigatória)'],
+        cancelar: ['Cancelar pedido', 'O pedido sai da fila do órgão central.', '', 'Motivo do cancelamento (opcional)'],
+        reabrir: ['Reabrir pedido', 'O pedido volta para análise.', '', 'Observação (opcional)'],
+        comentar: ['Comentar', 'O comentário fica no histórico do pedido, visível para quem acompanha.', '', 'Comentário']
+    }[tipo];
+    abrirModal({ titulo: T[0] + ' · ' + p.id, sub: esc(p.escola), icone: tipo === 'negar' || tipo === 'cancelar' ? 'x' : 'check', tam: tipo === 'atender' || tipo === 'aprovar' ? 'grd' : '',
+        corpo: `<p class="dica" style="margin-top:0">${T[1]}</p>${T[2]}<label class="rot" for="vgp-obs" style="margin-top:12px;display:block">${T[3]}</label><textarea class="campo" id="vgp-obs" rows="3"></textarea><div id="vgp-erro"></div>`,
+        pe: `<button class="btn btn-s" data-fechar>Voltar</button><button class="btn ${tipo === 'negar' ? 'btn-d' : 'btn-p'}" id="vgp-ok">${ic('check')}${T[0]}</button>` });
+    $('vgp-ok').onclick = async () => {
+        const d = { id: p.id, tipo, obs: $('vgp-obs').value.trim() };
+        const g = pre => { const o = {}; document.querySelectorAll(`#modal .vgp-qtd input[data-g="${pre}"]`).forEach(i => o[i.dataset.k] = +i.value || 0); return o; };
+        if (tipo === 'aprovar') { d.aprovado = g('a'); if ($('vgp-prev').value) d.previsao = $('vgp-prev').value + 'T12:00:00'; }
+        if (tipo === 'atender') { d.entregue = g('e'); d.processo = $('vgp-proc').value.trim(); d.patrimonio = $('vgp-pat').value.trim(); }
+        $('vgp-ok').disabled = true;
+        try { const r = await vgpApi('vgPedidoAtualizar', { dados: d }); fecharModal(); toast(`${p.id}: ${r.status.toLowerCase()}`, 'check'); await vgpCarregar(true); if (ABA === 'vigia') { const y = document.getElementById('aba-vigia').scrollTop; rVigia(); document.getElementById('aba-vigia').scrollTop = y; } vgpFicha(p.id); }
+        catch (x) { $('vgp-erro').innerHTML = `<div class="aviso alerta" style="margin-top:12px">${ic('alerta')}<div>${esc(x.message)}</div></div>`; $('vgp-ok').disabled = false; }
+    };
+}
+// ficha de câmeras da escola: atalho para pedir equipamento e pedidos da escola
+const _vgFichaV50 = vgFicha;
+vgFicha = function (cod) {
+    _vgFichaV50(cod);
+    const g = document.querySelector('#gaveta .gaveta-corpo'); if (!g) return;
+    const ps = VGP.lista.filter(p => p.cod === String(cod));
+    const pode = VGP.podePedir || !conectado();
+    if (!ps.length && !pode) return;
+    g.insertAdjacentHTML('beforeend', `<section class="fa-sec"><h4>${ic('inbox')}Pedidos de equipamento pelo sistema</h4>${ps.length ? ps.map(p => `<button class="vgp-mini" onclick="vgpFicha('${esc(p.id)}')"><b>${esc(p.id)}</b>${vgpChip(p.status)}<span>${esc(vgpItensTxt(p.itens))}</span><small>${fmtD(new Date(p.em))}</small></button>`).join('') : '<p class="mut peq" style="margin:0 0 8px">Nenhum pedido desta escola.</p>'}${pode ? `<button class="btn btn-s btn-sm" style="margin-top:6px" onclick="fecharGaveta();vgpNovo('${esc(String(cod))}')">${ic('plus')}Pedir equipamento para esta escola</button>` : ''}</section>`);
+};
+// carrega junto com o Vigia Mais
+const _vgCarregarV50 = vgCarregar;
+vgCarregar = async function (forcar) { await _vgCarregarV50(forcar); if (VG.d) vgpCarregar(forcar); };
+
+/* ---------- relatório e apresentação ---------- */
+function vgpResumo(sc) {
+    const L = VGP.lista.filter(p => (!sc.dk || vgDk(p.dre) === sc.dk) && (!sc.mk || vgMk(p.mun) === sc.mk));
+    const val = L.filter(p => !['Negada', 'Cancelada'].includes(p.status));
+    return { L, ab: L.filter(p => VGP_ABERTOS.includes(p.status)), es: L.filter(p => VGP_ESPERA.includes(p.status)), at: L.filter(p => p.status === 'Atendida'), ng: L.filter(p => ['Negada', 'Cancelada'].includes(p.status)), ped: val.reduce((a, p) => a + vgpTot(p.itens), 0), apr: val.reduce((a, p) => a + vgpTot(p.aprovado), 0), ent: val.reduce((a, p) => a + vgpTot(p.entregue), 0) };
+}
+const _docVigiaV50 = documentoVigia;
+documentoVigia = function (sc) {
+    const R = vgpResumo(sc || {});
+    if (R.L.length) {
+        const _m = montarDocumento;
+        montarDocumento = function (o) {
+            const sec = { t: 'Pedidos de equipamentos e patrimônio', html: `<div class="dx-kpis"><div style="--c:#2563eb"><small>Aguardando resposta</small><b>${fmtN(R.ab.length)}</b></div><div style="--c:#0891b2"><small>Aguardando entrega</small><b>${fmtN(R.es.length)}</b></div><div style="--c:#16a34a"><small>Atendidos</small><b>${fmtN(R.at.length)}</b></div><div style="--c:#dc2626"><small>Negados ou cancelados</small><b>${fmtN(R.ng.length)}</b></div></div>
+                <p>Equipamentos pedidos pelas regionais no sistema: <b>${fmtN(R.ped)}</b> · aprovados: <b>${fmtN(R.apr)}</b> · entregues: <b>${fmtN(R.ent)}</b>.</p>
+                <table class="t"><thead><tr><th>Pedido</th><th>Escola</th><th>Motivo</th><th>Equipamentos</th><th>Situação</th><th>Processo · patrimônio</th></tr></thead><tbody>${R.L.slice().sort((a, b) => String(b.em).localeCompare(String(a.em))).slice(0, 120).map(p => `<tr><td>${esc(p.id)}<br><span style="color:#64748b">${fmtD(new Date(p.em))}</span></td><td>${esc(p.escola)}<br><span style="color:#64748b">${esc(tituloPt(String(p.mun).toLowerCase()))}</span></td><td>${esc(p.motivo)}${p.prioridade !== 'Normal' ? ' (' + esc(p.prioridade.toLowerCase()) + ')' : ''}</td><td>${esc(vgpItensTxt(p.itens))}${vgpTot(p.entregue) ? '<br><span style="color:#166534">entregue: ' + esc(vgpItensTxt(p.entregue)) + '</span>' : ''}</td><td><b style="color:${(VGP_ST[p.status] || {}).c}">${esc(p.status)}</b></td><td>${esc([p.processo, p.patrimonio].filter(Boolean).join(' · ') || '–')}</td></tr>`).join('')}</tbody></table>` };
+            const i = o.secoes.findIndex(s => /^Solicitações/.test(s.t));
+            const secoes = o.secoes.slice(); secoes.splice(i < 0 ? Math.max(0, secoes.length - 2) : i, 0, sec);
+            return _m(Object.assign({}, o, { secoes }));
+        };
+        try { return _docVigiaV50(sc); } finally { montarDocumento = _m; }
+    }
+    return _docVigiaV50(sc);
+};
+const _vgSlidesV50 = vgSlides;
+vgSlides = function (K) {
+    const S = _vgSlidesV50(K), R = vgpResumo(K.sc || {});
+    if (!R.L.length) return S;
+    const kp = (i, t, v, s, c, k) => `<div class="apx-kpi" style="--c:${c};--an-i:${k}"><span class="ic">${ic(i)}</span><b data-conta>${v}</b><span class="t">${t}</span><small>${s}</small></div>`;
+    const sl = { t: 'Pedidos de equipamentos', h: `<div class="apx-txt"><small class="k">Pedidos das regionais</small><h2>Pedidos de equipamentos e entregas</h2><p>Pedidos feitos pelas DREs no sistema e respondidos pelo órgão central.</p></div>
+        <div class="apx-kpis">${kp('inbox', 'Aguardando resposta', fmtN(R.ab.length), `${fmtN(R.ab.filter(p => p.prioridade !== 'Normal').length)} alta ou urgente`, '#38bdf8', 0)}${kp('clock', 'Aguardando entrega', fmtN(R.es.length), 'aprovados', '#22d3ee', 1)}${kp('check', 'Atendidos', fmtN(R.at.length), `${fmtN(R.ent)} equipamentos entregues`, '#22c55e', 2)}${kp('x', 'Negados ou cancelados', fmtN(R.ng.length), 'com justificativa', '#f43f5e', 3)}</div>
+        <div class="apx-barras" style="margin-top:3vh">${[['Pedidos', R.ped, '#38bdf8'], ['Aprovados', R.apr, '#22d3ee'], ['Entregues', R.ent, '#22c55e']].map(([t, v, c], k) => `<div style="--an-i:${k}"><span class="nm">${t}</span><span class="br"><i style="width:${(v / Math.max(1, R.ped) * 100).toFixed(1)}%;background:${c}"></i></span><b>${fmtN(v)}</b><span class="apx-var">equip.</span></div>`).join('')}</div>` };
+    const i = S.findIndex(s => s.t === 'Recomendações'); S.splice(i < 0 ? S.length - 2 : i, 0, sl);
+    return S;
+};
+// legenda
+LEGENDAS.vigia.usar.splice(2, 0, 'Na aba "Solicitações", as DREs abrem pedidos de câmeras e equipamentos para as escolas do território e o órgão central analisa, aprova, registra a entrega (processo e nº de patrimônio) ou nega. Tudo fica no histórico de cada pedido.');
 
 </script>
 </body>
