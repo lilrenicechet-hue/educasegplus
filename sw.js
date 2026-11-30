@@ -6,7 +6,7 @@
    e funcionamento offline do sistema. Os dados da API (Google Sheets)
    nunca são guardados pelo service worker.
    ===================================================================== */
-const VERSAO = 'educaseg-plus-v5.13.0';
+const VERSAO = 'educaseg-plus-v5.13.1';
 const CACHE_APP = VERSAO + '-app';
 const CACHE_LIB = VERSAO + '-lib';
 
@@ -93,6 +93,14 @@ self.addEventListener('fetch', e => {
         const arq = url.pathname.split('/').pop();
         if (arq === 'manifest.webmanifest') return e.respondWith(new Response(JSON.stringify(MANIFESTO), { headers: { 'Content-Type': 'application/manifest+json' } }));
         if (ICONES[arq]) return e.respondWith(png(arq));
+    }
+
+    // Manual em PDF: rede primeiro, guarda uma cópia para abrir sem internet
+    if (url.origin === self.location.origin && /manual-educaseg\.pdf$/.test(url.pathname)) {
+        return e.respondWith((async () => {
+            try { const r = await fetch(req); if (r.ok && req.method === 'GET') (await caches.open(CACHE_APP)).put(req, r.clone()); return r; }
+            catch (err) { return (await caches.match(req)) || new Response('Sem conexão', { status: 503 }); }
+        })());
     }
 
     // Navegação: rede primeiro (versão mais nova), cache se estiver offline

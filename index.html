@@ -4056,6 +4056,22 @@ section.tp:nth-of-type(5n) { --tpc: #db2777; }
 .vgp-mini:hover { border-color: var(--prim); } .vgp-mini small { color: var(--muted); }
 </style>
 <style>.vg-filtros .chip { --c: var(--prim); }</style>
+<style>
+/* 5.13.1 manual */
+.mn-cap { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.mn-cap b { display: block; font-size: 14px; } .mn-cap small { color: var(--muted); font-size: 12px; }
+.mn-livro { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: #050505; color: #E9E7E2; flex: none; box-shadow: 0 6px 16px -8px rgba(0,0,0,.6); }
+.mn-livro svg { width: 22px; height: 22px; }
+.mn-lista { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; }
+.mn-cartao { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; border-left: 4px solid #c99700; }
+.mn-cartao > div:not(.mn-bts) { flex: 1 1 260px; } .mn-cartao h3 { margin: 0 0 2px; font-size: 15px; } .mn-cartao p { margin: 0; color: var(--muted); font-size: 13px; }
+.mn-bts { display: flex; gap: 8px; }
+.mn-rodape { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed var(--borda); }
+.mn-rodape .lk { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; }
+.mn-rodape svg { width: 15px; height: 15px; }
+.login-caixa .mn-link { margin-top: 6px; }
+</style>
+<style>#login .mn-link { color: #cbd5e1; } #login .mn-link:hover { color: #fff; }</style>
 
 </head>
 <body>
@@ -4122,8 +4138,8 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.13.0c6490d46';
-const APP_NOTAS = 'Versão 5.13.0 — Vigia Mais: pedidos de equipamentos das DREs com resposta do órgão central e controle de patrimônio; logo do programa em alta resolução; brasões de MT e da UNIDE na abertura da apresentação.';
+const APP_VERSAO = '5.13.191e640f2';
+const APP_NOTAS = 'Versão 5.13.1 — Manual de Utilização (PDF) para abrir ou baixar dentro do sistema.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
    ===================================================================== */
@@ -18295,6 +18311,69 @@ vgSlides = function (K) {
 };
 // legenda
 LEGENDAS.vigia.usar.splice(2, 0, 'Na aba "Solicitações", as DREs abrem pedidos de câmeras e equipamentos para as escolas do território e o órgão central analisa, aprova, registra a entrega (processo e nº de patrimônio) ou nega. Tudo fica no histórico de cada pedido.');
+
+/* =====================================================================
+   EducaSEG+ 5.13.1 — Manual de Utilização para baixar dentro do sistema
+   o PDF é publicado junto com o aplicativo (arquivo manual-educaseg.pdf, ao lado do index.html)
+   acesso: botão "livro" no rodapé do menu, tela de entrada, página Instalar aplicativo,
+   busca rápida (digite "manual" ou "ajuda") e janelas "Como funciona".
+   ===================================================================== */
+const MANUAL = { arq: 'manual-educaseg.pdf', nome: 'Manual_EducaSEG+_v5.13.pdf', edicao: '1ª edição · novembro de 2026', paginas: 39 };
+ICONES.manual = '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M12 6v7m-3-3 3 3 3-3"/>';
+async function manualDisponivel() {
+    try { const r = await fetch(MANUAL.arq, { method: 'HEAD', cache: 'no-store' }); return r.ok; } catch (e) { return !navigator.onLine && !!(await caches.match(MANUAL.arq).catch(() => null)); }
+}
+async function baixarManual(abrir) {
+    if (!(await manualDisponivel())) return toast('O manual não está disponível neste endereço. Peça à UNIDE para publicá-lo junto com o sistema.', 'alerta');
+    const a = document.createElement('a'); a.href = MANUAL.arq;
+    if (abrir) { a.target = '_blank'; a.rel = 'noopener'; } else a.download = MANUAL.nome;
+    document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 300);
+    toast(abrir ? 'Abrindo o manual' : 'Baixando o manual (PDF)', 'manual');
+}
+function abrirManual() {
+    abrirModal({ titulo: 'Manual de Utilização', sub: 'EducaSEG+ · ' + MANUAL.edicao, icone: 'manual', tam: 'peq',
+        corpo: `<div class="mn-cap"><span class="mn-livro">${ic('manual')}</span><div><b>Manual oficial do EducaSEG+</b><small>PDF com ${MANUAL.paginas} páginas · aplicativo 5.13 · servidor 3.3</small></div></div>
+            <ul class="mn-lista"><li>Acesso, senha, termo de sigilo e instalação</li><li>Como usar a tela: menu, recorte, tópicos e busca</li><li>Perfis, permissões e território</li><li>Todas as páginas, incluindo Vigia Mais MT e pedidos de equipamentos</li><li>Relatórios, selo de autenticidade e modo apresentação</li><li>Administração de usuários e do servidor</li><li>Segurança da informação, dúvidas frequentes e glossário</li></ul>
+            <p class="dica" style="margin:10px 0 0">${ic('shield')} Documento de uso interno. Não compartilhe fora da rede.</p>`,
+        pe: `<button class="btn btn-s" onclick="baixarManual(true)">${ic('ext')}Abrir</button><button class="btn btn-p" onclick="fecharModal();baixarManual(false)">${ic('download')}Baixar PDF</button>` });
+}
+// 1. rodapé do menu
+(function botaoManual() {
+    const ac = document.querySelector('.lat-acoes'); if (!ac || $('btn-manual')) return;
+    const b = document.createElement('button');
+    b.id = 'btn-manual'; b.title = 'Manual de utilização (PDF)'; b.setAttribute('aria-label', 'Manual de utilização'); b.innerHTML = ic('manual'); b.onclick = abrirManual;
+    const ref = $('btn-tema'); ac.insertBefore(b, ref || ac.firstChild);
+})();
+// 2. tela de entrada
+const _mostrarLoginV51 = mostrarLogin;
+mostrarLogin = function () {
+    _mostrarLoginV51.apply(this, arguments);
+    const cx = document.querySelector('#login .login-caixa');
+    if (cx && !cx.querySelector('.mn-link')) cx.insertAdjacentHTML('beforeend', `<button type="button" class="vp-link mn-link" onclick="baixarManual(true)">${ic('manual')}Manual de utilização (PDF)</button>`);
+};
+// 3. página Instalar aplicativo
+const _rInstalarV51 = rInstalar;
+rInstalar = function () {
+    _rInstalarV51.apply(this, arguments);
+    const C = $('cont-instalar'); if (!C || C.querySelector('.mn-cartao')) return;
+    C.insertAdjacentHTML('afterbegin', `<div class="card card-pad mn-cartao"><span class="mn-livro">${ic('manual')}</span><div><h3>Manual de Utilização</h3><p>O guia oficial do EducaSEG+, com o passo a passo de todas as páginas. PDF de ${MANUAL.paginas} páginas · ${MANUAL.edicao}.</p></div><div class="mn-bts"><button class="btn btn-s btn-sm" onclick="baixarManual(true)">${ic('ext')}Abrir</button><button class="btn btn-p btn-sm" onclick="baixarManual(false)">${ic('download')}Baixar PDF</button></div></div>`);
+};
+// 4. busca rápida
+const _buscarPaletaV51 = buscarPaleta;
+buscarPaleta = function (t) {
+    _buscarPaletaV51.apply(this, arguments);
+    const q = chave(t || '');
+    if (!q || /^(MAN|AJU|GUI|PDF|COMO|DUV|HELP)/.test(q) || 'MANUAL DE UTILIZACAO'.includes(q)) {
+        PAL_ITENS = [{ ic: 'manual', t: 'Manual de utilização (PDF)', s: 'Ajuda · baixar ou abrir o manual oficial', c: '#c99700', f: abrirManual }].concat(PAL_ITENS).slice(0, 24);
+        pintarPaleta();
+    }
+};
+// 5. "Como funciona esta página": atalho para o manual no fim do guia
+const _abrirGuiaV51 = abrirGuia;
+abrirGuia = function () {
+    _abrirGuiaV51.apply(this, arguments);
+    const p = $('guia-pop'); if (p && !p.querySelector('.mn-rodape')) p.insertAdjacentHTML('beforeend', `<p class="mn-rodape"><button class="lk" onclick="fecharGuia();abrirManual()">${ic('manual')}Mais detalhes no Manual de Utilização (PDF)</button></p>`);
+};
 
 </script>
 </body>
