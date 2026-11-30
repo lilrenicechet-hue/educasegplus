@@ -4077,6 +4077,65 @@ section.tp:nth-of-type(5n) { --tpc: #db2777; }
 .apx-donut.vg-donut-s .vg-l { font-size: 12.5px; dominant-baseline: middle; }
 .apx-donut.vg-donut-s .trilha, .apx-donut.vg-donut-s .arc { stroke-width: 22; }
 </style>
+<style>
+/* 5.14 seletor de sistema: EducaSEG+ · Vigia Mais · Ambos */
+.sis-troca { display: inline-flex; gap: 3px; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(6px); }
+.sis-troca button { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px 0 5px; border-radius: 9px; border: 0; background: transparent; color: #cbd5e1; font: 600 12.5px var(--f-corpo); cursor: pointer; transition: background .15s, color .15s; white-space: nowrap; }
+.sis-troca button:hover { background: rgba(255,255,255,.08); color: #fff; }
+.sis-troca button.on { background: #E9E7E2; color: #050505; box-shadow: 0 4px 12px -6px rgba(0,0,0,.6); }
+.sis-troca button[data-sis="vigia"].on { background: #f5c400; color: #050505; }
+.sis-troca button[data-sis="ambos"].on { background: linear-gradient(100deg, #E9E7E2 0 50%, #f5c400 50% 100%); color: #050505; }
+.sis-ic { display: inline-grid; place-items: center; border-radius: 6px; flex: none; overflow: hidden; }
+.sis-ic.edu { background: #050505; }
+.sis-ic.vg { background: #050505; } .sis-ic.vg img { width: 100%; height: 100%; object-fit: contain; }
+.sis-ic.ambos { display: inline-flex; gap: 2px; background: none; overflow: visible; }
+.sis-troca.no-heroi { position: relative; z-index: 2; margin: 0 0 12px; }
+.sis-troca.no-menu { margin: 10px 12px 4px; display: flex; } .sis-troca.no-menu button { flex: 1; justify-content: center; padding: 0 6px 0 4px; font-size: 11.5px; gap: 5px; }
+html.menu-recolhido .sis-troca.no-menu span:not(.sis-ic):not(.sis-ic *) { display: none; }
+html.sis-sem-vigia .sis-troca { display: none !important; }
+@media (max-width: 640px) { .sis-troca.no-heroi button { padding: 0 8px 0 4px; font-size: 12px; } .sis-troca.no-heroi { margin-bottom: 10px; } }
+/* menu conforme o sistema */
+.sis-gr { display: inline-flex; align-items: center; gap: 7px; color: #f5c400; }
+html.sis-edu .sis-vg-btn, html.sis-edu .sis-vg-grupo, html.sis-edu .lat-btn[data-aba="vigia"] { display: none !important; }
+html.sis-ambos .lat-btn[data-aba="vigia"]:not(.sis-vg-btn) { display: none !important; }
+html.sis-vigia #lat-nav > :not(.sis-vg-btn):not(.sis-vg-grupo) { display: none !important; }
+html.sis-sem-vigia .sis-vg-btn, html.sis-sem-vigia .sis-vg-grupo { display: none !important; }
+.sis-marca-vg { display: none; align-items: center; gap: 9px; } .sis-marca-vg img { height: 34px; } .sis-marca-vg b { display: block; color: #fff; font-size: 14px; } .sis-marca-vg small { color: #f5c400; font-size: 11px; }
+html.sis-vigia .lat-topo > :not(.sis-marca-vg):not(.marca-unide) { display: none !important; } html.sis-vigia .sis-marca-vg { display: flex; }
+html.sis-vigia.menu-recolhido .sis-marca-vg div { display: none; }
+@media (max-width: 900px) { html.sis-vigia #nav-inf { display: none !important; } }
+/* tema amarelo e preto do Vigia Mais */
+html.tema-vigia { --prim: #e0b300; --prim-esc: #b38f00; --prim-claro: #fff8d6; --marca: #f5c400; --marca2: #c99a00; }
+html.tema-vigia .btn-p { background: #f5c400; color: #050505; box-shadow: 0 6px 14px -8px rgba(201,154,0,.9); }
+html.tema-vigia .btn-p:hover { background: #ffd21f; }
+html.tema-vigia #lateral { background: #050505; }
+html.tema-vigia .lat-btn.ativo { background: #f5c400; color: #050505; box-shadow: 0 6px 16px -8px rgba(245,196,0,.7); }
+html.tema-vigia .lat-btn.sis-vg-btn:hover:not(.ativo) { background: rgba(245,196,0,.12); color: #fff; }
+html.tema-vigia #aba-vigia .heroi { background: #050505; background-image: radial-gradient(700px 220px at 92% -40%, rgba(245,196,0,.22), transparent 70%), radial-gradient(500px 200px at 10% 140%, rgba(245,196,0,.10), transparent 70%); }
+html.tema-vigia #aba-vigia .heroi h2 svg, html.tema-vigia #aba-vigia .heroi .ic-h { color: #f5c400; }
+html.tema-vigia #cont-vigia .rx-aba.on { background: #050505; color: #f5c400; }
+html.tema-vigia #cont-vigia .rx-aba.on svg.i { color: #f5c400; } html.tema-vigia #cont-vigia .rx-aba.on i { background: #f5c400; color: #050505; }
+html.tema-vigia #cont-vigia .card-tit .ico { --c: #c99a00; }
+html.tema-vigia #cont-vigia .vg-terr { border-left: 4px solid #f5c400; }
+html.tema-vigia #cont-vigia .kpi { border-top-color: #f5c400; }
+html.tema-vigia #cont-vigia .chip.ativo { --c: #050505; background: #050505; color: #f5c400; border-color: #050505; }
+html.tema-vigia #cont-vigia .seg button.ativo { background: #050505; color: #f5c400; }
+html.tema-vigia .rl-status .rl-pulso { background: #f5c400; box-shadow: 0 0 0 4px rgba(245,196,0,.25); }
+html.tema-vigia .tp-cab::after, html.tema-vigia .tp-n { background: #f5c400; }
+</style>
+<style>
+.sis-troca.no-menu { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin: 10px 12px 4px; }
+.sis-troca.no-menu button { flex-direction: column; height: auto; padding: 6px 2px 5px; gap: 3px; font-size: 10.5px; justify-content: center; min-width: 0; }
+.sis-troca.no-menu button > span:last-child { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+#lateral { overflow: hidden; }
+html.menu-recolhido .sis-troca.no-menu { grid-template-columns: 1fr; margin: 8px 6px; } html.menu-recolhido .sis-troca.no-menu button > span:last-child { display: none; }
+</style>
+<style>
+html.sis-vigia .topo-movel .marca-txt, html.sis-vigia .topo-movel .tm-coruja { display: none !important; }
+html.sis-vigia .topo-movel .sis-marca-vg.tm { display: flex; } .sis-marca-vg.tm b { color: #0f172a; font-size: 16px; } .sis-marca-vg.tm img { height: 34px; }
+html.tema-vigia .topo-movel { border-bottom: 3px solid #f5c400; }
+</style>
+<style>.sis-marca-vg.tm b { white-space: nowrap; font-size: 15px; }</style>
 
 </head>
 <body>
@@ -4143,7 +4202,7 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.13.34084319b';
+const APP_VERSAO = '5.14.0e6fd7c3f';
 const APP_NOTAS = 'Versão 5.13.1 — Manual de Utilização (PDF) para abrir ou baixar dentro do sistema.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
@@ -18418,6 +18477,120 @@ function centralizarRoscas(raiz) { (raiz || document).querySelectorAll('svg.mdx-
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(agendar);
     setInterval(() => { if (document.querySelector('svg.mdx-donut, svg.apx-donut')) centralizarRoscas(); }, 1500);
 })();
+
+/* =====================================================================
+   EducaSEG+ 5.14 — dois sistemas em um: EducaSEG+ · Vigia Mais · Ambos
+   Seletor no canto superior esquerdo (topo de cada página e topo do menu).
+   · EducaSEG+: o sistema de segurança escolar, sem o Vigia Mais.
+   · Vigia Mais: só o Vigia Mais, com todos os tópicos no menu, em amarelo e preto.
+   · Ambos: tudo, com os tópicos do Vigia Mais em um grupo próprio do menu.
+   A escolha fica salva no aparelho. Quem não tem acesso ao Vigia Mais não vê o seletor.
+   ===================================================================== */
+const SIS = { modo: (() => { try { return localStorage.getItem('esp_sis') || 'ambos'; } catch (e) { return 'ambos'; } })() };
+const SIS_VG_TOP = [
+    ['geral', 'Visão geral', 'grid'], ['escolas', 'Escolas', 'escola'], ['fora', 'Câmeras fora do ar', 'alerta'], ['livro', 'Câmeras × Livro', 'book'],
+    ['patrimonio', 'Patrimônio', 'layers'], ['solic', 'Pedidos e solicitações', 'inbox'], ['lpr', 'Leitura de placas', 'eye'], ['mapa', 'Mapa das câmeras', 'map'],
+    ['_apx', 'Apresentar', 'expand'], ['_rel', 'Relatório', 'doc'], ['_imp', 'Importar planilha', 'upload']
+];
+const sisPodeVigia = () => !!USUARIO && (typeof podePagina !== 'function' || podePagina('vigia'));
+const sisLogoEdu = h => `<span class="sis-ic edu" style="width:${h}px;height:${h}px">${typeof marcaCoruja === 'function' ? `<svg viewBox="4 6 56 54" width="${h * .78}" height="${h * .78}">${marcaCoruja('#E9E7E2')}</svg>` : ic('shield')}</span>`;
+const sisLogoVg = h => `<span class="sis-ic vg" style="width:${h}px;height:${h}px"><img src="${VG_LOGO}" alt=""></span>`;
+function sisSeletorHtml(cls) {
+    const b = (m, ico, t) => `<button type="button" data-sis="${m}" class="${SIS.modo === m ? 'on' : ''}" aria-pressed="${SIS.modo === m}" title="${t}">${ico}<span>${t}</span></button>`;
+    return `<div class="sis-troca ${cls || ''}" role="group" aria-label="Escolher sistema">${b('edu', sisLogoEdu(20), 'EducaSEG+')}${b('vigia', sisLogoVg(20), 'Vigia Mais')}${b('ambos', `<span class="sis-ic ambos">${sisLogoEdu(14)}${sisLogoVg(14)}</span>`, 'Ambos')}</div>`;
+}
+function sisDefinir(m, semIr) {
+    if (!['edu', 'vigia', 'ambos'].includes(m)) m = 'ambos';
+    if (m !== 'edu' && !sisPodeVigia()) m = 'edu';
+    SIS.modo = m; try { localStorage.setItem('esp_sis', m); } catch (e) { }
+    sisAplicar();
+    if (semIr) return;
+    if (m === 'vigia' && ABA !== 'vigia') irPara('vigia');
+    else if (m === 'edu' && ABA === 'vigia') irPara('meudia');
+    toast(m === 'vigia' ? 'Vigia Mais MT · câmeras e patrimônio' : m === 'edu' ? 'EducaSEG+ · segurança escolar' : 'Os dois sistemas juntos', m === 'vigia' ? 'cctv' : 'shield');
+}
+function sisAplicar() {
+    const h = document.documentElement, pode = sisPodeVigia();
+    const m = pode ? SIS.modo : 'edu';
+    h.classList.toggle('sis-edu', m === 'edu'); h.classList.toggle('sis-vigia', m === 'vigia'); h.classList.toggle('sis-ambos', m === 'ambos');
+    h.classList.toggle('sis-sem-vigia', !pode);
+    h.classList.toggle('tema-vigia', pode && (m === 'vigia' || ABA === 'vigia'));
+    document.querySelectorAll('.sis-troca button').forEach(b => { const on = b.dataset.sis === m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    sisMenu(); sisMarcarAtivo(); sisMarca();
+}
+// menu: grupo com todos os tópicos do Vigia Mais
+function sisMenu() {
+    const nav = $('lat-nav'); if (!nav) return;
+    if (!nav.querySelector('.sis-vg-grupo')) {
+        nav.insertAdjacentHTML('beforeend', `<div class="lat-grupo sis-vg-grupo"><span class="sis-gr">${sisLogoVg(16)}Vigia Mais MT</span></div>` +
+            SIS_VG_TOP.map(([k, t, i]) => `<button class="lat-btn sis-vg-btn" data-aba="vigia" data-vg="${k}" title="${t}">${ic(i)}<span>${t}</span></button>`).join(''));
+    }
+    const pode = sisPodeVigia(), imp = typeof vgPodeImportar === 'function' && vgPodeImportar();
+    nav.querySelectorAll('.sis-vg-btn, .sis-vg-grupo').forEach(b => { b.hidden = !pode || (b.dataset.vg === '_imp' && !imp); });
+}
+function sisMarcarAtivo() {
+    document.querySelectorAll('.lat-btn.sis-vg-btn').forEach(b => b.classList.toggle('ativo', ABA === 'vigia' && b.dataset.vg === VG.aba));
+    const unico = document.querySelector('.lat-btn[data-aba="vigia"]:not(.sis-vg-btn)'); if (unico && SIS.modo !== 'edu') unico.classList.remove('ativo');
+}
+// a marca do topo do menu acompanha o sistema escolhido
+function sisMarca() {
+    const t = document.querySelector('.lat-topo'); if (!t) return;
+    let v = t.querySelector('.sis-marca-vg');
+    if (!v) { t.insertAdjacentHTML('beforeend', `<div class="sis-marca-vg"><img src="${VG_LOGO}" alt=""><div><b>Vigia Mais MT</b><small>Câmeras e patrimônio</small></div></div>`); }
+    const m = document.querySelector('.topo-movel .marca-txt');
+    if (m && !document.querySelector('.topo-movel .sis-marca-vg')) m.insertAdjacentHTML('afterend', `<div class="sis-marca-vg tm"><img src="${VG_LOGO}" alt=""><div><b>Vigia Mais MT</b></div></div>`);
+}
+// seletor no topo de cada página e no topo do menu
+function sisInserirSeletores() {
+    if (!sisPodeVigia()) { document.querySelectorAll('.sis-troca').forEach(e => e.remove()); return; }
+    document.querySelectorAll('.aba .heroi').forEach(h => { if (!h.querySelector(':scope > .sis-troca')) h.insertAdjacentHTML('afterbegin', sisSeletorHtml('no-heroi')); });
+    const lat = $('lateral'), topo = lat && lat.querySelector('.lat-topo');
+    if (topo && !lat.querySelector('.sis-troca')) topo.insertAdjacentHTML('afterend', sisSeletorHtml('no-menu'));
+}
+document.addEventListener('click', e => {
+    const b = e.target.closest('.sis-troca button'); if (b) { e.preventDefault(); sisDefinir(b.dataset.sis); return; }
+    const v = e.target.closest('.lat-btn.sis-vg-btn');
+    if (v) {
+        e.stopPropagation(); e.preventDefault();
+        const k = v.dataset.vg;
+        if (k === '_apx') { if (ABA !== 'vigia') irPara('vigia'); setTimeout(() => vgApxConfig(), 200); }
+        else if (k === '_rel') { if (ABA !== 'vigia') irPara('vigia'); setTimeout(() => vgRelatorio(), 200); }
+        else if (k === '_imp') { if (ABA !== 'vigia') irPara('vigia'); setTimeout(() => vgImportar(), 200); }
+        else { VG.aba = k; if (k === 'solic') VGP.vista = 'pedidos'; if (ABA !== 'vigia') irPara('vigia'); else { rVigia(); } const s = $('aba-vigia'); if (s) s.scrollTop = 0; }
+        try { fecharMenu(); } catch (x) { }
+        setTimeout(sisMarcarAtivo, 50);
+    }
+}, true);
+// navegação: o tema segue a página; no modo Vigia Mais, páginas do EducaSEG+ trocam para "Ambos"
+const _irParaV53 = irPara;
+irPara = function (aba, semHash) {
+    if (SIS.modo === 'vigia' && aba && aba !== 'vigia' && sisPodeVigia() && !['usuarios', 'instalar'].includes(aba)) { SIS.modo = 'ambos'; try { localStorage.setItem('esp_sis', 'ambos'); } catch (e) { } }
+    if (SIS.modo === 'edu' && aba === 'vigia') { SIS.modo = 'ambos'; try { localStorage.setItem('esp_sis', 'ambos'); } catch (e) { } }
+    const r = _irParaV53.apply(this, arguments);
+    sisAplicar(); sisInserirSeletores();
+    return r;
+};
+const _rlAbaVgV53 = rlAbaVg;
+rlAbaVg = function () { const r = _rlAbaVgV53.apply(this, arguments); sisMarcarAtivo(); return r; };
+const _aplicarAcessoV53 = aplicarAcesso;
+aplicarAcesso = function () {
+    const r = _aplicarAcessoV53.apply(this, arguments);
+    if (!sisPodeVigia()) SIS.modo = 'edu';
+    sisMenu(); sisAplicar(); sisInserirSeletores();
+    if (SIS.modo === 'vigia' && A && ABA !== 'vigia') setTimeout(() => irPara('vigia'), 0);
+    return r;
+};
+const _renderAbaV53 = renderAba;
+renderAba = function () { const r = _renderAbaV53.apply(this, arguments); sisInserirSeletores(); sisMarcarAtivo(); return r; };
+// busca rápida: atalhos para os modos
+const _buscarPaletaV53 = buscarPaleta;
+buscarPaleta = function (t) {
+    _buscarPaletaV53.apply(this, arguments);
+    const q = chave(t || ''); if (!sisPodeVigia() || !q) return;
+    const ops = [['vigia', 'Abrir só o Vigia Mais', /VIG|CAM|CAMERA/], ['edu', 'Abrir só o EducaSEG+', /EDU|SEG/], ['ambos', 'Ver os dois sistemas', /AMB|DOIS|TOD/]].filter(o => o[2].test(q));
+    if (ops.length) { PAL_ITENS = ops.map(([m, t]) => ({ ic: m === 'vigia' ? 'cctv' : 'shield', t, s: 'Sistema', c: m === 'vigia' ? '#c99a00' : 'var(--prim)', f: () => sisDefinir(m) })).concat(PAL_ITENS).slice(0, 24); pintarPaleta(); }
+};
+sisAplicar();
 
 </script>
 </body>
