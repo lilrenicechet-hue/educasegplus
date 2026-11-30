@@ -4211,6 +4211,25 @@ html.tema-vigia .topo-movel { border-bottom: 3px solid #f5c400; }
 .apx-vg .apg-pn .k { color: #f5c400; }
 </style>
 <style>.vgm-esc { display: flex !important; gap: 0 !important; } .vgm-esc i { width: 26px; height: 9px; } .vgm-esc i:first-child { border-radius: 4px 0 0 4px; } .vgm-esc i:last-child { border-radius: 0 4px 4px 0; } .vgm-esc-t { justify-content: space-between; color: #64748b; font-size: 10px; }</style>
+<style>/* 5.16 esqueci minha senha */
+.lg-linha-senha { display: flex; flex-wrap: wrap; align-items: baseline; }
+.lg-linha-senha .lg-rot-senha { flex: 1; }
+.lg-linha-senha .campo { flex-basis: 100%; }
+.lg-esqueci { background: none; border: 0; padding: 0 0 6px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--prim); cursor: pointer; }
+.lg-esqueci:hover, .lg-esqueci:focus-visible { text-decoration: underline; outline: none; }
+#login.login-v2 .lg-esqueci { color: var(--lg-mut, #9db0d6); text-decoration: underline; text-underline-offset: 3px; }
+#login.login-v2 .lg-esqueci:hover { color: var(--lg-texto, #fff); }
+body:has(#login:not([hidden])) .modal { z-index: 400; }
+.es-regras { list-style: none; margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--sup2, rgba(148,163,184,.1)); display: grid; gap: 7px; font-size: 13px; }
+.es-regras li { display: flex; gap: 8px; align-items: center; }
+.es-regras svg { width: 15px; height: 15px; flex: none; color: var(--prim); }
+.es-ok { text-align: center; }
+.es-ok-ic { display: inline-grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: rgba(34,197,94,.14); color: #16a34a; margin-bottom: 6px; }
+.es-ok-ic svg { width: 28px; height: 28px; }
+.es-ok h3 { margin: 4px 0 6px; }
+.es-passos { text-align: left; margin: 12px 0 0; padding-left: 20px; display: grid; gap: 5px; font-size: 13.5px; }
+.es-ok .dica { text-align: left; }
+</style>
 
 </head>
 <body>
@@ -4277,8 +4296,8 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.15.00efe2196';
-const APP_NOTAS = 'Versão 5.13.1 — Manual de Utilização (PDF) para abrir ou baixar dentro do sistema.';
+const APP_VERSAO = '5.16.01b432452';
+const APP_NOTAS = 'Versão 5.16.0 — Esqueci minha senha: senha provisória enviada ao e-mail cadastrado (servidor 3.4).';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
    ===================================================================== */
@@ -18483,13 +18502,7 @@ function abrirManual() {
     b.id = 'btn-manual'; b.title = 'Manual de utilização (PDF)'; b.setAttribute('aria-label', 'Manual de utilização'); b.innerHTML = ic('manual'); b.onclick = abrirManual;
     const ref = $('btn-tema'); ac.insertBefore(b, ref || ac.firstChild);
 })();
-// 2. tela de entrada
-const _mostrarLoginV51 = mostrarLogin;
-mostrarLogin = function () {
-    _mostrarLoginV51.apply(this, arguments);
-    const cx = document.querySelector('#login .login-caixa');
-    if (cx && !cx.querySelector('.mn-link')) cx.insertAdjacentHTML('beforeend', `<button type="button" class="vp-link mn-link" onclick="baixarManual(true)">${ic('manual')}Manual de utilização (PDF)</button>`);
-};
+// 2. tela de entrada: o manual não aparece antes do login (documento de uso interno)
 // 3. página Instalar aplicativo
 const _rInstalarV51 = rInstalar;
 rInstalar = function () {
@@ -18880,6 +18893,69 @@ function vgmTour(i) {
     document.querySelectorAll('#apx .apg-alvos button').forEach((b, k) => b.classList.toggle('on', k === i));
 }
 LEGENDAS.vigia.usar.push('Na aba "Mapa", escolha mapa ou satélite, ligue e desligue camadas (municípios, calor, leitura de placas, sedes, escolas sem câmera), filtre as escolas e use a busca para ir direto a uma escola.');
+
+/* =====================================================================
+   EducaSEG+ 5.16 — Esqueci minha senha
+   Na tela de entrada, o link "Esqueci minha senha" pede o e-mail. O servidor (Codigo.gs 3.4) envia uma
+   senha provisória SOMENTE ao e-mail cadastrado da conta. A senha atual continua valendo até a provisória
+   ser usada; a provisória vale 30 minutos e obriga a criar senha nova no primeiro acesso.
+   A resposta na tela é sempre a mesma, exista ou não a conta (não revela quem está cadastrado).
+   ===================================================================== */
+ICONES.chave = '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/>';
+ICONES.carta = '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>';
+const _mostrarLoginV55 = mostrarLogin;
+mostrarLogin = function () {
+    const r = _mostrarLoginV55.apply(this, arguments);
+    const s = $('lg-senha'), cx = document.querySelector('#form-login');
+    if (s && cx && !cx.querySelector('.lg-esqueci')) {
+        const rot = cx.querySelector('label[for="lg-senha"]');
+        if (rot) { rot.classList.add('lg-rot-senha'); rot.insertAdjacentHTML('afterend', `<button type="button" class="lg-esqueci" onclick="esqueciSenha()">Esqueci minha senha</button>`); rot.parentElement.classList.add('lg-linha-senha'); }
+    }
+    return r;
+};
+function esqueciSenha() {
+    const urlApi = (($('lg-api') && $('lg-api').value) || API.url || '').trim();
+    const email0 = (($('lg-email') && $('lg-email').value) || '').trim();
+    if (!urlApi || EM_ARTEFATO) {
+        return abrirModal({ titulo: 'Esqueci minha senha', icone: 'chave', tam: 'peq',
+            corpo: `<p>${EM_ARTEFATO ? 'Nesta pré-visualização não há conexão com o servidor.' : 'Para recuperar a senha, informe antes o <b>endereço do servidor</b> em “Servidor (Google Sheets)”.'}</p><p class="dica" style="margin:8px 0 0">${ic('info')} No modo local não há senha: os dados ficam só neste navegador. Se não souber o endereço do servidor, procure a UNIDE.</p>`,
+            pe: `<button class="btn btn-p" onclick="fecharModal();const d=$('lg-srv');if(d){d.open=true;$('lg-api').focus()}">Entendi</button>` });
+    }
+    abrirModal({ titulo: 'Esqueci minha senha', sub: 'Recuperação pelo e-mail cadastrado', icone: 'chave', tam: 'peq',
+        corpo: `<form id="es-form" class="es-form" novalidate onsubmit="event.preventDefault();esqueciEnviar()">
+            <p style="margin:0 0 12px">Informe o e-mail da sua conta. Vamos enviar uma <b>senha provisória</b> para o e-mail cadastrado.</p>
+            <label class="rot" for="es-email">E-mail</label>
+            <input class="campo" id="es-email" type="email" autocomplete="username" required value="${esc(email0)}">
+            <div id="es-msg"></div>
+            <ul class="es-regras"><li>${ic('clock')}<span>A senha provisória vale por <b>30 minutos</b>.</span></li><li>${ic('shield')}<span>No primeiro acesso você cria uma senha nova.</span></li><li>${ic('check')}<span>Sua senha atual continua valendo até a provisória ser usada.</span></li></ul>
+        </form>`,
+        pe: `<button class="btn btn-s" onclick="fecharModal()">Cancelar</button><button class="btn btn-p" id="es-enviar" onclick="esqueciEnviar()">${ic('carta')}Enviar senha provisória</button>` });
+    setTimeout(() => { const c = $('es-email'); if (c) { c.focus(); c.select(); } }, 60);
+}
+let ESQ_EMAIL = '';
+function esqueciVoltar() { fecharModal(); const e = $('lg-email'), s = $('lg-senha'); if (e && ESQ_EMAIL) e.value = ESQ_EMAIL; if (s) { s.value = ''; s.focus(); } }
+async function esqueciEnviar() {
+    const c = $('es-email'), m = $('es-msg'), b = $('es-enviar'); if (!c || !b || b.disabled) return;
+    const email = c.value.trim().toLowerCase();
+    const aviso = (t, tipo) => { m.innerHTML = `<div class="aviso ${tipo}" style="margin-top:10px">${ic(tipo === 'ok' ? 'check' : 'alerta')}<div>${t}</div></div>`; };
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { aviso('Informe um e-mail válido.', 'alerta'); c.focus(); return; }
+    const urlApi = (($('lg-api') && $('lg-api').value) || API.url || '').trim();
+    API.url = urlApi; try { ls.set('esp_api', urlApi); } catch (e) { }
+    b.disabled = true; b.innerHTML = ic('clock') + 'Enviando…';
+    try {
+        const tok = API.token; API.token = '';
+        let j; try { j = await api('esqueciSenha', { email }); } finally { API.token = tok; }
+        try { ls.set('esp_ultimo_email', email); } catch (e) { }
+        const corpo = document.querySelector('.modal-corpo'); if (corpo) corpo.innerHTML = (`<div class="es-ok"><span class="es-ok-ic">${ic('carta')}</span>
+            <h3>Verifique seu e-mail</h3><p>${esc(j.msg || 'Se o e-mail estiver cadastrado, você receberá uma senha provisória.')}</p>
+            <ol class="es-passos"><li>Abra a mensagem “Recuperação de senha” do EducaSEG+ (confira também o spam).</li><li>Entre com seu e-mail e a senha provisória.</li><li>Crie a sua senha nova.</li></ol>
+            <p class="dica" style="margin:10px 0 0">${ic('info')} Não recebeu em alguns minutos? Um novo pedido só pode ser feito após 10 minutos. Persistindo, procure a UNIDE.</p></div>`);
+        ESQ_EMAIL = email;
+        const pe = document.querySelector('.modal-pe'); if (pe) pe.innerHTML = `<button class="btn btn-p" onclick="esqueciVoltar()">${ic('shield')}Ir para a entrada</button>`;
+    } catch (err) {
+        aviso(esc(err.message), 'alerta'); b.disabled = false; b.innerHTML = ic('carta') + 'Enviar senha provisória';
+    }
+}
 
 </script>
 </body>
