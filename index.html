@@ -4230,6 +4230,29 @@ body:has(#login:not([hidden])) .modal { z-index: 400; }
 .es-passos { text-align: left; margin: 12px 0 0; padding-left: 20px; display: grid; gap: 5px; font-size: 13.5px; }
 .es-ok .dica { text-align: left; }
 </style>
+<style>/* 5.16.1 correções do mapa do Vigia Mais */
+.vgm-ctl .seg { flex-wrap: nowrap; } .vgm-ctl .seg button { flex: none; min-width: max-content; min-height: 30px; }
+.vgm-ctl.tl { left: 54px; }
+.vgm-area { scroll-margin-top: 76px; scroll-margin-bottom: 12px; }
+.vgm-pin { transform-origin: 0 100%; }
+#vg-mapa.vgm-zb .vgm-pin:not(.mini) { transform: rotate(-45deg) scale(.66); }
+#vg-mapa.vgm-zm .vgm-pin:not(.mini) { transform: rotate(-45deg) scale(.84); }
+#vg-mapa.vgm-zb .vgm-mk:hover .vgm-pin, #vg-mapa.vgm-zm .vgm-mk:hover .vgm-pin { transform: rotate(-45deg) scale(1.05); }
+#vg-mapa.vgm-zb .vgm-bd { transform: rotate(45deg) scale(1.2); }
+#vg-mapa .vgm-uf { transition: fill-opacity .25s; }
+#vg-mapa.vgm-za .vgm-uf { fill-opacity: .12; }
+#vg-mapa .vgm-munp { transition: fill-opacity .25s; }
+#vg-mapa.vgm-za .vgm-munp { fill-opacity: .16; }
+.vgm-vazio { position: absolute; z-index: 650; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; gap: 10px; align-items: center; background: var(--card); color: var(--texto); border: 1px solid var(--borda); border-radius: 12px; padding: 12px 14px; box-shadow: 0 12px 30px -12px rgba(2,6,23,.45); font-size: 13px; max-width: calc(100% - 32px); }
+.vgm-vazio svg { width: 18px; height: 18px; color: #c99700; flex: none; }
+.vgm-area.cheia .vgm-ctl.tl { left: 54px; }
+[data-theme="dark"] .vgm-ctl .seg, [data-theme="dark"] .vgm-ctl .ic-btn, [data-theme="dark"] .vgm-busca input, [data-theme="dark"] .vgm-leg { background: rgba(15,23,42,.94); color: #e2e8f0; }
+[data-theme="dark"] .vgm-leg b { color: #f8fafc; } [data-theme="dark"] .vgm-leg { color: #cbd5e1; }
+@media (max-width: 640px) { .vgm-ctl.tr { left: 54px; right: 12px; } .vgm-busca { flex: 1; } .vgm-busca input { width: 100%; } .vgm-ctl.tl { left: 12px; } }
+</style>
+<style>.vgm-ctl.tl > .seg { display: inline-flex; grid-template-columns: none; gap: 2px; padding: 3px; position: static; }</style>
+<style>.vgm-ctl.tl > .seg::before { display: none; }</style>
+<style>@media (max-width: 700px) { #vg-mapa.vgm-zb .vgm-bd { transform: rotate(45deg) scale(.9); } }</style>
 
 </head>
 <body>
@@ -4296,8 +4319,8 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.16.01b432452';
-const APP_NOTAS = 'Versão 5.16.0 — Esqueci minha senha: senha provisória enviada ao e-mail cadastrado (servidor 3.4).';
+const APP_VERSAO = '5.16.1b95c1200';
+const APP_NOTAS = 'Versão 5.16.1 — Correções no mapa do Vigia Mais MT.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
    ===================================================================== */
@@ -18956,6 +18979,139 @@ async function esqueciEnviar() {
         aviso(esc(err.message), 'alerta'); b.disabled = false; b.innerHTML = ic('carta') + 'Enviar senha provisória';
     }
 }
+
+/* =====================================================================
+   EducaSEG+ 5.16.1 — correções do mapa do Vigia Mais MT
+   · botões Mapa/Satélite encavalados (o botão "Mapa" encolhia e o texto vazava)
+   · modo Mapa com ruas e nomes ao aproximar (antes, ao dar zoom numa escola, só aparecia a mancha do município)
+   · trocar Mapa/Satélite, filtro ou camada não volta mais o mapa para o estado inteiro: mantém o enquadramento
+   · tela cheia mantém o centro e recalcula o tamanho
+   · marcadores menores no zoom do estado (menos sobreposição) e escolas no mesmo ponto separadas
+   · busca: escolas com o mesmo nome em municípios diferentes; busca por município; escola escondida pelo filtro
+   · ficha da escola (popup) não fica mais escondida atrás da barra de abas fixa
+   · aviso quando o filtro não tem nenhuma escola no recorte
+   ===================================================================== */
+const VGM_TILE = {
+    claro: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    claroRef: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+    escuro: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    escuroRef: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'
+};
+// base: no modo Mapa, ruas/nomes em tons de cinza por baixo do contorno do estado (que fica transparente ao aproximar)
+vgmBase = function () {
+    const g = VGM.grupos.base; if (!g) return; g.clearLayers();
+    const esc = typeof temaEscuro === 'function' && temaEscuro(), m = VGM.map;
+    if (m && !m.getPane('vgmRotulos')) { const p = m.createPane('vgmRotulos'); p.style.zIndex = 450; p.style.pointerEvents = 'none'; }
+    if (VGM.base === 'sat') {
+        L.tileLayer(SAT_URL, { maxZoom: 18, attribution: 'Imagens © Esri, Maxar', crossOrigin: true }).addTo(g);
+        L.tileLayer(ROT_URL, { maxZoom: 18, opacity: .7 }).addTo(g);
+    } else {
+        L.tileLayer(esc ? VGM_TILE.escuro : VGM_TILE.claro, { maxZoom: 18, attribution: 'Mapa © Esri', crossOrigin: true }).addTo(g);
+        L.geoJSON(GEO_MT.uf, { style: { fillColor: css('--mapa-vazio') || '#f5f7fa', fillOpacity: 1, stroke: false, className: 'vgm-uf' }, interactive: false }).addTo(g);
+        L.tileLayer(esc ? VGM_TILE.escuroRef : VGM_TILE.claroRef, { maxZoom: 18, pane: 'vgmRotulos', minZoom: 8 }).addTo(g);
+    }
+    const a = $('vg-mapa'); if (a) a.classList.toggle('sat', VGM.base === 'sat');
+};
+// enquadramento: guarda a vista para não perder o zoom quando o mapa é redesenhado
+const vgmTerr = () => (VG.fDre || '') + '|' + (VG.fMun || '');
+const VGM_VISTA = { terr: null, c: null, z: null };
+const _vgMapaV56 = vgMapa;
+vgMapa = function () {
+    const m0 = VGM.map, manter = m0 && VGM_VISTA.terr === vgTerr_() && document.body.contains(m0.getContainer());
+    let c = null, z = null;
+    if (manter) { try { c = m0.getCenter(); z = m0.getZoom(); } catch (e) { } }
+    const r = _vgMapaV56.apply(this, arguments);
+    const m = VGM.map; if (!m || m === m0) return r;
+    if (c && z != null) m.setView(c, z, { animate: false });
+    VGM_VISTA.terr = vgTerr_();
+    vgmPosProcessar(m);
+    return r;
+};
+function vgTerr_() { return vgmTerr(); }
+function vgmPosProcessar(m) {
+    // 1) escolas no mesmo ponto: abre em leque
+    const grupos = new Map();
+    VGM.marc.forEach(mk => { const ll = mk.getLatLng(), k = ll.lat.toFixed(4) + ',' + ll.lng.toFixed(4); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(mk); });
+    grupos.forEach(l => { if (l.length < 2) return; l.forEach((mk, i) => { const ll = mk.getLatLng(), a = 2 * Math.PI * i / l.length; mk.setLatLng([ll.lat + .0009 * Math.sin(a), ll.lng + .0009 * Math.cos(a)]); }); });
+    // 2) ficha não some atrás da barra de abas; popup sem tooltip por cima
+    VGM.marc.forEach(mk => {
+        const p = mk.getPopup(); if (p) Object.assign(p.options, { autoPanPaddingTopLeft: L.point(20, 70), autoPanPaddingBottomRight: L.point(20, 20) });
+        mk.on('popupopen', () => mk.closeTooltip());
+    });
+    // 3) municípios: classe para clarear o preenchimento ao aproximar
+    if (VGM.grupos.mun) VGM.grupos.mun.eachLayer(l => { const s = l.options; s.className = 'vgm-munp'; if (l._path) l._path.classList.add('vgm-munp'); });
+    // 4) tamanho dos marcadores conforme o zoom
+    const zcls = () => { const z = m.getZoom(), el = m.getContainer(); el.classList.toggle('vgm-zb', z < 7); el.classList.toggle('vgm-zm', z >= 7 && z < 8.5); el.classList.toggle('vgm-za', z >= 10); };
+    m.on('zoomend', zcls); zcls();
+    m.on('moveend', () => { try { VGM_VISTA.c = m.getCenter(); VGM_VISTA.z = m.getZoom(); } catch (e) { } });
+    // 5) aviso de filtro vazio
+    const area = document.querySelector('.vgm-area'); if (area) {
+        area.querySelectorAll('.vgm-vazio').forEach(x => x.remove());
+        if (VGM.cam.esc && !VGM.marc.size) {
+            const f = (VGM_FILTROS.find(x => x[0] === VGM.filtro) || [, ''])[1];
+            area.insertAdjacentHTML('beforeend', `<div class="vgm-vazio">${ic('info')}<span>Nenhuma escola ${VGM.filtro ? `em “${esc(f)}”` : 'com coordenada'} neste recorte.</span>${VGM.filtro ? `<button class="btn btn-s btn-sm" onclick="vgmFiltro('')">Mostrar todas</button>` : ''}</div>`);
+        }
+    }
+    // 6) busca: escolas e municípios
+    const dl = $('vgm-lista'); if (dl && !dl.dataset.mun) {
+        const K = vgCalc(), muns = [...new Set(K.escolas.filter(e => e.lat && e.lon).map(e => tituloPt(String(e.mun).toLowerCase())))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        dl.insertAdjacentHTML('beforeend', muns.map(x => `<option value="Município: ${esc(x)}">`).join('')); dl.dataset.mun = '1';
+    }
+    const q = $('vgm-q'); if (q) q.onchange = () => vgmBuscar(q.value);
+    q && (q.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); vgmBuscar(q.value); } });
+}
+function vgmFiltro(f) { VGM.filtro = f; vgmSalvar(); document.querySelectorAll('#vgm-f .chip').forEach(x => x.classList.toggle('ativo', x.dataset.f === f)); vgMapa(); }
+function vgmBuscar(v) {
+    v = String(v || '').trim(); if (!v || !VGM.map) return;
+    const K = vgCalc(), comC = K.escolas.filter(e => e.lat && e.lon);
+    const voar = ms => { if (ms.length) { vgmMostrarMapa(); VGM.map.flyToBounds(ms, { padding: [60, 60], maxZoom: 13, duration: 1.2 }); return true; } };
+    const mun = v.replace(/^Município:\s*/i, '');
+    if (/^Município:/i.test(v)) return voar(comC.filter(e => chave(e.mun) === chave(mun)).map(e => [e.lat, e.lon])) || toast('Município sem escolas no mapa.', 'alerta');
+    const [nome, munN] = v.split(' · ').map(s => s.trim());
+    let e = comC.find(x => x.nome === nome && (!munN || chave(x.mun) === chave(munN))) || comC.find(x => chave(x.nome) === chave(nome));
+    if (!e) { const ch = chave(v); e = comC.find(x => chave(x.nome).includes(ch)); }
+    if (e) return vgmIrPara(e.cod);
+    if (voar(comC.filter(x => chave(x.mun) === chave(v)).map(x => [x.lat, x.lon]))) return;
+    toast('Nenhuma escola ou município encontrado no recorte.', 'alerta');
+}
+function vgmMostrarMapa() {
+    const a = document.querySelector('.vgm-area'); if (!a || a.classList.contains('cheia')) return;
+    const barra = document.querySelector('#cont-vigia .rx-abas, #aba-vigia .rx-abas');
+    const alt = barra ? barra.getBoundingClientRect().height + (parseFloat(getComputedStyle(barra).top) || 0) + 10 : 12;
+    a.style.scrollMarginTop = alt + 'px';
+    const r = a.getBoundingClientRect(), topoVis = barra ? Math.max(barra.getBoundingClientRect().bottom, 0) + 6 : 0;
+    if (r.top < topoVis || r.bottom > innerHeight) a.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+vgmIrPara = function (cod) {
+    let mk = VGM.marc.get(cod);
+    if (!mk && VGM.filtro) { VGM.filtro = ''; vgmSalvar(); vgMapa(); mk = VGM.marc.get(cod); document.querySelectorAll('#vgm-f .chip').forEach(x => x.classList.toggle('ativo', x.dataset.f === '')); }
+    if (!mk && !VGM.cam.esc) { VGM.cam.esc = true; vgmSalvar(); vgmCamadas(); const i = document.querySelector('.vgm-cam input[data-c="esc"]'); if (i) i.checked = true; }
+    if (!mk || !VGM.map) return toast('Esta escola não tem coordenada no mapa.', 'alerta');
+    vgmMostrarMapa();
+    VGM.map.closePopup();
+    VGM.map.flyTo(mk.getLatLng(), 14, { duration: 1.2 });
+    VGM.map.once('moveend', () => setTimeout(() => mk.openPopup(), 60));
+};
+// tela cheia: mantém o centro
+vgmTelaCheia = function () {
+    const a = document.querySelector('.vgm-area'); if (!a) return;
+    const m = VGM.map, c = m && m.getCenter(), z = m && m.getZoom();
+    a.classList.toggle('cheia'); document.body.classList.toggle('vgm-cheia', a.classList.contains('cheia'));
+    const b = a.querySelector('.vgm-tela'); if (b) { b.title = a.classList.contains('cheia') ? 'Sair da tela cheia (Esc)' : 'Tela cheia'; b.innerHTML = ic(a.classList.contains('cheia') ? 'x' : 'expand'); }
+    setTimeout(() => { if (!m) return; m.invalidateSize({ pan: false }); if (c) m.setView(c, z, { animate: false }); }, 80);
+};
+// filtros e base passam pelo vgMapa novo (que mantém a vista); camadas não redesenham
+const _vgmLigarV56 = vgmLigar;
+vgmLigar = function (K) {
+    _vgmLigarV56.apply(this, arguments);
+    document.querySelectorAll('#vgm-f .chip').forEach(b => b.onclick = () => vgmFiltro(b.dataset.f));
+    document.querySelectorAll('.vgm-rank button').forEach(b => { const f = b.onclick; b.onclick = () => { vgmMostrarMapa(); f && f(); }; });
+};
+// redimensionar a janela: recalcula o tamanho do mapa
+addEventListener('resize', () => { clearTimeout(vgmTelaCheia._t); vgmTelaCheia._t = setTimeout(() => { if (VGM.map && document.body.contains(VGM.map.getContainer())) VGM.map.invalidateSize({ pan: false }); }, 150); });
+// tema claro/escuro: troca a base sem perder a vista
+const _alternarTemaV56 = alternarTema;
+alternarTema = function () { const r = _alternarTemaV56.apply(this, arguments); if (VGM.map && document.body.contains(VGM.map.getContainer())) vgmBase(); return r; };
 
 </script>
 </body>
