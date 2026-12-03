@@ -4921,7 +4921,7 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.25.0fe60a237';
+const APP_VERSAO = '5.25.1481c8e0b';
 const APP_NOTAS = 'Versão 5.22.4 — Mapa do Vigia Mais: correção do zoom e painel em abas.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
@@ -21286,22 +21286,28 @@ async function pinEnviar() {
 }
 function pinEsquecerLocal() { ls.set('esp_pin', ''); }
 
-/* ---------- oferta logo depois de entrar com a senha ---------- */
+/* ---------- oferta ao entrar (com senha ou com a sessão salva), uma vez por abertura ---------- */
 const _entrarServidorV70 = entrarServidor;
 entrarServidor = async function () {
     const r = await _entrarServidorV70.apply(this, arguments);
-    if (PINUI.oferecer) {
-        PINUI.oferecer = false;
-        const nao = +ls.get('esp_pin_nao') || 0;
-        if (!pinAtivo() && conectado() && USUARIO && Date.now() - nao > 7 * DIA) {
-            let n = 0; const t = setInterval(() => {   // espera o termo e a troca de senha obrigatória
-                if (++n > 180 || !conectado() || pinAtivo()) return clearInterval(t);
-                if ($('modal').hidden && $('login').hidden && !USUARIO.trocarSenha) { clearInterval(t); pinConfigurar(true); }
-            }, 1000);
-        }
-    }
+    PINUI.oferecer = false;
+    if (!PINUI.ofertaFeita) { PINUI.ofertaFeita = true; pinTalvezOferecer(); }
     return r;
 };
+async function pinTalvezOferecer() {
+    if (pinAtivo() || !conectado() || !USUARIO) return;
+    if (Date.now() - (+ls.get('esp_pin_nao') || 0) < 7 * DIA) return;
+    // o servidor precisa ter o acesso rápido (Codigo.gs 3.6 ou mais novo)
+    try { await api('meusAparelhos', {}); }
+    catch (e) {
+        if (/desconhecida/i.test(e.message)) { PINUI.semServidor = true; if (perm('sistema')) toast('Para ativar o acesso rápido por PIN, publique o Codigo.gs 3.6 ou mais novo (nova versão da implantação).', 'alerta'); }
+        return;
+    }
+    let n = 0; const t = setInterval(() => {   // espera o termo, novidades e a troca de senha obrigatória
+        if (++n > 1200 || !conectado() || pinAtivo()) return clearInterval(t);
+        if ($('modal').hidden && $('login').hidden && !USUARIO.trocarSenha && !document.querySelector('.modal-fundo:not([hidden])')) { clearInterval(t); pinConfigurar(true); }
+    }, 1500);
+}
 
 /* ---------- criar / trocar / desativar ---------- */
 function pinConfigurar(oferta) {
@@ -21336,7 +21342,7 @@ function pinConfigurar(oferta) {
             ls.set('esp_pin_nao', '');
             salvarSessao(false);   // a sessão longa sai do armazenamento permanente: daqui em diante entra pelo PIN
             fecharModal(); toast('Acesso rápido ativado. Na próxima vez, é só digitar o PIN.', 'check');
-        } catch (e) { er.textContent = e.message; ok.disabled = false; ok.innerHTML = ic('check') + 'Ativar acesso rápido'; }
+        } catch (e) { er.textContent = /desconhecida/i.test(e.message) ? 'O servidor ainda não tem o acesso rápido. Publique o Codigo.gs 3.6 ou mais novo (nova versão da implantação).' : e.message; ok.disabled = false; ok.innerHTML = ic('check') + 'Ativar acesso rápido'; }
     };
     c.oninput = () => { c.value = c.value.replace(/\D/g, '').slice(0, 4); pintar(); ok.disabled = c.value.length !== 4; if (c.value.length === 4) avancar(); };
     ok.onclick = avancar;
