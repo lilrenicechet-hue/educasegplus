@@ -4771,6 +4771,90 @@ html.tema-vigia .gx-pts i.on { background: #f5c400; }
 .pinc-ap small { display: block; color: var(--muted); font-size: 11.5px; }
 </style>
 <style>@media (hover: none) { .pin-teclado button:hover { background: rgba(14,28,63,.75); border-color: #223563; } .pin-teclado .pin-sec:hover { background: transparent; border-color: transparent; } }</style>
+<style>
+/* 5.25 Administração › Release · fontes */
+.rc { display: grid; gap: 14px; padding: 16px; }
+.rc-topo { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; background: linear-gradient(120deg, #0b1f3a, #13306b); color: #fff; border-radius: 14px; padding: 16px 18px; }
+.rc-topo h3 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.rc-topo h3 svg { width: 18px; height: 18px; }
+.rc-topo p { margin: 3px 0 0; font-size: 12.5px; color: #bcd0f5; }
+.rc-topo-ac { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.rc-topo .rc-sw b { color: #fff; }
+.rc-sw { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12.5px; user-select: none; }
+.rc-sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rc-sw span { width: 34px; height: 20px; border-radius: 99px; background: var(--borda2); position: relative; transition: background .15s; flex: 0 0 34px; }
+.rc-sw span::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.rc-sw input:checked + span { background: #16a34a; }
+.rc-sw input:checked + span::after { transform: translateX(14px); }
+.rc-sw input:focus-visible + span { outline: 2px solid var(--prim); outline-offset: 2px; }
+.rc-sw b { font-weight: 600; }
+.rc-nav { position: sticky; top: 0; z-index: 3; display: flex; gap: 6px; overflow-x: auto; padding: 6px; background: var(--card); border: 1px solid var(--borda); border-radius: 12px; scrollbar-width: none; }
+.rc-nav button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--texto); font: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.rc-nav button:hover { background: var(--suave); }
+.rc-nav i { font-style: normal; font-size: 11px; background: var(--suave2); border-radius: 99px; padding: 0 7px; }
+.rc-sec { border: 1px solid var(--borda); border-radius: 14px; padding: 14px 16px; background: var(--card); scroll-margin-top: 64px; }
+.rc-cab { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.rc-cab h4 { margin: 0; font-size: 15px; }
+.rc-cab p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.rc-n { margin-left: auto; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rc-ic { --c: #0b1f3a; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--c); color: #fff; }
+.rc-ic svg { width: 18px; height: 18px; }
+.rc-ic.sm { flex-basis: 30px; width: 30px; height: 30px; border-radius: 8px; } .rc-ic.sm svg { width: 15px; height: 15px; }
+.rc-st { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.rc-st i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; } .rc-st.parc i { background: #d97706; } .rc-st.erro i { background: #dc2626; }
+.rc-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 8px; }
+.rc-linhas { display: grid; gap: 6px; }
+.rc-it { display: flex; gap: 10px; align-items: center; border: 1px solid var(--borda); background: var(--suave); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.rc-it.off { opacity: .55; }
+.rc-it.off .rc-tx b { text-decoration: line-through; }
+.rc-it.novo { border-color: color-mix(in srgb, #0f766e 45%, var(--borda)); }
+.rc-tx { flex: 1; min-width: 0; }
+.rc-tx b { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc-tx small { display: block; font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; background: #0f766e; color: #fff; border-radius: 6px; padding: 2px 6px; }
+.rc-x { border: 0; background: transparent; color: var(--muted); width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; cursor: pointer; flex: 0 0 28px; }
+.rc-x:hover { background: color-mix(in srgb, var(--c-crit) 12%, transparent); color: var(--c-crit); }
+.rc-x svg { width: 15px; height: 15px; }
+.rc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rc-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--borda); background: var(--suave); color: var(--texto); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.rc-chip svg { width: 13px; height: 13px; color: #16a34a; }
+.rc-chip.off { opacity: .55; text-decoration: line-through; } .rc-chip.off svg { color: var(--muted); }
+.rc-chip.novo { cursor: default; border-color: color-mix(in srgb, #0f766e 45%, var(--borda)); padding-right: 4px; }
+.rc-chip.novo small { color: var(--muted); }
+.rc-chip.novo button { border: 0; background: transparent; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--muted); padding: 0; }
+.rc-chip.novo button:hover { background: color-mix(in srgb, var(--c-crit) 14%, transparent); color: var(--c-crit); }
+.rc-chip.novo button svg { color: inherit; }
+.rc-chip.ig svg:first-child { color: #be185d; }
+.rc-chip.fixo { cursor: default; font-size: 11.5px; color: var(--texto2); }
+.rc-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--borda); }
+.rc-add .campo { flex: 1; min-width: 170px; height: 36px; }
+.rc-add .btn { height: 36px; }
+.rc-inv { border-color: var(--c-crit) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-crit) 20%, transparent) !important; }
+.rc-teste:empty { display: none; }
+.rc-teste { margin-top: 8px; }
+.rc-t-c { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); } .rc-t-c svg { width: 14px; height: 14px; animation: giro 1s linear infinite; }
+.rc-t { display: flex; gap: 8px; align-items: flex-start; border-radius: 10px; padding: 9px 12px; font-size: 12.5px; }
+.rc-t svg { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 1px; }
+.rc-t b { display: block; } .rc-t small { display: block; color: var(--texto2); margin-top: 2px; } .rc-t small.ex { color: var(--muted); }
+.rc-t.ok { background: color-mix(in srgb, #16a34a 10%, transparent); color: #15803d; }
+.rc-t.av { background: color-mix(in srgb, #d97706 10%, transparent); color: #b45309; }
+.rc-t.er { background: color-mix(in srgb, #dc2626 10%, transparent); color: #b91c1c; }
+.rc-det { margin-top: 10px; font-size: 12.5px; } .rc-det summary { cursor: pointer; font-weight: 600; color: var(--texto2); } .rc-det .rc-chips, .rc-det ol { margin-top: 8px; } .rc-det ol { padding-left: 18px; display: grid; gap: 4px; color: var(--texto2); }
+.rc-api { margin-top: 14px; border: 1px solid var(--borda); border-radius: 12px; padding: 12px; background: var(--suave); }
+.rc-api.on { border-color: color-mix(in srgb, #16a34a 40%, var(--borda)); }
+.rc-api-cab { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; } .rc-api-cab > svg { width: 18px; height: 18px; color: #be185d; flex: 0 0 18px; }
+.rc-api-cab b { display: flex; gap: 6px; align-items: center; } .rc-api-cab small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.rc-api-cab em { font-style: normal; font-size: 10.5px; font-weight: 700; border-radius: 999px; padding: 1px 8px; }
+.rc-api .rc-add { border-top: 0; padding-top: 0; margin-top: 10px; }
+.rc-barra { position: sticky; bottom: 10px; z-index: 4; display: none; align-items: center; gap: 8px; background: #0b1f3a; color: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.rc-barra.on { display: flex; animation: vfdIn .2s ease; }
+.rc-barra > span { flex: 1; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; } .rc-barra > span svg { width: 16px; height: 16px; color: #fbbf24; }
+.rf-cfg { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: linear-gradient(120deg, #0b1f3a, #13306b); color: #fff; border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; }
+.rf-cfg > svg { width: 20px; height: 20px; color: #93c5fd; }
+.rf-cfg > div { flex: 1; min-width: 200px; } .rf-cfg b { display: block; font-size: 13.5px; } .rf-cfg small { color: #bcd0f5; font-size: 12px; }
+@media (max-width: 700px) { .rc { padding: 10px; gap: 10px; } .rc-sec { padding: 12px; } .rc-add .campo { min-width: 100%; } .rc-add .btn { flex: 1; } .rc-topo-ac { width: 100%; } .rc-barra { bottom: 78px; } }
+</style>
+<style>.rc { grid-template-columns: minmax(0, 1fr); } .rc > * { min-width: 0; } @media (max-width: 700px) { .rc-cab { align-items: flex-start; } .rc-n { font-size: 15px; } }</style>
 
 </head>
 <body>
@@ -4837,7 +4921,7 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.24.0b953f124';
+const APP_VERSAO = '5.25.0fe60a237';
 const APP_NOTAS = 'Versão 5.22.4 — Mapa do Vigia Mais: correção do zoom e painel em abas.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
@@ -21292,6 +21376,251 @@ document.addEventListener('visibilitychange', () => {
     if (!t || Date.now() - t < PIN_TRAVA_MIN * 60000) return;
     if (pinAtivo() && conectado() && USUARIO && $('login').hidden) pinTela('travar');
 });
+
+/* =====================================================================
+   EducaSEG+ 5.25 — Administração › Release: fontes de busca cadastradas pelo sistema
+   Sites oficiais, imprensa, buscas por termo, monitoramento, feeds, Instagram e YouTube:
+   ligar/desligar, adicionar, testar antes de salvar e guardar o token do Instagram no servidor.
+   Nada precisa ser editado direto na planilha.
+   ===================================================================== */
+const RC = { d: null, cfg: null, sujo: false, salvando: false, teste: {} };
+const RC_DEMO_K = 'esp_rcfg_demo_v1';
+
+/* ---------- aba na administração ---------- */
+const _admAbasV71 = admAbas;
+admAbas = function () {
+    const L = _admAbasV71.apply(this, arguments);
+    const pode = (conectado() && perm('sistema')) || (USUARIO && USUARIO.perfil === 'LOCAL');
+    if (pode && !L.some(x => x[0] === 'release')) { const i = L.findIndex(x => x[0] === 'config'); L.splice(i >= 0 ? i + 1 : L.length, 0, ['release', 'Release · fontes', 'jornal']); }
+    return L;
+};
+const _admCorpoV71 = admCorpo;
+admCorpo = function () {
+    const el = $('ua-corpo');
+    if (el && ADM.aba === 'release') return rcTela(el);
+    return _admCorpoV71.apply(this, arguments);
+};
+function abrirConfigRelease() { ADM.aba = 'release'; irPara('usuarios'); }
+
+/* ---------- dados ---------- */
+const rcLista = v => String(v || '').split(';').map(x => x.trim()).filter(Boolean);
+const rcNao = v => chave(v || '') === 'NAO';
+function rcDemoBase() {
+    const P = rfFontesDemo([]);
+    return { ok: true, demo: true, config: { NOTICIAS_ATIVAS: 'SIM', NOTICIAS_BING: 'SIM', NOTICIAS_CONSULTAS: '', NOTICIAS_MONITORAR: '', NOTICIAS_SITES_OFICIAIS: '', NOTICIAS_SITES_IMPRENSA: '', NOTICIAS_PADRAO_OFF: '', NOTICIAS_FEEDS: '', NOTICIAS_INSTAGRAM: '', NOTICIAS_YOUTUBE: '' },
+        padroes: { oficiais: P.oficiais, imprensa: P.imprensa, buscas: ['escola "Mato Grosso" violência', 'escola estadual MT agressão', 'aluno agredido escola Mato Grosso', 'professor agredido Mato Grosso', 'arma escola Mato Grosso', 'ameaça ataque escola Mato Grosso', 'bullying escola Mato Grosso', 'Seduc-MT escola', 'segurança escolar "Mato Grosso"', 'Patrulha Escolar "Mato Grosso"'],
+            bing: ['escola "Mato Grosso"', 'Seduc-MT'], feeds: 'g1 Mato Grosso|https://g1.globo.com/rss/g1/mato-grosso/; Tribunal de Justiça de MT|https://www.tjmt.jus.br/rss', instagram: 'seduc.mt; governomt', monitorar: 'Secretária de Educação: Flavia Emanuelle de Souza Soares; Secretária de Educação: Secretária de Estado de Educação de Mato Grosso' },
+        instagramApi: false, igUserId: '', ultimaColeta: P.em, canais: P.ultima, buscasTotal: 93 };
+}
+async function rcApi(acao, dd) {
+    if (conectado()) return api(acao, dd);
+    let d; try { d = JSON.parse(ls.get(RC_DEMO_K) || 'null'); } catch (e) { }
+    if (!d) d = rcDemoBase();
+    if (acao === 'releaseConfig') return d;
+    if (acao === 'salvarConfig') { Object.assign(d.config, dd.valores); ls.set(RC_DEMO_K, JSON.stringify(d)); return { ok: true }; }
+    if (acao === 'salvarSegredoNoticias') { d.instagramApi = !dd.remover; d.igUserId = dd.remover ? '' : dd.igUserId; ls.set(RC_DEMO_K, JSON.stringify(d)); return { ok: true, instagramApi: d.instagramApi }; }
+    if (acao === 'testarFonte') { await new Promise(r => setTimeout(r, 500)); return { ok: true, demo: true, funciona: true, n: 3, exemplos: [{ titulo: 'Exemplo de matéria encontrada nesta fonte', data: new Date().toISOString() }], motivo: '' }; }
+    if (acao === 'coletarNoticias') { await new Promise(r => setTimeout(r, 700)); return { ok: true, novas: 0, lidas: 0, consultas: 93 }; }
+    throw new Error('Indisponível no modo local.');
+}
+/* estado editável, montado a partir da configuração salva */
+function rcEstado(d) {
+    const c = d.config, P = d.padroes;
+    const off = new Set(rcLista(c.NOTICIAS_PADRAO_OFF).map(x => x.toLowerCase()));
+    const par = (v, padrao) => rcNao(v) ? [] : rcLista(v || padrao);
+    return {
+        ativas: c.NOTICIAS_ATIVAS !== 'NAO', bing: c.NOTICIAS_BING !== 'NAO', off,
+        oficiais: rcLista(c.NOTICIAS_SITES_OFICIAIS).map(x => { const p = x.split('|'); return { dom: p[0].trim(), nome: (p[1] || p[0]).trim(), tudo: /^(tudo|todas|sim)$/i.test((p[2] || '').trim()) }; }),
+        imprensa: rcLista(c.NOTICIAS_SITES_IMPRENSA).map(x => { const p = x.split('|'); return { dom: p[0].trim(), nome: (p[1] || '').trim() }; }),
+        buscas: rcLista(c.NOTICIAS_CONSULTAS),
+        monitorar: par(c.NOTICIAS_MONITORAR, P.monitorar).map(x => { const i = x.indexOf(':'); return { rot: i > 0 ? x.slice(0, i).trim() : x, termo: (i > 0 ? x.slice(i + 1) : x).trim() }; }),
+        feeds: par(c.NOTICIAS_FEEDS, P.feeds).map(x => { const i = x.indexOf('|'); return { nome: i > 0 ? x.slice(0, i).trim() : x, url: (i > 0 ? x.slice(i + 1) : x).trim() }; }),
+        instagram: par(c.NOTICIAS_INSTAGRAM, P.instagram).map(x => x.replace(/^@/, '')),
+        youtube: rcLista(c.NOTICIAS_YOUTUBE).map(x => { const i = x.indexOf('|'); return { nome: i > 0 ? x.slice(0, i).trim() : x, id: (i > 0 ? x.slice(i + 1) : x).trim() }; })
+    };
+}
+function rcValores() {
+    const s = RC.cfg, P = RC.d.padroes;
+    const lista = (arr, vazio) => arr.length ? arr.join('; ') : vazio;
+    return {
+        NOTICIAS_ATIVAS: s.ativas ? 'SIM' : 'NAO', NOTICIAS_BING: s.bing ? 'SIM' : 'NAO',
+        NOTICIAS_PADRAO_OFF: [...s.off].join('; '),
+        NOTICIAS_SITES_OFICIAIS: s.oficiais.map(o => `${o.dom}|${o.nome}${o.tudo ? '|tudo' : ''}`).join('; '),
+        NOTICIAS_SITES_IMPRENSA: s.imprensa.map(o => o.nome ? `${o.dom}|${o.nome}` : o.dom).join('; '),
+        NOTICIAS_CONSULTAS: s.buscas.join('; '),
+        NOTICIAS_MONITORAR: (() => { const v = lista(s.monitorar.map(m => `${m.rot}: ${m.termo}`), 'NAO'); return v === P.monitorar ? '' : v; })(),
+        NOTICIAS_FEEDS: (() => { const v = lista(s.feeds.map(f => `${f.nome}|${f.url}`), 'NAO'); return v === P.feeds ? '' : v; })(),
+        NOTICIAS_INSTAGRAM: (() => { const v = lista(s.instagram, 'NAO'); return v === P.instagram ? '' : v; })(),
+        NOTICIAS_YOUTUBE: s.youtube.map(y => `${y.nome}|${y.id}`).join('; ')
+    };
+}
+const rcDom = v => String(v || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+const rcDomOk = d => /^[a-z0-9.-]+\.[a-z]{2,}(\/[\w\-\/]*)?$/.test(d);
+
+/* ---------- tela ---------- */
+async function rcTela(el) {
+    el.innerHTML = `<div class="card-pad"><div class="vazio">${ic('clock')}Carregando fontes do Release…</div></div>`;
+    try { RC.d = await rcApi('releaseConfig'); RC.cfg = rcEstado(RC.d); RC.sujo = false; rcDesenhar(); }
+    catch (e) { el.innerHTML = `<div class="card-pad"><div class="vazio">${ic('alerta')}${esc(/Ação desconhecida/.test(e.message) ? 'O servidor ainda não tem esta tela. Atualize o Codigo.gs para a versão 3.7 e publique uma nova versão da implantação.' : e.message)}</div></div>`; }
+}
+function rcDesenhar() {
+    const el = $('ua-corpo'); if (!el || ADM.aba !== 'release' || !RC.d) return;
+    const s = RC.cfg, D = RC.d, P = D.padroes;
+    const sw = (on, acao, rot) => `<label class="rc-sw" title="${on ? 'Ligada' : 'Desligada'}"><input type="checkbox" ${on ? 'checked' : ''} onchange="${acao}"><span></span>${rot ? `<b>${rot}</b>` : ''}</label>`;
+    const nOf = P.oficiais.filter(o => !s.off.has(o.dom)).length + s.oficiais.length, nIm = P.imprensa.filter(d => !s.off.has(d)).length + s.imprensa.length;
+    const canal = k => { const c = D.canais && D.canais[k]; return c ? `<span class="rc-st ${c.ok === 0 ? 'erro' : c.falhas ? 'parc' : 'ok'}"><i></i>${c.ok === 0 ? 'sem resposta na última coleta' : c.falhas ? `${c.ok} de ${c.buscas} responderam` : 'respondendo'}</span>` : ''; };
+    const teste = k => { const t = RC.teste[k]; if (!t) return `<div class="rc-teste" id="rct-${k}"></div>`; if (t.carregando) return `<div class="rc-teste" id="rct-${k}"><span class="rc-t-c">${ic('clock')}Testando a fonte…</span></div>`;
+        return `<div class="rc-teste" id="rct-${k}"><div class="rc-t ${t.funciona ? (t.n ? 'ok' : 'av') : 'er'}">${ic(t.funciona ? (t.n ? 'check' : 'info') : 'alerta')}<div><b>${t.funciona ? (t.n ? `Funciona: ${t.n} matéria(s) nos últimos 30 dias` : 'Respondeu, mas sem matérias recentes') : 'Não funcionou'}</b>${t.motivo ? `<small>${esc(t.motivo)}</small>` : ''}${(t.exemplos || []).map(x => `<small class="ex">• ${esc(x.titulo)}${x.data ? ' · ' + new Date(x.data).toLocaleDateString('pt-BR') : ''}</small>`).join('')}</div></div></div>`; };
+    const sec = (id, icone, cor, tit, sub, n, corpo) => `<section class="rc-sec" id="rcs-${id}"><div class="rc-cab"><span class="rc-ic" style="--c:${cor}">${ic(icone)}</span><div><h4>${tit}</h4><p>${sub}</p></div>${n != null ? `<span class="rc-n">${n}</span>` : ''}</div>${corpo}</section>`;
+    const rmv = (fn) => `<button class="rc-x" onclick="${fn}" title="Remover" aria-label="Remover">${ic('x')}</button>`;
+
+    const ofHtml = `<div class="rc-grade">${P.oficiais.map(o => `<div class="rc-it ${s.off.has(o.dom) ? 'off' : ''}">${sw(!s.off.has(o.dom), `rcPadrao('${escJ(o.dom)}',this.checked)`)}<div class="rc-tx"><b>${esc(o.nome)}</b><small>${esc(o.dom)} · ${o.tudo ? 'todas as notícias' : 'educação e segurança'} · padrão</small></div></div>`).join('')}
+        ${s.oficiais.map((o, i) => `<div class="rc-it novo"><span class="rc-tag">novo</span><div class="rc-tx"><b>${esc(o.nome)}</b><small>${esc(o.dom)} · ${o.tudo ? 'todas as notícias' : 'educação e segurança'}</small></div>${rmv(`rcRem('oficiais',${i})`)}</div>`).join('')}</div>
+        <div class="rc-add"><input class="campo" id="rc-of-dom" placeholder="Domínio, ex.: sinop.mt.gov.br"><input class="campo" id="rc-of-nome" placeholder="Nome, ex.: Prefeitura de Sinop"><label class="sw-l"><input type="checkbox" id="rc-of-tudo"> Todas as notícias do site</label>
+            <button class="btn btn-s btn-sm" onclick="rcTestar('of','site',$('rc-of-dom').value)">${ic('search')}Testar</button><button class="btn btn-p btn-sm" onclick="rcAddOficial()">${ic('plus')}Adicionar</button></div>${teste('of')}`;
+    const imHtml = `<div class="rc-chips">${P.imprensa.map(d => `<button class="rc-chip ${s.off.has(d) ? 'off' : ''}" onclick="rcPadrao('${escJ(d)}',${s.off.has(d)})" title="${s.off.has(d) ? 'Desligado: clique para ligar' : 'Ligado: clique para desligar'}">${ic(s.off.has(d) ? 'x' : 'check')}${esc(d)}</button>`).join('')}
+        ${s.imprensa.map((o, i) => `<span class="rc-chip novo">${ic('check')}${esc(o.nome || o.dom)}${o.nome ? `<small>${esc(o.dom)}</small>` : ''}<button onclick="rcRem('imprensa',${i})" aria-label="Remover">${ic('x')}</button></span>`).join('')}</div>
+        <div class="rc-add"><input class="campo" id="rc-im-dom" placeholder="Domínio, ex.: portalmt.com.br"><input class="campo" id="rc-im-nome" placeholder="Nome do veículo (opcional)">
+            <button class="btn btn-s btn-sm" onclick="rcTestar('im','imprensa',$('rc-im-dom').value)">${ic('search')}Testar</button><button class="btn btn-p btn-sm" onclick="rcAddImprensa()">${ic('plus')}Adicionar</button></div>${teste('im')}`;
+    const buHtml = `<div class="rc-chips">${s.buscas.map((b, i) => `<span class="rc-chip novo">${ic('search')}${esc(b)}<button onclick="rcRem('buscas',${i})" aria-label="Remover">${ic('x')}</button></span>`).join('') || '<span class="mut peq">Nenhuma busca extra cadastrada.</span>'}</div>
+        <div class="rc-add"><input class="campo" id="rc-bu" placeholder='Termo, ex.: "Escola Estadual" Sorriso ameaça' style="flex:2">
+            <button class="btn btn-s btn-sm" onclick="rcTestar('bu','busca',$('rc-bu').value)">${ic('search')}Testar</button><button class="btn btn-p btn-sm" onclick="rcAddBusca()">${ic('plus')}Adicionar</button></div>${teste('bu')}
+        <details class="rc-det"><summary>Ver as ${P.buscas.length} buscas padrão (sempre ativas)</summary><div class="rc-chips">${P.buscas.map(b => `<span class="rc-chip fixo">${esc(b)}</span>`).join('')}</div></details>
+        <p class="dica" style="margin:8px 0 0">Use aspas para nomes exatos e OR para alternativas. Ex.: <code>"Escola Estadual Presidente Médici" OR "EE Presidente Médici"</code></p>`;
+    const moHtml = `<div class="rc-linhas">${s.monitorar.map((m, i) => `<div class="rc-it"><span class="rc-ic sm" style="--c:#7c3aed">${ic('user')}</span><div class="rc-tx"><b>${esc(m.rot)}</b><small>${esc(m.termo)}</small></div>${rmv(`rcRem('monitorar',${i})`)}</div>`).join('') || '<span class="mut peq">Ninguém monitorado.</span>'}</div>
+        <div class="rc-add"><input class="campo" id="rc-mo-rot" placeholder="Rótulo, ex.: Secretário adjunto"><input class="campo" id="rc-mo-termo" placeholder="Nome ou cargo, ex.: João da Silva" style="flex:1.4">
+            <button class="btn btn-s btn-sm" onclick="rcTestar('mo','busca','&quot;'+$('rc-mo-termo').value+'&quot;')">${ic('search')}Testar</button><button class="btn btn-p btn-sm" onclick="rcAddMon()">${ic('plus')}Adicionar</button></div>${teste('mo')}
+        <p class="dica" style="margin:8px 0 0">Matérias que citam essas pessoas ou cargos entram mesmo sem falar de escola e aparecem na aba Monitoramento do Release.</p>`;
+    const feHtml = `<div class="rc-linhas">${s.feeds.map((f, i) => `<div class="rc-it"><span class="rc-ic sm" style="--c:#ea580c">${ic('rss')}</span><div class="rc-tx"><b>${esc(f.nome)}</b><small class="mono">${esc(f.url)}</small></div>${rmv(`rcRem('feeds',${i})`)}</div>`).join('') || '<span class="mut peq">Nenhum feed.</span>'}</div>
+        <div class="rc-add"><input class="campo" id="rc-fe-nome" placeholder="Nome, ex.: Portal da Seduc"><input class="campo" id="rc-fe-url" placeholder="https://site.com.br/feed" style="flex:1.6">
+            <button class="btn btn-s btn-sm" onclick="rcTestar('fe','feed',$('rc-fe-url').value)">${ic('search')}Testar</button><button class="btn btn-p btn-sm" onclick="rcAddFeed()">${ic('plus')}Adicionar</button></div>${teste('fe')}
+        <p class="dica" style="margin:8px 0 0">Sites em WordPress costumam ter o feed em <code>/feed/</code>. Teste antes de adicionar.</p>`;
+    const igHtml = `<div class="rc-chips">${s.instagram.map((u, i) => `<span class="rc-chip novo ig">${ic('insta')}@${esc(u)}<button onclick="rcRem('instagram',${i})" aria-label="Remover">${ic('x')}</button></span>`).join('') || '<span class="mut peq">Nenhum perfil.</span>'}</div>
+        <div class="rc-add"><input class="campo" id="rc-ig" placeholder="Perfil sem @, ex.: seduc.mt">
+            <button class="btn btn-s btn-sm" onclick="rcTestar('ig','instagram',$('rc-ig').value)">${ic('search')}Testar</button><button class="btn btn-p btn-sm" onclick="rcAddIg()">${ic('plus')}Adicionar</button></div>${teste('ig')}
+        <div class="rc-api ${D.instagramApi ? 'on' : ''}"><div class="rc-api-cab">${ic('shield')}<div><b>API oficial da Meta ${D.instagramApi ? '<em class="rf-ok">ativa</em>' : '<em class="rf-pa">não configurada</em>'}</b><small>${D.instagramApi ? `Conta ${esc(D.igUserId)} · o token fica só no servidor e nunca volta para o navegador.` : 'Sem ela, entram só as publicações que os buscadores já indexaram, com atraso. Com ela, o sistema lê as publicações direto dos perfis.'}</small></div></div>
+            <div class="rc-add"><input class="campo" id="rc-ig-uid" placeholder="ID da conta profissional (só números)" value="${esc(D.igUserId || '')}"><input class="campo" id="rc-ig-tok" type="password" autocomplete="off" placeholder="${D.instagramApi ? 'Novo token (deixe vazio para manter)' : 'Token de acesso de longa duração'}" style="flex:1.6">
+                <button class="btn btn-p btn-sm" onclick="rcSalvarToken()">${ic('check')}Salvar token</button>${D.instagramApi ? `<button class="btn btn-s btn-sm" onclick="rcSalvarToken(true)">Remover</button>` : ''}</div>
+            <details class="rc-det"><summary>Como gerar o token</summary><ol><li>Converta o Instagram institucional em conta profissional e ligue-o a uma página do Facebook.</li><li>Em developers.facebook.com, crie um aplicativo do tipo Empresa com o produto "Instagram Graph API".</li><li>No Explorador da Graph API, gere um token com as permissões <code>instagram_basic</code> e <code>pages_show_list</code> e troque por um token de longa duração.</li><li>O ID da conta aparece em <code>/me/accounts</code> › <code>instagram_business_account</code>.</li></ol></details></div>`;
+    const ytHtml = `<div class="rc-linhas">${s.youtube.map((y, i) => `<div class="rc-it"><span class="rc-ic sm" style="--c:#dc2626">${ic('play')}</span><div class="rc-tx"><b>${esc(y.nome)}</b><small class="mono">${esc(y.id)}</small></div>${rmv(`rcRem('youtube',${i})`)}</div>`).join('') || '<span class="mut peq">Nenhum canal.</span>'}</div>
+        <div class="rc-add"><input class="campo" id="rc-yt-nome" placeholder="Nome, ex.: Seduc MT"><input class="campo" id="rc-yt-id" placeholder="ID do canal, começa com UC" style="flex:1.4">
+            <button class="btn btn-s btn-sm" onclick="rcTestar('yt','youtube',$('rc-yt-id').value)">${ic('search')}Testar</button><button class="btn btn-p btn-sm" onclick="rcAddYt()">${ic('plus')}Adicionar</button></div>${teste('yt')}
+        <p class="dica" style="margin:8px 0 0">O ID do canal aparece em youtube.com › canal › Sobre › Compartilhar canal › Copiar ID do canal.</p>`;
+
+    el.innerHTML = `<div class="rc">
+        ${D.demo ? `<div class="aviso" style="margin:0">${ic('info')}<div><b>Modo local.</b> As alterações ficam só neste navegador e os testes são simulados. Conectado ao servidor, esta tela muda as fontes reais da coleta.</div></div>` : ''}
+        <div class="rc-topo">
+            <div class="rc-topo-tx"><h3>${ic('jornal')}Fontes de busca do Release</h3><p>${fmtN(D.buscasTotal || 0)} buscas por coleta · ${D.ultimaColeta ? 'última coleta ' + haDias(new Date(D.ultimaColeta)) + ' (' + fmtDH(new Date(D.ultimaColeta)) + ')' : 'ainda sem coleta'}</p></div>
+            <div class="rc-topo-ac">${sw(s.ativas, 'rcSet(\'ativas\',this.checked)', 'Coleta automática a cada 6 h')}${sw(s.bing, 'rcSet(\'bing\',this.checked)', 'Usar também o Bing')}
+                <button class="btn btn-s btn-sm" id="rc-coletar" onclick="rcColetar()">${ic('repeat')}Coletar agora</button></div></div>
+        <nav class="rc-nav">${[['of', 'Sites oficiais', nOf], ['im', 'Imprensa', nIm], ['bu', 'Buscas', s.buscas.length], ['mo', 'Monitoramento', s.monitorar.length], ['fe', 'Feeds', s.feeds.length], ['ig', 'Instagram', s.instagram.length], ['yt', 'YouTube', s.youtube.length]].map(([k, t, n]) => `<button onclick="document.getElementById('rcs-${k}').scrollIntoView({behavior:'smooth',block:'start'})">${t}<i>${n}</i></button>`).join('')}</nav>
+        ${sec('of', 'predio', '#0f766e', 'Sites oficiais', 'Notícias publicadas por órgãos do Estado e prefeituras. Desligue os que não interessam e cadastre outros. ' + canal('Sites oficiais'), nOf, ofHtml)}
+        ${sec('im', 'jornal', '#1d4ed8', 'Imprensa de MT', 'Portais consultados direto, além das buscas gerais. Clique num portal para ligar ou desligar. ' + canal('Imprensa de MT'), nIm, imHtml)}
+        ${sec('bu', 'search', '#0b1f3a', 'Buscas por termos', 'Buscas extras no Google Notícias' + (s.bing ? ' e no Bing' : '') + ', somadas às buscas padrão. ' + canal('Google Notícias'), s.buscas.length, buHtml)}
+        ${sec('mo', 'user', '#7c3aed', 'Monitoramento institucional', 'Pessoas e cargos acompanhados no Release.', s.monitorar.length, moHtml)}
+        ${sec('fe', 'rss', '#ea580c', 'Feeds RSS', 'Lidos direto da fonte a cada coleta. ' + canal('Feeds diretos'), s.feeds.length, feHtml)}
+        ${sec('ig', 'insta', '#be185d', 'Instagram', 'Perfis oficiais acompanhados. ' + canal('Instagram'), s.instagram.length, igHtml)}
+        ${sec('yt', 'play', '#dc2626', 'YouTube', 'Vídeos novos dos canais oficiais. ' + canal('YouTube'), s.youtube.length, ytHtml)}
+        <div class="rc-barra ${RC.sujo ? 'on' : ''}" id="rc-barra"><span>${ic('info')}Alterações ainda não salvas</span><button class="btn btn-s btn-sm" onclick="rcTela($('ua-corpo'))">Descartar</button><button class="btn btn-p btn-sm" id="rc-salvar" onclick="rcSalvar()" ${RC.salvando ? 'disabled' : ''}>${ic('check')}${RC.salvando ? 'Salvando…' : 'Salvar alterações'}</button></div>
+    </div>`;
+    el.querySelectorAll('.rc-add input.campo').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const b = i.closest('.rc-add').querySelector('.btn-p'); if (b) b.click(); } }));
+}
+function rcRender() {
+    const vals = {}; document.querySelectorAll('#ua-corpo .rc-add input').forEach(i => { if (i.id && i.type !== 'password') vals[i.id] = i.type === 'checkbox' ? i.checked : i.value; });
+    const y = window.scrollY; rcDesenhar(); window.scrollTo(0, y);
+    Object.entries(vals).forEach(([k, v]) => { const i = $(k); if (i) { if (i.type === 'checkbox') i.checked = v; else i.value = v; } });
+}
+function rcMudou(manter) { RC.sujo = true; if (manter) rcRender(); else { const y = window.scrollY; rcDesenhar(); window.scrollTo(0, y); } }
+function rcSet(k, v) { RC.cfg[k] = v; rcMudou(true); }
+function rcPadrao(dom, ligar) { if (ligar) RC.cfg.off.delete(dom); else RC.cfg.off.add(dom); rcMudou(true); }
+function rcRem(lista, i) { RC.cfg[lista].splice(i, 1); rcMudou(true); }
+function rcErro(id, m) { const i = $(id); if (i) { i.classList.add('rc-inv'); i.focus(); setTimeout(() => i.classList.remove('rc-inv'), 1600); } toast(m, 'alerta'); }
+function rcLimpar(...ids) { ids.forEach(id => { const i = $(id); if (i) i.value = ''; }); }
+function rcAddOficial() {
+    const dom = rcDom($('rc-of-dom').value), nome = $('rc-of-nome').value.trim().replace(/[|;]/g, ' '), tudo = $('rc-of-tudo').checked;
+    if (!rcDomOk(dom)) return rcErro('rc-of-dom', 'Informe um domínio válido, ex.: sinop.mt.gov.br');
+    if (RC.d.padroes.oficiais.some(o => o.dom === dom) || RC.cfg.oficiais.some(o => o.dom === dom)) { if (RC.cfg.off.has(dom)) { RC.cfg.off.delete(dom); rcMudou(); return toast('Esse site já era padrão: foi religado', 'check'); } return rcErro('rc-of-dom', 'Esse site já está na lista.'); }
+    RC.cfg.oficiais.push({ dom, nome: nome || dom, tudo }); delete RC.teste.of; rcMudou(); toast('Site adicionado. Salve para valer na próxima coleta.', 'check');
+}
+function rcAddImprensa() {
+    const dom = rcDom($('rc-im-dom').value), nome = $('rc-im-nome').value.trim().replace(/[|;]/g, ' ');
+    if (!rcDomOk(dom)) return rcErro('rc-im-dom', 'Informe um domínio válido, ex.: portalmt.com.br');
+    if (RC.d.padroes.imprensa.includes(dom) || RC.cfg.imprensa.some(o => o.dom === dom)) { if (RC.cfg.off.has(dom)) { RC.cfg.off.delete(dom); rcMudou(); return toast('Esse portal já era padrão: foi religado', 'check'); } return rcErro('rc-im-dom', 'Esse portal já está na lista.'); }
+    RC.cfg.imprensa.push({ dom, nome }); delete RC.teste.im; rcMudou(); toast('Portal adicionado. Salve para valer na próxima coleta.', 'check');
+}
+function rcAddBusca() {
+    const v = $('rc-bu').value.trim().replace(/;/g, ' ');
+    if (v.length < 3) return rcErro('rc-bu', 'Escreva o termo da busca.');
+    if (RC.cfg.buscas.some(b => chave(b) === chave(v))) return rcErro('rc-bu', 'Essa busca já existe.');
+    RC.cfg.buscas.push(v); delete RC.teste.bu; rcMudou();
+}
+function rcAddMon() {
+    const rot = $('rc-mo-rot').value.trim().replace(/[:;]/g, ' '), termo = $('rc-mo-termo').value.trim().replace(/;/g, ' ');
+    if (!termo || termo.length < 4) return rcErro('rc-mo-termo', 'Informe o nome ou cargo a monitorar.');
+    RC.cfg.monitorar.push({ rot: rot || termo, termo }); delete RC.teste.mo; rcMudou();
+}
+function rcAddFeed() {
+    const nome = $('rc-fe-nome').value.trim().replace(/[|;]/g, ' '), url = $('rc-fe-url').value.trim();
+    if (!/^https:\/\/[^\s;|]+\.[^\s;|]+/i.test(url)) return rcErro('rc-fe-url', 'O endereço do feed precisa começar com https://');
+    if (RC.cfg.feeds.some(f => f.url === url)) return rcErro('rc-fe-url', 'Esse feed já está na lista.');
+    RC.cfg.feeds.push({ nome: nome || rcDom(url).split('/')[0], url }); delete RC.teste.fe; rcMudou();
+}
+function rcAddIg() {
+    const u = $('rc-ig').value.trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/.*$/, '');
+    if (!/^[\w.]{2,30}$/.test(u)) return rcErro('rc-ig', 'Use só o nome do perfil, ex.: seduc.mt');
+    if (RC.cfg.instagram.includes(u)) return rcErro('rc-ig', 'Esse perfil já está na lista.');
+    RC.cfg.instagram.push(u); delete RC.teste.ig; rcMudou();
+}
+function rcAddYt() {
+    const nome = $('rc-yt-nome').value.trim().replace(/[|;]/g, ' '), id = $('rc-yt-id').value.trim().replace(/^.*channel\//, '');
+    if (!/^UC[\w-]{20,}$/.test(id)) return rcErro('rc-yt-id', 'O ID do canal começa com UC e tem 24 caracteres.');
+    if (RC.cfg.youtube.some(y => y.id === id)) return rcErro('rc-yt-id', 'Esse canal já está na lista.');
+    RC.cfg.youtube.push({ nome: nome || 'Canal do YouTube', id }); delete RC.teste.yt; rcMudou();
+}
+async function rcTestar(k, tipo, valor) {
+    if (!String(valor || '').replace(/"/g, '').trim()) return toast('Preencha o campo antes de testar', 'alerta');
+    RC.teste[k] = { carregando: true }; rcRender();
+    try { RC.teste[k] = await rcApi('testarFonte', { tipo, valor }); }
+    catch (e) { RC.teste[k] = { funciona: false, motivo: e.message }; }
+    rcRender();
+}
+async function rcSalvar() {
+    if (RC.salvando) return;
+    RC.salvando = true; rcDesenhar();
+    try {
+        await rcApi('salvarConfig', { valores: rcValores() });
+        toast('Fontes do Release salvas. Valem a partir da próxima coleta.', 'check');
+        if (typeof NWS !== 'undefined') { NWS.d = null; NWS.janela = 0; }
+        RC.salvando = false; await rcTela($('ua-corpo'));
+    } catch (e) { RC.salvando = false; rcDesenhar(); toast(e.message, 'alerta'); }
+}
+async function rcSalvarToken(remover) {
+    try {
+        const j = remover ? await rcApi('salvarSegredoNoticias', { remover: true }) : await rcApi('salvarSegredoNoticias', { igUserId: $('rc-ig-uid').value.trim(), igToken: $('rc-ig-tok').value.trim() });
+        RC.d.instagramApi = j.instagramApi; RC.d.igUserId = remover ? '' : $('rc-ig-uid').value.trim();
+        toast(remover ? 'Token do Instagram removido' : 'Token do Instagram salvo no servidor', 'check'); rcRender();
+    } catch (e) { toast(e.message, 'alerta'); }
+}
+async function rcColetar() {
+    const b = $('rc-coletar'); if (b) { b.disabled = true; b.innerHTML = ic('clock') + 'Coletando…'; }
+    try {
+        if (RC.sujo) await rcSalvar();
+        const j = await rcApi('coletarNoticias', { dias: 7 });
+        toast(`Coleta concluída: ${fmtN(j.novas || 0)} notícia(s) nova(s) em ${fmtN(j.consultas || 0)} buscas`, 'check');
+        if (typeof NWS !== 'undefined') { NWS.d = null; NWS.janela = 0; }
+        await rcTela($('ua-corpo'));
+    } catch (e) { toast(e.message, 'alerta'); if (b) { b.disabled = false; b.innerHTML = ic('repeat') + 'Coletar agora'; } }
+}
+
+/* ---------- atalho na página do Release ---------- */
+const _rfPainelV71 = rfPainel;
+rfPainel = function () {
+    let h = _rfPainelV71.apply(this, arguments);
+    const adm = (conectado() && perm('sistema')) || (USUARIO && USUARIO.perfil === 'LOCAL');
+    h = h.replace(/<details class="rf-como">[\s\S]*?<\/details>/, '');
+    if (adm) h = `<div class="rf-cfg">${ic('opcoes')}<div><b>Quer acompanhar outro site, portal, perfil ou canal?</b><small>Cadastre, teste e ligue ou desligue as fontes em Administração › Release · fontes.</small></div><button class="btn btn-p btn-sm" onclick="abrirConfigRelease()">${ic('opcoes')}Configurar fontes</button></div>` + h;
+    return h;
+};
 
 </script>
 </body>
