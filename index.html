@@ -4674,6 +4674,103 @@ html.tema-vigia .gx-pts i.on { background: #f5c400; }
 }
 </style>
 <style>@media (max-width: 700px) { .rl-not-top { flex-wrap: wrap; row-gap: 6px; } .rl-not-top .rf-selo { order: 9; } .rf-selo i { display: none; } }</style>
+<style>
+/* 5.23.1 Verificação · detalhe da DRE */
+.vfx-d { cursor: pointer; }
+.vfx-d.on { background: color-mix(in srgb, var(--prim) 10%, transparent); box-shadow: inset 0 0 0 1px var(--prim); border-radius: 10px; }
+.vfd { margin-top: 14px; border: 1px solid var(--borda); border-top: 3px solid var(--cn); border-radius: 14px; background: var(--suave); padding: 14px 16px; animation: vfdIn .25s ease; }
+@keyframes vfdIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.vfd-cab { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.vfd-t { flex: 1; min-width: 220px; }
+.vfd-t h4 { margin: 0; font-size: 15px; }
+.vfd-t p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.vfd-t p b { color: var(--texto); }
+.vfd-acoes { display: flex; gap: 6px; }
+.vfd-x { padding: 6px 8px; }
+.vfd-g { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; margin-top: 12px; }
+.vfd-rot { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 8px; }
+.vfd-pend { display: grid; gap: 8px; align-content: start; }
+.vfd-pend .vfd-rot { margin-bottom: 0; }
+.vfd-it { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--borda); border-left: 3px solid var(--c); border-radius: 10px; padding: 10px 12px; }
+.vfd-ic { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
+.vfd-ic svg { width: 17px; height: 17px; }
+.vfd-tx b { font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.vfd-tx small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.vfd-tx small b { display: inline; color: var(--verde); font-size: 11.5px; }
+.vfd-tx em { display: flex; gap: 5px; align-items: flex-start; font-style: normal; font-size: 11.5px; color: var(--texto2); margin-top: 4px; }
+.vfd-tx em svg { width: 13px; height: 13px; flex: 0 0 13px; margin-top: 1px; }
+.vfd-br { display: block; height: 6px; background: var(--suave2); border-radius: 99px; margin-top: 6px; overflow: hidden; }
+.vfd-br i { display: block; height: 100%; background: var(--c); border-radius: 99px; }
+.vfd-esc { display: flex; flex-direction: column; gap: 6px; }
+.vfd-e { display: flex; gap: 10px; align-items: center; text-align: left; border: 1px solid var(--borda); background: var(--card); border-radius: 10px; padding: 7px 10px; font: inherit; color: var(--texto); cursor: pointer; }
+.vfd-e:hover { border-color: var(--prim); }
+.vfd-e b { flex: 0 0 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: #0b1f3a; color: #fff; font-size: 12.5px; }
+.vfd-e span { font-size: 12.5px; font-weight: 600; min-width: 0; }
+.vfd-e small { display: block; font-weight: 400; color: var(--c-crit); font-size: 11px; }
+.vfd-todos { margin-top: 4px; justify-content: center; }
+@media (max-width: 900px) { .vfd-g { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 700px) { .vfd { padding: 12px; } .vfd-it { grid-template-columns: 30px minmax(0,1fr); align-items: start; } .vfd-ic { width: 30px; height: 30px; } .vfd-it > .btn { grid-column: 1 / -1; justify-self: start; } .vfd-acoes { width: 100%; } .vfd-acoes .btn:first-child { flex: 1; } }
+</style>
+<style>
+/* 5.24 Acesso rápido por PIN */
+#login.pin-modo { display: block; background: #050b1a; }
+.pin-tela { min-height: 100%; display: grid; place-items: center; padding: 24px 16px; background: radial-gradient(800px 480px at 80% 0%, rgba(37,99,235,.30), transparent 65%), radial-gradient(640px 420px at 0% 100%, rgba(56,189,248,.14), transparent 70%), #050b1a; color: #f4f7ff; }
+.pin-caixa { width: min(360px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; animation: pinIn .35s cubic-bezier(.2,.8,.2,1); }
+@keyframes pinIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.pin-marca { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; letter-spacing: .01em; color: #cfe0ff; margin-bottom: 22px; }
+.pin-marca svg { width: 20px; height: 20px; color: #60a5fa; }
+.pin-marca b { color: #38bdf8; }
+.pin-av { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; font-weight: 800; background: linear-gradient(135deg, #1d4ed8, #0ea5e9); box-shadow: 0 0 0 6px rgba(59,130,246,.15), 0 12px 30px rgba(37,99,235,.35); }
+.pin-caixa h1 { margin: 16px 0 4px; font-size: 22px; font-weight: 800; }
+.pin-sub { margin: 0; color: #9db0d6; font-size: 13.5px; max-width: 300px; }
+.pin-msg { margin-top: 12px; font-size: 12.5px; background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.35); color: #fcd34d; border-radius: 10px; padding: 8px 12px; }
+.pin-pontos { display: flex; gap: 16px; margin: 26px 0 6px; }
+.pin-pontos i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #4b6aa8; transition: .15s; }
+.pin-pontos i.on { background: #60a5fa; border-color: #60a5fa; transform: scale(1.12); box-shadow: 0 0 12px rgba(96,165,250,.6); }
+.pin-pontos.conferindo i { animation: pinPulso 1s infinite ease-in-out; background: #60a5fa; border-color: #60a5fa; }
+.pin-pontos.conferindo i:nth-child(2) { animation-delay: .12s; } .pin-pontos.conferindo i:nth-child(3) { animation-delay: .24s; } .pin-pontos.conferindo i:nth-child(4) { animation-delay: .36s; }
+@keyframes pinPulso { 0%,100% { opacity: .35; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.15); } }
+.pin-pontos.certo i { background: #22c55e; border-color: #22c55e; box-shadow: 0 0 12px rgba(34,197,94,.6); }
+.pin-pontos.errado { animation: pinTreme .42s; } .pin-pontos.errado i { border-color: #f87171; }
+@keyframes pinTreme { 0%,100% { transform: none; } 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+.pin-erro { min-height: 20px; font-size: 12.5px; color: #fca5a5; margin-bottom: 6px; }
+.pin-campo { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.pin-teclado { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px 22px; margin-top: 6px; }
+.pin-teclado button { width: 72px; height: 72px; border-radius: 50%; border: 1px solid #223563; background: rgba(14,28,63,.75); color: #f4f7ff; font: inherit; font-size: 26px; font-weight: 600; cursor: pointer; display: grid; place-items: center; transition: background .12s, transform .08s; -webkit-tap-highlight-color: transparent; }
+.pin-teclado button:hover { background: #13275a; border-color: #2f4a85; }
+.pin-teclado button:active { transform: scale(.93); background: #1d4ed8; }
+.pin-teclado .pin-sec { background: transparent; border-color: transparent; font-size: 11px; color: #9db0d6; gap: 0; align-content: center; }
+.pin-teclado .pin-sec svg { width: 20px; height: 20px; }
+.pin-teclado .pin-sec small { font-size: 10.5px; margin-top: 2px; }
+.pin-teclado .pin-sec:hover { background: rgba(255,255,255,.05); }
+.pin-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 22px; font-size: 13px; color: #4b6aa8; }
+.pin-links .lk { color: #93c5fd; background: none; border: 0; font: inherit; cursor: pointer; padding: 2px; }
+.pin-links .lk:hover { text-decoration: underline; }
+.pin-rod { display: flex; align-items: center; gap: 6px; margin: 18px 0 0; font-size: 11.5px; color: #6f86b5; }
+.pin-rod svg { width: 13px; height: 13px; }
+@media (max-height: 700px) { .pin-teclado { grid-template-columns: repeat(3, 62px); gap: 10px 20px; } .pin-teclado button { width: 62px; height: 62px; font-size: 22px; } .pin-marca { margin-bottom: 12px; } .pin-pontos { margin-top: 16px; } .pin-av { width: 60px; height: 60px; font-size: 22px; } }
+.pinc { display: grid; gap: 12px; }
+.pinc-vant { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+.pinc-vant li { display: flex; gap: 8px; align-items: flex-start; }
+.pinc-vant svg { width: 15px; height: 15px; color: var(--verde); flex: 0 0 15px; margin-top: 2px; }
+.pinc-etapa { text-align: center; margin-top: 6px; }
+.pinc-etapa b { display: block; font-size: 15px; }
+.pinc-etapa small { color: var(--muted); font-size: 12px; }
+.pin-pontos.claro { justify-content: center; margin: 4px 0 0; }
+.pin-pontos.claro i { border-color: var(--borda2); }
+.pin-pontos.claro i.on { background: var(--prim); border-color: var(--prim); box-shadow: none; }
+.pinc-campo { text-align: center; font-size: 24px; letter-spacing: 14px; font-weight: 700; max-width: 180px; margin: 0 auto; }
+.pinc .pin-erro { text-align: center; color: var(--c-crit); margin: 0; }
+.pinc-lista { display: grid; gap: 8px; }
+.pinc-ap { display: flex; gap: 10px; align-items: center; border: 1px solid var(--borda); border-radius: 10px; padding: 9px 10px; background: var(--suave); }
+.pinc-ap .ic { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: #0b1f3a; color: #fff; flex: 0 0 34px; }
+.pinc-ap .ic svg { width: 17px; height: 17px; }
+.pinc-ap > div { flex: 1; min-width: 0; }
+.pinc-ap b { font-size: 13px; }
+.pinc-ap em { font-style: normal; font-size: 10.5px; font-weight: 700; background: #dcfce7; color: #166534; border-radius: 999px; padding: 1px 7px; margin-left: 4px; }
+.pinc-ap small { display: block; color: var(--muted); font-size: 11.5px; }
+</style>
+<style>@media (hover: none) { .pin-teclado button:hover { background: rgba(14,28,63,.75); border-color: #223563; } .pin-teclado .pin-sec:hover { background: transparent; border-color: transparent; } }</style>
 
 </head>
 <body>
@@ -4740,7 +4837,7 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.23.0c7c559d7';
+const APP_VERSAO = '5.24.0b953f124';
 const APP_NOTAS = 'Versão 5.22.4 — Mapa do Vigia Mais: correção do zoom e painel em abas.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
@@ -20885,6 +20982,316 @@ if (typeof LEGENDAS !== 'undefined' && LEGENDAS.release) {
     LEGENDAS.release.fonte = ['Sites oficiais (Seduc, Governo de MT, Sesp, polícias, MP, TJ, AL, prefeituras), portais de MT, Google Notícias, Bing Notícias, feeds diretos, YouTube e Instagram, consultados pelo servidor a cada 6 horas.', 'Cada matéria guarda o canal em que foi encontrada e o tipo de fonte (oficial, imprensa ou rede social). A mesma notícia achada em vários canais entra uma vez só.'];
     LEGENDAS.release.usar = (LEGENDAS.release.usar || []).concat(['Use "Origem" no topo para ver só canais oficiais, imprensa ou redes sociais. A aba "Fontes e canais" mostra se cada canal respondeu na última coleta.']);
 }
+
+/* =====================================================================
+   EducaSEG+ 5.23.1 — Verificação: "Qualidade por DRE" sobe para o 2º tópico
+   e, ao clicar numa DRE, abre o detalhe do que está derrubando a nota dela.
+   ===================================================================== */
+if (TOPICOS.verificacao) {
+    const T = TOPICOS.verificacao, i = T.findIndex(t => /vfx-dre/.test(String(t.m)));
+    if (i > 1) { const [d] = T.splice(i, 1); d.s = 'Nota de cada DRE · clique numa regional para ver o que derruba a nota'; T.splice(1, 0, d); }
+}
+const VFD = { k: '' };
+const _rVerifV69 = rVerif;
+rVerif = function () {
+    _rVerifV69.apply(this, arguments);
+    try { vfdLigar(); } catch (e) { console.error('vfd', e); }
+};
+function vfdLigar() {
+    const card = document.querySelector('#cont-verificacao .vfx-dre'); if (!card) return;
+    const p = card.querySelector('.card-tit p'); if (p) p.textContent = 'Percentual sem pendência e nota de cada DRE. A marca indica a meta de 80%. Clique numa DRE para ver as pendências que estão derrubando a nota.';
+    card.querySelectorAll('.vfx-d').forEach(b => {
+        const m = (b.getAttribute('onclick') || '').match(/filtrarPor\('dre','((?:[^'\\]|\\.)*)'\)/); if (!m) return;
+        const k = m[1].replace(/\\(.)/g, '$1'); b.dataset.k = k; b.removeAttribute('onclick');
+        b.setAttribute('aria-expanded', VFD.k === k);
+        b.classList.toggle('on', VFD.k === k);
+        b.onclick = () => vfdAbrir(k);
+    });
+    if (VFD.k) vfdAbrir(VFD.k, true);
+}
+function vfdDados(k) {
+    const regs = REG.filter(r => r.dre === k), n = regs.length, set = new Set(regs);
+    const P = A.problemas.filter(p => p.nivel !== 'info');
+    const porReg = new Map();
+    P.forEach(p => p.regs.forEach(r => { if (set.has(r)) { if (!porReg.has(r)) porReg.set(r, []); porReg.get(r).push(p); } }));
+    const q = n ? 100 * (1 - porReg.size / n) : 100;
+    const ordem = { alto: 0, medio: 1, baixo: 2 };
+    const itens = P.map(p => {
+        const rs = p.regs.filter(r => set.has(r));
+        const so = rs.filter(r => porReg.get(r).length === 1).length;   // registros que ficam limpos se só esta pendência for corrigida
+        return { p, rs, so, ganho: n ? 100 * so / n : 0 };
+    }).filter(x => x.rs.length).sort((a, b) => b.rs.length - a.rs.length || ordem[a.p.nivel] - ordem[b.p.nivel]);
+    const esc_ = new Map(); porReg.forEach((pp, r) => { const o = esc_.get(r.escK) || { nome: r.esc, k: r.escK, n: 0, alto: 0 }; o.n++; if (pp.some(x => x.nivel === 'alto')) o.alto++; esc_.set(r.escK, o); });
+    const escolas = [...esc_.values()].sort((a, b) => b.n - a.n).slice(0, 8);
+    const meta = Math.max(0, Math.ceil(porReg.size - n * 0.2));   // registros a corrigir para chegar a 80%
+    return { regs, n, afet: porReg.size, q, itens, escolas, meta };
+}
+function vfdAbrir(k, manter) {
+    const card = document.querySelector('#cont-verificacao .vfx-dre'); if (!card) return;
+    if (!manter && VFD.k === k) { VFD.k = ''; card.querySelectorAll('.vfx-d').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); }); const d = card.querySelector('.vfd'); if (d) d.remove(); return; }
+    VFD.k = k;
+    card.querySelectorAll('.vfx-d').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); });
+    const D = vfdDados(k), [nt, cn] = notaQual(D.q), nome = nomeDre(k).replace(/^DRE /, '');
+    const mx = Math.max(1, ...D.itens.map(x => x.rs.length));
+    const html = `<div class="vfd" style="--cn:${cn}" role="region" aria-label="Pendências da DRE ${esc(nome)}">
+        <div class="vfd-cab">
+            <span class="vfx-nota" style="--c:${cn}">${nt}</span>
+            <div class="vfd-t"><h4>${esc(nome)} · o que está derrubando a nota</h4>
+                <p><b>${Math.round(D.q)}%</b> dos ${fmtN(D.n)} registros sem pendência · <b>${fmtN(D.afet)}</b> registro(s) com alguma pendência${D.q < 80 ? ` · faltam <b>${fmtN(D.meta)}</b> registro(s) corrigido(s) para atingir a meta de 80%` : ' · meta de 80% atingida'}</p></div>
+            <div class="vfd-acoes"><button class="btn btn-s btn-sm" onclick="filtrarPor('dre','${escJ(k)}')">${ic('filter')}Filtrar o sistema por esta DRE</button><button class="btn btn-s btn-sm vfd-x" onclick="vfdAbrir('${escJ(k)}')" aria-label="Fechar detalhe">${ic('x')}</button></div>
+        </div>
+        <div class="vfd-g">
+            <div class="vfd-pend"><div class="vfd-rot">Pendências desta DRE, da que mais pesa para a que menos pesa</div>
+                ${D.itens.length ? D.itens.map((x, i) => { const [nv, cv] = NIVEL[x.p.nivel]; return `<div class="vfd-it" style="--c:var(${cv});--an-i:${i}">
+                    <span class="vfd-ic">${ic(VFX_IC[x.p.id] || 'alerta')}</span>
+                    <div class="vfd-tx"><b>${esc(x.p.titulo)} <span class="selo" style="--c:var(${cv})">${nv}</span></b>
+                        <span class="vfd-br"><i style="width:${(100 * x.rs.length / mx).toFixed(0)}%"></i></span>
+                        <small>${fmtN(x.rs.length)} registro(s) · ${fmtP(x.rs.length, D.n)} da DRE${x.ganho >= 0.5 ? ` · corrigir sobe a nota em <b>+${fmt1(x.ganho)} pontos</b>` : ''}</small>
+                        ${x.p.acao ? `<em>${ic('target')}${esc(x.p.acao)}</em>` : ''}</div>
+                    <button class="btn btn-s btn-sm" onclick="vfdVer('${escJ(k)}','${escJ(x.p.id)}')">Ver registros</button></div>`; }).join('')
+                : `<div class="vazio peq">${ic('check')}Nenhuma pendência nesta DRE.</div>`}</div>
+            <div class="vfd-esc"><div class="vfd-rot">Escolas com mais registros pendentes</div>
+                ${D.escolas.length ? D.escolas.map(e => `<button class="vfd-e" onclick="abrirEscola('${escJ(e.k)}')"><b>${fmtN(e.n)}</b><span>${esc(e.nome || '—')}${e.alto ? `<small>${fmtN(e.alto)} com prioridade alta</small>` : ''}</span></button>`).join('') : `<div class="vazio peq">${ic('check')}Sem escolas com pendência.</div>`}
+                ${D.afet ? `<button class="btn btn-p btn-sm vfd-todos" onclick="vfdVer('${escJ(k)}','')">${ic('book')}Ver os ${fmtN(D.afet)} registros pendentes</button>` : ''}</div>
+        </div></div>`;
+    let d = card.querySelector('.vfd');
+    if (d) d.outerHTML = html; else card.insertAdjacentHTML('beforeend', html);
+    if (!manter) { d = card.querySelector('.vfd'); if (d) setTimeout(() => d.scrollIntoView({ behavior: MOVE() ? 'smooth' : 'auto', block: 'nearest' }), 30); }
+}
+function vfdVer(k, id) {
+    const set = new Set(REG.filter(r => r.dre === k)), nome = nomeDre(k).replace(/^DRE /, '');
+    if (id) { const p = A.problemas.find(x => x.id === id); if (p) listaModal(p.titulo + ' · ' + nome, p.regs.filter(r => set.has(r)), p.acao || p.desc); return; }
+    const vis = new Set(); A.problemas.filter(p => p.nivel !== 'info').forEach(p => p.regs.forEach(r => { if (set.has(r)) vis.add(r); }));
+    listaModal('Registros pendentes · ' + nome, [...vis].sort((a, b) => (b.dt || 0) - (a.dt || 0)), 'Registros com ao menos uma pendência de verificação');
+}
+
+/* =====================================================================
+   EducaSEG+ 5.24 — Acesso rápido por PIN de 4 dígitos
+   Depois de entrar com a senha, o aparelho pode ser cadastrado com um PIN. Nas próximas vezes o
+   sistema abre direto na tela do PIN: 4 toques e entra. O aparelho guarda só um identificador e um
+   segredo aleatório (nunca o PIN nem a senha); o servidor confere segredo + PIN e limita a 5 erros.
+   Com PIN ativo, a sessão fica só na aba aberta; ao reabrir o app, pede o PIN. Se o app ficar mais
+   de 15 minutos em segundo plano, trava e pede o PIN de novo, sem recarregar os dados.
+   ===================================================================== */
+ICONES.celularP = '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>';
+ICONES.teclado = '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M9 16h6"/>';
+ICONES.digital = '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>';
+if (typeof TEMPO_API !== 'undefined') Object.assign(TEMPO_API, { loginPin: 30000, criarPin: 30000 });
+
+const PIN_TRAVA_MIN = 15;
+const PINUI = { forcarSenha: false, digitos: '', ocupado: false, oculto: 0, modo: 'entrar' };
+const pinLer = () => { try { const o = JSON.parse(ls.get('esp_pin') || 'null'); return o && o.disp && o.segredo && o.url ? o : null; } catch (e) { return null; } };
+const pinAtivo = () => !!pinLer();
+function pinNomeAparelho() {
+    const u = navigator.userAgent || '';
+    const nav = /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'Navegador';
+    const so = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? (/Mobile/.test(u) ? 'Celular Android' : 'Tablet Android') : /Windows/.test(u) ? 'Windows' : /Mac OS X/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'aparelho';
+    const app = matchMedia && matchMedia('(display-mode: standalone)').matches ? ' (app)' : '';
+    return `${nav} · ${so}${app}`;
+}
+const pinFraco = p => /^(\d)\1{3}$/.test(p) || ['1234', '4321', '0123', '9876', '2580'].includes(p);
+
+/* ---------- sessão: com PIN, o token fica só na aba ---------- */
+const _salvarSessaoV70 = salvarSessao;
+salvarSessao = function (lembrar) { return _salvarSessaoV70(pinAtivo() ? false : lembrar); };
+
+/* ---------- api: alterarSenha informa o aparelho (o servidor apaga os outros) ---------- */
+const _apiV70 = api;
+api = async function (acao, dados) {
+    if (acao === 'alterarSenha' && pinAtivo()) dados = Object.assign({}, dados, { disp: pinLer().disp });
+    const j = await _apiV70(acao, dados);
+    if (acao === 'login' && j && j.ok) PINUI.oferecer = true;
+    if (acao === 'loginPin' && j && Array.isArray(j.perfis) && typeof guardarPerfis === 'function') guardarPerfis(j.perfis);
+    return j;
+};
+
+/* ---------- tela do PIN no lugar do login ---------- */
+const _mostrarLoginV70 = mostrarLogin;
+mostrarLogin = function (msg) {
+    if (pinAtivo() && !PINUI.forcarSenha && ls.get('esp_modo') !== 'local') return pinTela('entrar', msg);
+    PINUI.forcarSenha = false;
+    const l = $('login'); if (l) l.classList.remove('pin-modo');
+    return _mostrarLoginV70.apply(this, arguments);
+};
+function pinTela(modo, msg) {
+    const P = pinLer(); if (!P) return mostrarLogin(msg);
+    if (modo === 'travar') { try { const t = API.token; if (t) api('sair').catch(() => { }); } catch (e) { } encerrarSessao(); }
+    PINUI.modo = modo; PINUI.digitos = ''; PINUI.ocupado = false;
+    const l = $('login'); l.hidden = false; l.classList.add('pin-modo');
+    const nome = (P.nome || P.email || 'Usuário').split(' ')[0];
+    const ini = (P.nome || P.email || 'U').split(/[\s@.]+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase();
+    const hora = new Date().getHours(), saud = hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';
+    l.innerHTML = `<div class="pin-tela" role="dialog" aria-modal="true" aria-labelledby="pin-tit">
+        <div class="pin-caixa">
+            <div class="pin-marca">${ic('shield')}<span>EducaSEG<b>+</b></span></div>
+            <div class="pin-av">${esc(ini)}</div>
+            <h1 id="pin-tit">${saud}, ${esc(nome)}</h1>
+            <p class="pin-sub" id="pin-sub">${modo === 'travar' ? 'O sistema foi travado por inatividade. Digite seu PIN para continuar de onde parou.' : 'Digite seu PIN de 4 dígitos para entrar.'}</p>
+            ${msg && !/sessão terminou/i.test(msg) ? `<div class="pin-msg">${esc(msg)}</div>` : ''}
+            <div class="pin-pontos" id="pin-pontos" aria-live="polite" aria-label="0 de 4 dígitos">${'<i></i>'.repeat(4)}</div>
+            <div class="pin-erro" id="pin-erro" role="alert"></div>
+            <input id="pin-campo" class="pin-campo" type="hidden">
+            <div class="pin-teclado" id="pin-teclado">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-n="${n}">${n}</button>`).join('')}
+                <button type="button" class="pin-sec" data-a="senha" title="Entrar com e-mail e senha">${ic('chave')}<small>Senha</small></button>
+                <button type="button" data-n="0">0</button>
+                <button type="button" class="pin-sec" data-a="apagar" aria-label="Apagar">${ic('x')}<small>Apagar</small></button></div>
+            <div class="pin-links">
+                <button type="button" class="lk" data-a="senha">Entrar com a senha</button>
+                ${modo === 'entrar' ? `<span>·</span><button type="button" class="lk" data-a="outra">Não é ${esc(nome)}? Usar outra conta</button>` : `<span>·</span><button type="button" class="lk" data-a="sair">Sair</button>`}
+            </div>
+            <p class="pin-rod">${ic('shield')}O PIN vale só neste aparelho e não é guardado nele.</p>
+        </div></div>`;
+    const campo = $('pin-campo');
+    const foco = () => { };
+    l.querySelector('.pin-caixa').onclick = e => {
+        const b = e.target.closest('button'); if (!b) { foco(); return; }
+        if (b.dataset.n != null) pinTecla(b.dataset.n);
+        else if (b.dataset.a === 'apagar') pinApagar();
+        else if (b.dataset.a === 'senha') { if (PINUI.modo === 'travar') API.token = ''; PINUI.forcarSenha = true; mostrarLogin(); }
+        else if (b.dataset.a === 'outra') { pinEsquecerLocal(); PINUI.forcarSenha = true; ls.set('esp_ultimo_email', ''); mostrarLogin(); }
+        else if (b.dataset.a === 'sair') { sair(); }
+    };
+    pinPintar();
+}
+function pinApagar() { if (PINUI.ocupado) return; PINUI.digitos = PINUI.digitos.slice(0, -1); const c = $('pin-campo'); if (c) c.value = PINUI.digitos; pinPintar(); }
+/* teclado físico: funciona sem precisar clicar em nada */
+document.addEventListener('keydown', e => {
+    if (!document.querySelector('#login .pin-tela') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); pinTecla(e.key); }
+    else if (e.key === 'Backspace') { e.preventDefault(); pinApagar(); }
+    else if (e.key === 'Escape') { e.preventDefault(); if (!PINUI.ocupado) { PINUI.digitos = ''; pinPintar(); } }
+});
+function pinTecla(n) {
+    if (PINUI.ocupado || PINUI.digitos.length >= 4) return;
+    PINUI.digitos += n; const c = $('pin-campo'); if (c) c.value = PINUI.digitos;
+    try { navigator.vibrate && navigator.vibrate(8); } catch (e) { }
+    pinPintar(); if (PINUI.digitos.length === 4) pinEnviar();
+}
+function pinPintar(estado) {
+    const box = $('pin-pontos'); if (!box) return;
+    box.querySelectorAll('i').forEach((i, k) => i.classList.toggle('on', k < PINUI.digitos.length));
+    box.className = 'pin-pontos' + (estado ? ' ' + estado : '');
+    box.setAttribute('aria-label', PINUI.digitos.length + ' de 4 dígitos');
+}
+async function pinEnviar() {
+    if (PINUI.ocupado) return;
+    const P = pinLer(); if (!P) return mostrarLogin();
+    PINUI.ocupado = true; pinPintar('conferindo'); $('pin-erro').textContent = '';
+    const urlAntes = API.url;
+    API.url = P.url; API.token = '';
+    try {
+        const j = await api('loginPin', { disp: P.disp, segredo: P.segredo, pin: PINUI.digitos });
+        pinPintar('certo');
+        API.token = j.token; USUARIO = j.usuario;
+        P.nome = j.usuario.nome || P.nome; P.email = j.usuario.email || P.email; P.usado = Date.now(); ls.set('esp_pin', JSON.stringify(P));
+        salvarSessao(false); ls.set('esp_modo', 'servidor'); ls.set('esp_api', P.url);
+        PINUI.oculto = 0;
+        if (PINUI.modo === 'travar') { const l = $('login'); l.hidden = true; l.innerHTML = ''; l.classList.remove('pin-modo'); toast('Bem-vindo(a) de volta', 'check'); return; }
+        await new Promise(r => setTimeout(r, 160));
+        await entrarServidor();
+        if (USUARIO.trocarSenha) trocarSenha(true);
+    } catch (e) {
+        API.token = ''; if (!API.url) API.url = urlAntes;
+        const m = String(e && e.message || e);
+        if (/Entre com a senha/.test(m) && !/Tente mais tarde/.test(m)) { pinEsquecerLocal(); PINUI.forcarSenha = true; encerrarSessao(); return mostrarLogin(m); }
+        PINUI.digitos = ''; const c = $('pin-campo'); if (c) c.value = '';
+        pinPintar('errado'); setTimeout(() => pinPintar(), 520);
+        const er = $('pin-erro'); if (er) er.textContent = /PIN incorreto/.test(m) ? m : (/servidor|internet|conex/i.test(m) ? 'Sem conexão com o servidor. Confira a internet e tente de novo.' : m);
+        try { navigator.vibrate && navigator.vibrate([60, 40, 60]); } catch (x) { }
+    } finally { PINUI.ocupado = false; }
+}
+function pinEsquecerLocal() { ls.set('esp_pin', ''); }
+
+/* ---------- oferta logo depois de entrar com a senha ---------- */
+const _entrarServidorV70 = entrarServidor;
+entrarServidor = async function () {
+    const r = await _entrarServidorV70.apply(this, arguments);
+    if (PINUI.oferecer) {
+        PINUI.oferecer = false;
+        const nao = +ls.get('esp_pin_nao') || 0;
+        if (!pinAtivo() && conectado() && USUARIO && Date.now() - nao > 7 * DIA) {
+            let n = 0; const t = setInterval(() => {   // espera o termo e a troca de senha obrigatória
+                if (++n > 180 || !conectado() || pinAtivo()) return clearInterval(t);
+                if ($('modal').hidden && $('login').hidden && !USUARIO.trocarSenha) { clearInterval(t); pinConfigurar(true); }
+            }, 1000);
+        }
+    }
+    return r;
+};
+
+/* ---------- criar / trocar / desativar ---------- */
+function pinConfigurar(oferta) {
+    const P = pinLer();
+    if (P && !oferta) return pinGerenciar();
+    let pin1 = '', etapa = 1;
+    abrirModal({ titulo: oferta ? 'Entre mais rápido neste aparelho' : 'Criar PIN de acesso rápido', sub: 'Nas próximas vezes, só 4 dígitos para entrar.', icone: 'digital', tam: 'peq',
+        corpo: `<div class="pinc">
+            <ul class="pinc-vant"><li>${ic('check')}Abre direto na tela do PIN, sem digitar e-mail e senha</li><li>${ic('check')}Vale só neste aparelho (${esc(pinNomeAparelho())})</li><li>${ic('check')}5 erros apagam o acesso rápido; a senha continua valendo</li></ul>
+            <div class="pinc-etapa"><b id="pinc-rot">Escolha 4 números</b><small id="pinc-dica">Evite datas de nascimento e sequências como 1234 ou 1111.</small></div>
+            <div class="pin-pontos claro" id="pinc-pontos">${'<i></i>'.repeat(4)}</div>
+            <input id="pinc-campo" class="campo pinc-campo" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN de 4 dígitos">
+            <div class="pin-erro" id="pinc-erro" role="alert"></div></div>`,
+        pe: `<button class="btn btn-s" id="pinc-nao">${oferta ? 'Agora não' : 'Cancelar'}</button><button class="btn btn-p" id="pinc-ok" disabled>${ic('check')}Continuar</button>` });
+    const c = $('pinc-campo'), ok = $('pinc-ok'), er = $('pinc-erro');
+    const pintar = () => $('pinc-pontos').querySelectorAll('i').forEach((i, k) => i.classList.toggle('on', k < c.value.length));
+    const avancar = async () => {
+        const v = c.value; er.textContent = '';
+        if (v.length !== 4) return;
+        if (etapa === 1) {
+            if (pinFraco(v)) { er.textContent = 'Esse PIN é fácil de adivinhar. Escolha outro.'; c.value = ''; pintar(); return; }
+            pin1 = v; etapa = 2; c.value = ''; pintar();
+            $('pinc-rot').textContent = 'Repita o PIN para confirmar'; $('pinc-dica').textContent = 'Digite os mesmos 4 números.';
+            ok.innerHTML = ic('check') + 'Ativar acesso rápido'; ok.disabled = true; c.focus(); return;
+        }
+        if (v !== pin1) { er.textContent = 'Os PINs não conferem. Comece de novo.'; etapa = 1; pin1 = ''; c.value = ''; pintar(); $('pinc-rot').textContent = 'Escolha 4 números'; $('pinc-dica').textContent = 'Evite datas de nascimento e sequências como 1234 ou 1111.'; ok.innerHTML = ic('check') + 'Continuar'; ok.disabled = true; c.focus(); return; }
+        ok.disabled = true; ok.innerHTML = ic('clock') + 'Ativando…';
+        try {
+            const ant = pinLer();
+            const j = await api('criarPin', { pin: v, nome: pinNomeAparelho(), disp: ant ? ant.disp : '' });
+            ls.set('esp_pin', JSON.stringify({ disp: j.disp, segredo: j.segredo, url: API.url, email: USUARIO.email, nome: USUARIO.nome || '', criado: Date.now(), dias: j.dias }));
+            ls.set('esp_pin_nao', '');
+            salvarSessao(false);   // a sessão longa sai do armazenamento permanente: daqui em diante entra pelo PIN
+            fecharModal(); toast('Acesso rápido ativado. Na próxima vez, é só digitar o PIN.', 'check');
+        } catch (e) { er.textContent = e.message; ok.disabled = false; ok.innerHTML = ic('check') + 'Ativar acesso rápido'; }
+    };
+    c.oninput = () => { c.value = c.value.replace(/\D/g, '').slice(0, 4); pintar(); ok.disabled = c.value.length !== 4; if (c.value.length === 4) avancar(); };
+    ok.onclick = avancar;
+    $('pinc-nao').onclick = () => { if (oferta) ls.set('esp_pin_nao', String(Date.now())); fecharModal(); };
+    setTimeout(() => c.focus(), 60);
+}
+async function pinGerenciar() {
+    const P = pinLer();
+    abrirModal({ titulo: 'Acesso rápido por PIN', sub: P ? 'Ativo neste aparelho' : 'Desativado neste aparelho', icone: 'digital', tam: 'peq',
+        corpo: `<div class="pinc"><div id="pinc-lista" class="pinc-lista"><div class="vazio peq">${ic('clock')}Carregando seus aparelhos…</div></div></div>`,
+        pe: `${P ? `<button class="btn btn-s" id="pinc-off">${ic('x')}Desativar neste aparelho</button><button class="btn btn-p" id="pinc-trocar">${ic('digital')}Trocar PIN</button>` : `<button class="btn btn-p" id="pinc-criar">${ic('digital')}Criar PIN</button>`}` });
+    if ($('pinc-trocar')) $('pinc-trocar').onclick = () => { fecharModal(); setTimeout(() => pinConfigurar(true), 60); };
+    if ($('pinc-criar')) $('pinc-criar').onclick = () => { fecharModal(); setTimeout(() => pinConfigurar(true), 60); };
+    if ($('pinc-off')) $('pinc-off').onclick = async () => { try { await api('removerPin', { disp: P.disp }); } catch (e) { } pinEsquecerLocal(); fecharModal(); toast('Acesso rápido desativado neste aparelho', 'check'); };
+    try {
+        const j = await api('meusAparelhos', { disp: P ? P.disp : '' });
+        const L = $('pinc-lista'); if (!L) return;
+        L.innerHTML = `<div class="rot" style="margin-bottom:6px">Aparelhos com acesso rápido (${j.aparelhos.length})</div>` + (j.aparelhos.length ? j.aparelhos.map(a => `<div class="pinc-ap"><span class="ic">${ic(/iPhone|Android|iPad/.test(a.nome) ? 'celularP' : 'teclado')}</span><div><b>${esc(a.nome)}${a.atual ? ' <em>este aparelho</em>' : ''}</b><small>Ativado em ${new Date(a.criado).toLocaleDateString('pt-BR')} · último uso ${haDias(new Date(a.usado))}</small></div>${a.atual ? '' : `<button class="btn btn-s btn-sm" data-r="${esc(a.id)}">Remover</button>`}</div>`).join('') : `<div class="vazio peq">Nenhum aparelho cadastrado.</div>`)
+            + `<p class="peq mut" style="margin:10px 0 0">Sem uso por ${j.dias} dias, o aparelho volta a pedir a senha. Trocar a senha remove o acesso rápido dos outros aparelhos.</p>`;
+        L.onclick = async e => { const b = e.target.closest('[data-r]'); if (!b) return; b.disabled = true; try { await api('removerPin', { disp: b.dataset.r }); b.closest('.pinc-ap').remove(); toast('Aparelho removido', 'check'); } catch (x) { toast(x.message, 'alerta'); b.disabled = false; } };
+    } catch (e) { const L = $('pinc-lista'); if (L) L.innerHTML = `<div class="vazio peq">${ic('alerta')}${esc(/Ação desconhecida/.test(e.message) ? 'O servidor ainda não tem o acesso rápido. Peça ao administrador para atualizar o Codigo.gs para a versão 3.6.' : e.message)}</div>`; }
+}
+
+/* ---------- botão no rodapé do menu ---------- */
+const _aposEntrarV70 = aposEntrar;
+aposEntrar = function () {
+    _aposEntrarV70.apply(this, arguments);
+    let b = $('btn-pin');
+    if (!b) { const s = $('btn-senha'); if (s) { s.insertAdjacentHTML('beforebegin', `<button id="btn-pin" title="Acesso rápido por PIN" aria-label="Acesso rápido por PIN">${ic('digital')}</button>`); b = $('btn-pin'); b.onclick = () => pinConfigurar(false); } }
+    if (b) b.hidden = !conectado();
+};
+
+/* ---------- trava depois de 15 min em segundo plano ---------- */
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { PINUI.oculto = Date.now(); return; }
+    const t = PINUI.oculto; PINUI.oculto = 0;
+    if (!t || Date.now() - t < PIN_TRAVA_MIN * 60000) return;
+    if (pinAtivo() && conectado() && USUARIO && $('login').hidden) pinTela('travar');
+});
 
 </script>
 </body>
