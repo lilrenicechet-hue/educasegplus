@@ -4526,6 +4526,22 @@ html.tema-vigia .tp-ic { color: #f5c400; }
   .vgb-tx p { font-size: 14.5px; }
 }
 </style>
+<style>/* 5.22.1 celular: cabeçalho das páginas guardado atrás do botão "Opções" */
+#btn-heroi { display: none; }
+@media (max-width: 700px) {
+  #btn-heroi { display: inline-grid; }
+  #btn-heroi.on { background: var(--texto); color: var(--card); }
+  html:not(.heroi-m-on) .aba > .heroi { display: none; }
+  html:not(.heroi-m-on) .aba > .conteudo { margin-top: 0; padding-top: 12px; }
+  html.heroi-m-on .aba > .heroi { padding: 12px 16px 36px; animation: heroiDesce .2s ease-out; }
+  html.heroi-m-on .aba > .heroi p { display: none; }
+  html.heroi-m-on .aba > .heroi h2 { font-size: 18px; }
+  html.heroi-m-on .aba > .heroi .acoes-h .btn { height: 34px; padding: 0 10px; font-size: 12.5px; }
+  .tp-nav { top: 0; }
+}
+@keyframes heroiDesce { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { html.heroi-m-on .aba > .heroi { animation: none; } }
+</style>
 
 </head>
 <body>
@@ -4592,8 +4608,8 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.22.086aeebf3';
-const APP_NOTAS = 'Versão 5.22.0 — Vigia Mais em tópicos, briefing do dia e navegação pelo menu.';
+const APP_VERSAO = '5.22.1cf701452';
+const APP_NOTAS = 'Versão 5.22.1 — Celular: cabeçalho das páginas escondido, aberto pelo botão Opções.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
    ===================================================================== */
@@ -20342,6 +20358,29 @@ const _rlAbaVgV63 = rlAbaVg;
 rlAbaVg = function (k) { const r = _rlAbaVgV63.apply(this, arguments); return r; };
 if (!ICONES.menu) ICONES.menu = '<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>';
 if (!ICONES.sun) ICONES.sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+
+/* =====================================================================
+   EducaSEG+ 5.22.1 — celular: cabeçalho das páginas escondido
+   No celular o bloco do topo de cada página (seletor de sistema, título e botões) fica guardado;
+   o botão "Opções" na barra superior abre e fecha esse bloco. Ao trocar de página ele volta a fechar.
+   ===================================================================== */
+ICONES.opcoes = '<line x1="4" y1="6" x2="14" y2="6"/><line x1="18" y1="6" x2="20" y2="6"/><circle cx="16" cy="6" r="2"/><line x1="4" y1="12" x2="6" y2="12"/><line x1="10" y1="12" x2="20" y2="12"/><circle cx="8" cy="12" r="2"/><line x1="4" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="20" y2="18"/><circle cx="14" cy="18" r="2"/>';
+function heroiMovel(abrir) {
+    const h = document.documentElement, on = abrir == null ? !h.classList.contains('heroi-m-on') : !!abrir;
+    h.classList.toggle('heroi-m-on', on);
+    const b = $('btn-heroi'); if (b) { b.setAttribute('aria-expanded', String(on)); b.classList.toggle('on', on); }
+    if (on) { const s = typeof ABA !== 'undefined' && $('aba-' + ABA); if (s) s.scrollTo({ top: 0, behavior: 'smooth' }); }
+}
+(function () {
+    const t = document.querySelector('.topo-movel'), ref = $('btn-busca-m');
+    if (!t || $('btn-heroi')) return;
+    const b = document.createElement('button');
+    b.className = 'ic-btn'; b.id = 'btn-heroi'; b.title = 'Opções da página'; b.setAttribute('aria-label', 'Mostrar o cabeçalho e as opções da página'); b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = ic('opcoes'); b.onclick = () => heroiMovel();
+    t.insertBefore(b, ref || null);
+})();
+const _irParaV64 = irPara;
+irPara = function () { if (document.documentElement.classList.contains('heroi-m-on')) heroiMovel(false); return _irParaV64.apply(this, arguments); };
 
 </script>
 </body>
