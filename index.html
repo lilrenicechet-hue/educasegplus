@@ -4316,6 +4316,106 @@ html.tema-vigia .tp-n { background: #f5c400; color: #0a0a0a; }
 html.tema-vigia .tp-ic { color: #f5c400; }
 @media print { .tp-cab { background: #0b1a42 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
+<style>/* 5.19 mapa do Vigia Mais mais interativo */
+.vgm-foco { border-top: 3px solid #f5c400; }
+.vgm-foco.ativo { border-top-color: #0a0a0a; }
+.vgm-dicas { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 12.5px; color: var(--texto2); }
+.vgm-dicas li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: start; line-height: 1.4; }
+.vgm-dicas svg { width: 16px; height: 16px; color: #c99a00; margin-top: 1px; }
+.vgm-foco-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.vgm-foco-cab small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.vgm-foco-cab b { display: block; font-size: 18px; line-height: 1.2; } .vgm-foco-cab span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.vgm-foco-st { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; margin-bottom: 8px; }
+.vgm-foco-st div { background: var(--suave); border-radius: 10px; padding: 7px 8px; text-align: center; } .vgm-foco-st b { display: block; font-size: 16px; } .vgm-foco-st small { font-size: 10.5px; color: var(--muted); }
+.vgm-foco-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--suave2); margin-bottom: 10px; }
+.vgm-foco-lista { display: grid; gap: 2px; max-height: 300px; overflow: auto; margin: 0 -6px 10px; padding: 0 6px; }
+.vgm-foco-lista button { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; text-align: left; padding: 7px 8px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 12.5px; cursor: pointer; }
+.vgm-foco-lista button:hover, .vgm-foco-lista button:focus-visible { background: var(--suave); outline: none; }
+.vgm-foco-lista i { width: 10px; height: 10px; border-radius: 50%; } .vgm-foco-lista span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .vgm-foco-lista b { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.vgm-foco-bts { display: flex; gap: 8px; flex-wrap: wrap; } .vgm-foco-bts .btn { flex: 1; justify-content: center; }
+.vgm-trilha { position: absolute; z-index: 700; top: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 5px 6px 5px 6px; border-radius: 999px; background: #0a0a0a; color: #fff; box-shadow: 0 10px 24px -12px rgba(0,0,0,.6); font-size: 13px; white-space: nowrap; max-width: calc(100% - 120px); }
+.vgm-trilha[hidden] { display: none; }
+.vgm-trilha button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: rgba(255,255,255,.1); color: #f5c400; font: inherit; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+.vgm-trilha button:hover { background: rgba(255,255,255,.2); } .vgm-trilha button svg { width: 14px; height: 14px; }
+.vgm-trilha span { opacity: .5; } .vgm-trilha b { overflow: hidden; text-overflow: ellipsis; }
+.vgm-trilha .x { background: none; color: #fff; padding: 4px; }
+.vgm-clu { position: relative; display: grid; place-items: center; width: var(--t); height: var(--t); border-radius: 50%; box-shadow: 0 6px 16px -6px rgba(0,0,0,.55); cursor: pointer; transition: transform .15s; }
+.vgm-clu::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #0a0a0a; }
+.vgm-clu b { position: relative; color: #fff; font-size: 13px; font-weight: 900; }
+.vgm-clu em { position: absolute; right: -5px; top: -5px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: #dc2626; color: #fff; font-size: 10.5px; font-weight: 800; font-style: normal; display: grid; place-items: center; border: 2px solid #fff; }
+.vgm-clu:hover { transform: scale(1.1); }
+.vgm-tip .vgm-tt-bar { display: block; height: 5px; border-radius: 999px; background: #fecaca; margin: 5px 0 4px; overflow: hidden; width: 180px; }
+.vgm-tip .vgm-tt-bar i { display: block; height: 100%; background: #16a34a; }
+.vgm-tip small { color: var(--muted); }
+.vgm-st-leg { display: flex; align-items: center; gap: 6px; margin: 0 0 -4px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.vgm-st-leg svg { width: 13px; height: 13px; }
+.vgm-leg .vgm-leg-bt { cursor: pointer; border-radius: 6px; padding: 1px 4px; margin: 0 -4px; transition: background .12s; }
+.vgm-leg .vgm-leg-bt:hover { background: rgba(0,0,0,.06); }
+.vgm-leg .vgm-leg-bt.on { background: #0a0a0a; color: #f5c400; }
+.vgm-mk .vgm-pulsa, .vgm-pulsa .vgm-pin { animation: vgmPulsa 1s ease-in-out infinite; }
+@keyframes vgmPulsa { 50% { transform: rotate(-45deg) scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { .vgm-pulsa .vgm-pin { animation: none; } .vgm-clu { transition: none; } }
+@media (max-width: 640px) { .vgm-trilha { top: auto; bottom: 12px; max-width: calc(100% - 24px); } .vgm-foco-lista { max-height: 220px; } }
+</style>
+<style>/* 5.20 ficha da escola no Vigia Mais */
+.vgc-hero { display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 14px 18px; padding: 18px; border-radius: 18px; background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--fc) 22%, #0a0a0a) 0%, #0a0a0a 55%); color: #f8fafc; box-shadow: 0 18px 40px -28px rgba(0,0,0,.8); }
+.vgc-g { display: grid; justify-items: center; align-content: center; gap: 6px; color: #fff; }
+.vgc-gauge text { font-family: var(--f-titulo, inherit); }
+.vgc-fx { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--fc); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+.vgc-sem { display: grid; justify-items: center; gap: 6px; color: #cbd5e1; padding: 20px 0; } .vgc-sem svg { width: 34px; height: 34px; }
+.vgc-hero-tx small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #f5c400; }
+.vgc-hero-tx p { margin: 6px 0 12px; font-size: 14.5px; line-height: 1.45; color: #e2e8f0; }
+.vgc-pil { display: grid; gap: 7px; }
+.vgc-pil > div { display: grid; grid-template-columns: 16px minmax(0,1fr) 110px 30px; gap: 8px; align-items: center; font-size: 12.5px; color: #cbd5e1; }
+.vgc-pil svg { width: 15px; height: 15px; color: #f5c400; }
+.vgc-pil i { height: 7px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; } .vgc-pil em { display: block; height: 100%; border-radius: 999px; }
+.vgc-pil b { text-align: right; color: #fff; font-variant-numeric: tabular-nums; }
+.vgc-cmp { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.vgc-cmp span { padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); font-size: 12px; color: #cbd5e1; } .vgc-cmp b { color: #fff; }
+.vgc-kpi { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.vgc-kpi div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 10px 12px; } .vgc-kpi b { display: block; font-size: 22px; line-height: 1.1; color: #fff; } .vgc-kpi small { font-size: 11.5px; color: #94a3b8; }
+.vgc-kpi b[style*="16a34a"] { color: #4ade80 !important; } .vgc-kpi b[style*="dc2626"] { color: #f87171 !important; }
+.vgc-rel { grid-column: 1 / -1; justify-content: center; height: 44px; background: #f5c400 !important; color: #0a0a0a !important; border: 0; font-weight: 800; }
+.vgc-rel:hover { filter: brightness(1.05); }
+.vgc-sec-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; } .vgc-sec-cab h4 { margin: 0; }
+.vgc-filtro button { display: inline-flex; gap: 6px; align-items: center; } .vgc-filtro button b { font-size: 11px; opacity: .7; }
+.vgc-filtro button.on { background: #0a0a0a; color: #f5c400; }
+.vgc-parede { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.vgc-tv { border-radius: 12px; background: #0b0f17; padding: 6px; box-shadow: 0 8px 18px -14px rgba(0,0,0,.8); color: #e2e8f0; }
+.vgc-tela { position: relative; height: 78px; border-radius: 8px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(160deg, #13233f, #0b1424 60%, #10202f); }
+.vgc-tela::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); pointer-events: none; }
+.vgc-tela em { position: relative; font-style: normal; font-size: 11px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+.vgc-tela small { position: absolute; left: 8px; bottom: 6px; font-size: 11px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px #000; max-width: calc(100% - 16px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vgc-rec { position: absolute; top: 8px; left: 8px; width: 8px; height: 8px; border-radius: 50%; }
+.vgc-tv.on .vgc-tela em { color: #4ade80; } .vgc-tv.on .vgc-rec { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.25); animation: vgcRec 1.6s ease-in-out infinite; }
+.vgc-tv.al .vgc-tela em { color: #facc15; } .vgc-tv.al .vgc-rec { background: #facc15; animation: vgcRec .9s ease-in-out infinite; }
+.vgc-tv.off .vgc-tela { background: #1a1a1a; } .vgc-tv.off .vgc-tela::after { content: ''; position: absolute; inset: -20px; background-image: radial-gradient(rgba(255,255,255,.55) .6px, transparent .8px), radial-gradient(rgba(255,255,255,.35) .6px, transparent .8px); background-size: 4px 4px, 7px 7px; background-position: 0 0, 2px 3px; opacity: .55; animation: vgcRuido .35s steps(3) infinite; }
+.vgc-tv.off .vgc-tela em { z-index: 1; color: #fff; background: #dc2626; padding: 3px 8px; border-radius: 4px; } .vgc-tv.off .vgc-tela small { z-index: 1; }
+.vgc-tv.in .vgc-tela { background: #2a2111; } .vgc-tv.in .vgc-tela em { color: #fbbf24; }
+.vgc-tv.des .vgc-tela { background: #1f2937; } .vgc-tv.des .vgc-tela em { color: #94a3b8; }
+.vgc-tv.off { box-shadow: 0 0 0 1.5px rgba(220,38,38,.6), 0 8px 18px -14px rgba(0,0,0,.8); }
+.vgc-tv-pe { display: grid; grid-template-columns: 1fr 44px 32px; gap: 6px; align-items: center; padding: 7px 2px 1px; font-size: 11px; color: #94a3b8; }
+.vgc-tv-pe b { color: #e2e8f0; } .vgc-sla { height: 5px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; } .vgc-sla i { display: block; height: 100%; }
+.vgc-slan { text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; }
+@keyframes vgcRec { 50% { opacity: .3; } }
+@keyframes vgcRuido { 33% { transform: translate(-3px, 2px); } 66% { transform: translate(2px, -2px); } }
+.vgc-oc-top { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-bottom: 12px; }
+.vgc-oc-top div { background: var(--suave); border-radius: 12px; padding: 9px 12px; } .vgc-oc-top b { display: block; font-size: 20px; } .vgc-oc-top small { font-size: 11.5px; color: var(--muted); }
+.vgc-meses { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 5px; align-items: end; height: 110px; }
+.vgc-meses > div { display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 4px; text-align: center; }
+.vgc-meses span { align-self: end; display: flex; flex-direction: column-reverse; min-height: 3px; border-radius: 5px 5px 2px 2px; background: #94a3b8; overflow: hidden; }
+.vgc-meses span i { display: block; background: #dc2626; }
+.vgc-meses small { font-size: 10px; color: var(--muted); text-transform: capitalize; }
+.vgc-tipos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.vgc-tipos span { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--suave); border: 1px solid var(--borda); font-size: 12px; } .vgc-tipos b { font-size: 11px; color: var(--muted); }
+.vgc-alerta { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(220,38,38,.08); border: 1px solid rgba(220,38,38,.25); font-size: 12.5px; color: var(--texto); }
+.vgc-alerta svg { width: 16px; height: 16px; color: #dc2626; flex: none; margin-top: 1px; }
+.vgc-rodape { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: #0a0a0a; color: #fff; }
+.vgc-rodape > div { display: flex; gap: 10px; align-items: center; } .vgc-rodape svg { width: 22px; height: 22px; color: #f5c400; } .vgc-rodape b { display: block; } .vgc-rodape small { display: block; font-size: 12px; color: #94a3b8; }
+.vgc-rodape .btn { background: #f5c400; color: #0a0a0a; border: 0; font-weight: 800; }
+@media (max-width: 640px) { .vgc-hero { grid-template-columns: minmax(0,1fr); } .vgc-kpi { grid-template-columns: repeat(2, minmax(0,1fr)); } .vgc-pil > div { grid-template-columns: 16px minmax(0,1fr) 70px 28px; } .vgc-parede { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (prefers-reduced-motion: reduce) { .vgc-rec, .vgc-tv.off .vgc-tela::after { animation: none !important; } }
+</style>
 
 </head>
 <body>
@@ -4382,8 +4482,8 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.18.207b8827d';
-const APP_NOTAS = 'Versão 5.18.2 — Tópicos com cabeçalho azul-escuro padronizado.';
+const APP_VERSAO = '5.20.0cec53aff';
+const APP_NOTAS = 'Versão 5.20.0 — Vigia Mais: ficha da escola com índice de cuidado e relatório por escola.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
    ===================================================================== */
@@ -19476,6 +19576,386 @@ montarDocumento = function (o) {
         .replace('Acesso restrito · proibida a reprodução', 'Divulgação permitida · comunidade escolar');
     return h;
 };
+
+/* =====================================================================
+   EducaSEG+ 5.19 — mapa do Vigia Mais mais interativo
+   · município: destaque ao passar o mouse; clique abre o detalhe no próprio mapa (zoom, números, lista de escolas)
+   · trilha "Mato Grosso › município" no alto do mapa, com volta ao estado
+   · escolas agrupadas nos zooms afastados (bolhas com a proporção de situações); clique aproxima
+   · painel "No enquadramento" atualiza a cada movimento do mapa
+   · legenda clicável (filtra por situação) e dica rica ao passar sobre a escola
+   · ranking: passar o mouse destaca o município; clicar abre o detalhe
+   ===================================================================== */
+VGM.agrupar = (() => { try { return JSON.parse(localStorage.getItem('esp_vgm_agr') ?? 'true'); } catch (e) { return true; } })();
+VGM.foco = null;
+const VGM_SITS = ['todas', 'grave', 'parcial', 'ok', 'sem'];
+const vgmNomeMun = k => tituloPt(String(k || '').toLowerCase());
+
+/* ---------- painel lateral: cartão de foco ---------- */
+function vgmFocoHtml(K) {
+    const k = VGM.foco;
+    if (!k) return `<h4 class="vgm-h">${ic('map')}Explore o mapa</h4>
+        <ul class="vgm-dicas"><li>${ic('eye')}<span>Passe o mouse num <b>município</b> para ver os números.</span></li><li>${ic('target')}<span>Clique nele para abrir o <b>detalhe</b> e a lista de escolas.</span></li><li>${ic('layers')}<span>Afastado, as escolas ficam <b>agrupadas</b>: clique no grupo para aproximar.</span></li><li>${ic('filter')}<span>Clique na <b>legenda</b> para mostrar só uma situação.</span></li></ul>`;
+    const es = K.escolas.filter(e => vgMk(e.mun) === k), o = K.muns.find(x => vgMk(x.k) === k) || {};
+    const cam = es.reduce((s, e) => s + (e.nCam || 0), 0), fora = es.reduce((s, e) => s + (e.fora || 0), 0), p = cam ? fora / cam * 100 : 0;
+    const semImg = es.filter(e => vgmSit(e) === 'todas').length;
+    const ord = es.slice().sort((a, b) => VGM_SITS.indexOf(vgmSit(a)) - VGM_SITS.indexOf(vgmSit(b)) || b.fora - a.fora || a.nome.localeCompare(b.nome, 'pt-BR'));
+    const dre = es[0] ? nomeDreVg(es[0].dre) : '';
+    return `<div class="vgm-foco-cab"><div><small>Município</small><b>${esc(vgmNomeMun(o.k || (es[0] && es[0].mun) || k))}</b>${dre ? `<span>${esc(dre)}</span>` : ''}</div><button class="ic-btn" onclick="vgmSairFoco()" title="Voltar ao estado">${ic('x')}</button></div>
+        <div class="vgm-foco-st"><div><b>${fmtN(es.length)}</b><small>escolas</small></div><div><b>${fmtN(cam)}</b><small>câmeras</small></div><div><b style="color:${vgBanda(p)[2]}">${vgF1(p)}</b><small>fora</small></div><div><b style="color:${semImg ? '#dc2626' : 'inherit'}">${fmtN(semImg)}</b><small>sem imagem</small></div></div>
+        <div class="vgm-foco-bar">${VGM_SITS.map(s => { const n = es.filter(e => vgmSit(e) === s).length; return n ? `<i style="flex:${n};background:${VGM_COR[s]}" title="${VGM_SIT_T[s]}: ${n}"></i>` : ''; }).join('')}</div>
+        <div class="vgm-foco-lista">${ord.slice(0, 60).map(e => `<button data-cod="${esc(e.cod)}"><i style="background:${VGM_COR[vgmSit(e)]}"></i><span>${esc(e.nome)}</span><b>${e.nCam ? `${fmtN(e.fora)}/${fmtN(e.nCam)}` : '—'}</b></button>`).join('') || '<p class="mut peq">Nenhuma escola do programa neste município.</p>'}</div>
+        <div class="vgm-foco-bts"><button class="btn btn-s btn-sm" onclick="vgmSairFoco()">${ic('chevL')}Estado</button><button class="btn btn-p btn-sm" onclick="vgmFiltrarPagina('${escJ(o.k || '')}')">${ic('filter')}Ver na página toda</button></div>`;
+}
+function vgmPintarFoco() {
+    const c = $('vgm-foco'); if (!c) return;
+    c.innerHTML = vgmFocoHtml(vgCalc());
+    c.classList.toggle('ativo', !!VGM.foco);
+    c.querySelectorAll('.vgm-foco-lista button').forEach(b => {
+        b.onclick = () => vgmIrPara(b.dataset.cod);
+        b.onmouseenter = () => { const mk = VGM.marc.get(b.dataset.cod); const el = mk && mk.getElement && mk.getElement(); if (el) el.classList.add('vgm-pulsa'); };
+        b.onmouseleave = () => document.querySelectorAll('.vgm-pulsa').forEach(x => x.classList.remove('vgm-pulsa'));
+    });
+    const t = $('vgm-trilha');
+    if (t) { t.hidden = !VGM.foco; if (VGM.foco) { const es = vgCalc().escolas.find(e => vgMk(e.mun) === VGM.foco); t.innerHTML = `<button onclick="vgmSairFoco()">${ic('map')}Mato Grosso</button><span>›</span><b>${esc(vgmNomeMun(es ? es.mun : VGM.foco))}</b><button class="x" onclick="vgmSairFoco()" title="Voltar ao estado">${ic('x')}</button>`; } }
+}
+function vgmFiltrarPagina(mk) {
+    const K = vgCalc(), ex = K.escolas.find(e => e.mun === mk);
+    VGM.foco = null; VG.fDre = ex ? ex.dre : ''; VG.fMun = mk; rVigia();
+}
+
+/* ---------- municípios: destaque e foco ---------- */
+function vgmEstiloMun(l, modo) {
+    const g = VGM.grupos.mun; if (!g) return;
+    const base = g.options.style(l.feature);
+    if (modo === 'hover') l.setStyle(Object.assign({}, base, { weight: 2.6, color: '#0a0a0a', opacity: 1, fillOpacity: Math.min(.85, (base.fillOpacity || .3) + .2) }));
+    else if (modo === 'foco') l.setStyle(Object.assign({}, base, { weight: 3, color: '#0a0a0a', opacity: 1, fillOpacity: Math.max(.25, (base.fillOpacity || .3) * .6) }));
+    else if (modo === 'apagado') l.setStyle(Object.assign({}, base, { fillOpacity: (base.fillOpacity || .1) * .3, opacity: .35 }));
+    else l.setStyle(base);
+}
+function vgmRepintarMuns() {
+    const g = VGM.grupos.mun; if (!g) return;
+    g.eachLayer(l => vgmEstiloMun(l, !VGM.foco ? '' : l.feature.properties.k === VGM.foco ? 'foco' : 'apagado'));
+    if (VGM.foco) g.eachLayer(l => { if (l.feature.properties.k === VGM.foco) l.bringToFront(); });
+}
+function vgmCamadaMun(k) { let r = null; VGM.grupos.mun && VGM.grupos.mun.eachLayer(l => { if (l.feature.properties.k === k) r = l; }); return r; }
+function vgmFocoMun(k) {
+    if (!VGM.map) return;
+    VGM.foco = k;
+    const l = vgmCamadaMun(k), es = vgCalc().escolas.filter(e => vgMk(e.mun) === k && e.lat && e.lon);
+    let b = l ? l.getBounds() : null;
+    if (es.length) { const be = L.latLngBounds(es.map(e => [e.lat, e.lon])); b = b ? b.extend(be) : be; }
+    if (b) VGM.map.flyToBounds(b, { padding: [40, 40], maxZoom: 12.5, duration: .9 });
+    vgmRepintarMuns(); vgmPintarFoco(); vgmAgrupar();
+    if (typeof vgmMostrarMapa === 'function') vgmMostrarMapa();
+}
+function vgmSairFoco() {
+    VGM.foco = null; vgmRepintarMuns(); vgmPintarFoco();
+    if (VGM.map) { VGM.map.closePopup(); vgmEnquadrar(); }
+}
+
+/* ---------- agrupamento das escolas nos zooms afastados ---------- */
+function vgmBolha(es) {
+    const n = es.length, cont = VGM_SITS.map(s => es.filter(e => vgmSit(e) === s).length);
+    let ac = 0; const fat = cont.map((c, i) => { const a = ac; ac += c / n * 360; return c ? `${VGM_COR[VGM_SITS[i]]} ${a.toFixed(1)}deg ${ac.toFixed(1)}deg` : ''; }).filter(Boolean).join(',');
+    const t = Math.round(Math.min(60, 30 + Math.sqrt(n) * 4.2)), fora = es.reduce((s, e) => s + (e.fora || 0), 0);
+    return L.divIcon({ className: 'vgm-mk', iconSize: [t, t], iconAnchor: [t / 2, t / 2],
+        html: `<span class="vgm-clu" style="--t:${t}px;background:conic-gradient(${fat})"><b>${n}</b>${fora ? `<em>${fora}</em>` : ''}</span>` });
+}
+function vgmAgrupar() {
+    const m = VGM.map; if (!m || !VGM.grupos.esc) return;
+    if (!VGM.grupos.clu) VGM.grupos.clu = L.layerGroup();
+    const g = VGM.grupos.clu; g.clearLayers();
+    const usar = VGM.agrupar && VGM.cam.esc && !VGM.foco && m.getZoom() < 9 && VGM.marc.size > 25;
+    if (!usar) { if (m.hasLayer(g)) m.removeLayer(g); if (VGM.cam.esc && !m.hasLayer(VGM.grupos.esc)) VGM.grupos.esc.addTo(m); return; }
+    if (m.hasLayer(VGM.grupos.esc)) m.removeLayer(VGM.grupos.esc);
+    const z = m.getZoom(), cel = 52, celulas = new Map(), porCod = VGM.escPorCod || new Map();
+    VGM.marc.forEach((mk, cod) => {
+        const p = m.project(mk.getLatLng(), z), k = Math.floor(p.x / cel) + ':' + Math.floor(p.y / cel);
+        if (!celulas.has(k)) celulas.set(k, []); celulas.get(k).push([mk, porCod.get(cod)]);
+    });
+    celulas.forEach(lista => {
+        if (lista.length === 1) {
+            const [mk, e] = lista[0]; if (!e) return;
+            const s = L.marker(mk.getLatLng(), { icon: mk.options.icon, zIndexOffset: mk.options.zIndexOffset || 0 });
+            s.bindPopup(vgmPopup(e), { className: 'vgm-popup', maxWidth: 300, minWidth: 250, autoPanPaddingTopLeft: L.point(20, 70) });
+            s.bindTooltip(vgmDica(e), { direction: 'top', offset: [0, -24], className: 'vgm-tip' });
+            s.addTo(g); return;
+        }
+        const es = lista.map(x => x[1]).filter(Boolean), b = L.latLngBounds(lista.map(x => x[0].getLatLng()));
+        const c = b.getCenter(), fora = es.reduce((s, e) => s + (e.fora || 0), 0), sem = es.filter(e => vgmSit(e) === 'todas').length;
+        L.marker(c, { icon: vgmBolha(es), zIndexOffset: 500 + es.length })
+            .bindTooltip(`<b>${es.length} escolas</b><br>${fmtN(fora)} câmera(s) fora${sem ? ` · ${sem} sem imagem` : ''}<br><small>Clique para aproximar</small>`, { direction: 'top', className: 'vgm-tip', offset: [0, -14] })
+            .on('click', () => { const nb = b.isValid() && b.getNorthEast().distanceTo(b.getSouthWest()) > 50 ? b : null; if (nb) m.flyToBounds(nb, { padding: [50, 50], maxZoom: 13, duration: .8 }); else m.flyTo(c, Math.min(14, z + 3), { duration: .8 }); })
+            .addTo(g);
+    });
+    if (!m.hasLayer(g)) g.addTo(m);
+}
+function vgmDica(e) {
+    const tot = e.nCam || 0, on = Math.max(0, tot - (e.fora || 0));
+    return `<b>${esc(e.nome)}</b><span class="vgm-tt-bar"><i style="width:${tot ? (on / tot * 100).toFixed(0) : 0}%"></i></span><small>${tot ? `${fmtN(on)} de ${fmtN(tot)} câmeras no ar` : 'sem câmeras cadastradas'} · ${esc(vgmNomeMun(e.mun))}</small>`;
+}
+
+/* ---------- painel: números do enquadramento atual ---------- */
+function vgmAtualizarTela() {
+    const m = VGM.map, st = document.querySelector('.vgm-st'); if (!m || !st) return;
+    const b = m.getBounds(), K = vgCalc(), es = vgmEscFiltradas(K).filter(e => b.contains([e.lat, e.lon]));
+    const todos = vgmEscFiltradas(K).length, cam = es.reduce((s, e) => s + (e.nCam || 0), 0), fora = es.reduce((s, e) => s + (e.fora || 0), 0), p = cam ? fora / cam * 100 : 0;
+    const v = st.querySelectorAll(':scope > div > b');
+    if (v.length >= 4) {
+        v[0].textContent = fmtN(es.length); v[1].textContent = fmtN(cam); v[2].textContent = vgF1(p); v[2].style.color = vgBanda(p)[2];
+        v[3].textContent = fmtN(es.filter(e => vgmSit(e) === 'todas').length);
+        const l = st.querySelectorAll(':scope > div > small'); if (l[0]) l[0].textContent = 'escolas na tela';
+    }
+    let leg = $('vgm-st-leg'); if (!leg) { st.insertAdjacentHTML('beforebegin', '<p class="vgm-st-leg" id="vgm-st-leg"></p>'); leg = $('vgm-st-leg'); }
+    leg.innerHTML = es.length === todos ? `${ic('map')}Todo o recorte visível` : `${ic('eye')}No enquadramento atual · ${fmtN(es.length)} de ${fmtN(todos)}`;
+}
+
+/* ---------- liga tudo depois de cada desenho do mapa ---------- */
+const _vgMapaV60 = vgMapa;
+vgMapa = function () {
+    const r = _vgMapaV60.apply(this, arguments);
+    const m = VGM.map, area = document.querySelector('.vgm-area'); if (!m || !area || m._vgm60) return r;
+    m._vgm60 = true;
+    const K = vgCalc();
+    VGM.escPorCod = new Map(K.escolas.map(e => [e.cod, e]));
+    // trilha
+    if (!$('vgm-trilha')) area.insertAdjacentHTML('beforeend', '<div class="vgm-trilha" id="vgm-trilha" hidden></div>');
+    // cartão de foco e opção de agrupar
+    const pn = document.querySelector('.vgm-pn');
+    if (pn && !$('vgm-foco')) pn.insertAdjacentHTML('afterbegin', '<div class="card card-pad vgm-foco" id="vgm-foco"></div>');
+    const cams = pn && pn.querySelector('.vgm-cam') && pn.querySelector('.vgm-cam').parentElement;
+    if (cams && !cams.querySelector('[data-agr]')) cams.insertAdjacentHTML('beforeend', `<label class="vgm-cam"><input type="checkbox" data-agr="1" ${VGM.agrupar ? 'checked' : ''}><span class="sw-mini"></span>${ic('layers')}<span>Agrupar escolas no zoom afastado</span></label>`);
+    const ia = cams && cams.querySelector('[data-agr]'); if (ia) ia.onchange = () => { VGM.agrupar = ia.checked; try { localStorage.setItem('esp_vgm_agr', JSON.stringify(VGM.agrupar)); } catch (e) { } vgmAgrupar(); };
+    // municípios: hover e clique
+    if (VGM.grupos.mun) VGM.grupos.mun.eachLayer(l => {
+        const k = l.feature.properties.k;
+        l.off('click'); l.on('click', ev => { L.DomEvent.stopPropagation(ev); if (VGM.foco === k) return; vgmFocoMun(k); });
+        l.on('mouseover', () => { if (VGM.foco !== k) vgmEstiloMun(l, 'hover'); });
+        l.on('mouseout', () => vgmEstiloMun(l, !VGM.foco ? '' : VGM.foco === k ? 'foco' : 'apagado'));
+    });
+    // escolas: dica rica
+    VGM.marc.forEach((mk, cod) => { const e = VGM.escPorCod.get(cod); if (e && mk.getTooltip()) mk.setTooltipContent(vgmDica(e)); });
+    // ranking: hover destaca, clique abre o foco
+    document.querySelectorAll('.vgm-rank button').forEach(b => {
+        const k = vgMk(b.dataset.m), l = () => vgmCamadaMun(k);
+        b.onmouseenter = () => { const x = l(); if (x && VGM.foco !== k) { vgmEstiloMun(x, 'hover'); x.bringToFront(); } };
+        b.onmouseleave = () => { const x = l(); if (x) vgmEstiloMun(x, !VGM.foco ? '' : VGM.foco === k ? 'foco' : 'apagado'); };
+        b.onclick = () => vgmFocoMun(k);
+    });
+    // legenda clicável
+    const leg = area.querySelectorAll('.vgm-leg > span');
+    Object.keys(VGM_SIT_T).forEach((s, i) => {
+        const sp = leg[i]; if (!sp) return;
+        sp.classList.add('vgm-leg-bt'); sp.classList.toggle('on', VGM.filtro === s); sp.tabIndex = 0; sp.setAttribute('role', 'button'); sp.title = 'Mostrar só: ' + VGM_SIT_T[s];
+        sp.onclick = () => vgmFiltro(VGM.filtro === s ? '' : s);
+        sp.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); sp.click(); } };
+    });
+    // eventos do mapa
+    m.on('zoomend', vgmAgrupar);
+    m.on('moveend', vgmAtualizarTela);
+    m.on('click', () => { if (VGM.foco) return; });
+    // estado inicial (o foco continua se o município ainda está no recorte)
+    if (VGM.foco && !K.escolas.some(e => vgMk(e.mun) === VGM.foco)) VGM.foco = null;
+    vgmRepintarMuns(); vgmPintarFoco(); vgmAgrupar(); vgmAtualizarTela();
+    return r;
+};
+// camadas: o agrupamento acompanha a camada "Escolas e câmeras"
+const _vgmCamadasV60 = vgmCamadas;
+vgmCamadas = function () { const r = _vgmCamadasV60.apply(this, arguments); if (VGM.map && VGM.map._vgm60) vgmAgrupar(); return r; };
+// ir para uma escola: desfaz o agrupamento antes de abrir a ficha
+const _vgmIrParaV60 = vgmIrPara;
+vgmIrPara = function (cod) {
+    const e = VGM.escPorCod && VGM.escPorCod.get(cod);
+    if (e && VGM.foco && vgMk(e.mun) !== VGM.foco) { VGM.foco = null; vgmRepintarMuns(); vgmPintarFoco(); }
+    return _vgmIrParaV60.apply(this, arguments);
+};
+// trocar de território na página limpa o foco
+const _rVigiaV60 = rVigia;
+rVigia = function () { if (VGM.foco && VG.fMun && vgMk(VG.fMun) !== VGM.foco) VGM.foco = null; return _rVigiaV60.apply(this, arguments); };
+
+/* =====================================================================
+   EducaSEG+ 5.20 — Vigia Mais: ficha da escola renovada + relatório por unidade escolar
+   · Índice de cuidado com as câmeras (0 a 100): disponibilidade agora, SLA, estabilidade e tempo fora
+   · comparação com a DRE e a rede; parede de monitores (câmera a câmera) com filtros
+   · ocorrências do Livro nos últimos 12 meses ao lado das câmeras
+   · botão "Relatório da escola" (PDF, Word ou HTML) com veredito, câmeras, ocorrências, patrimônio e recomendações
+   Sem dados pessoais: das ocorrências só entram data, tipo e criticidade.
+   ===================================================================== */
+const VGC_FAIXAS = [[85, 'Bem cuidada', '#16a34a'], [65, 'Atenção', '#ca8a04'], [40, 'Precisa melhorar', '#ea580c'], [0, 'Crítica', '#dc2626']];
+const vgcFaixa = n => VGC_FAIXAS.find(f => n >= f[0]) || VGC_FAIXAS[3];
+// índice de cuidado: 40% câmeras no ar agora, 35% SLA médio, 15% estabilidade (quedas em 24 h), 10% tempo das que estão fora
+function vgCuidado(e, ref) {
+    const cams = (e.cams || []).filter(c => c[2] !== 4); // desativadas definitivamente não pesam
+    if (!cams.length) return null;
+    ref = ref || (VG.d && VG.d.atualizado ? new Date(VG.d.atualizado) : new Date());
+    const n = cams.length, no = cams.filter(c => !vgFora(c[2])).length;
+    const sl = cams.map(c => c[7]).filter(x => x !== '' && x != null);
+    const sla = sl.length ? sl.reduce((a, b) => a + b, 0) / sl.length : no / n;
+    const quedas = cams.reduce((a, c) => a + (Number(c[5]) || 0), 0) / n;
+    const fora = cams.filter(c => vgFora(c[2])).map(c => { const m = vgMinutos(c[4]); return m != null ? m : c[3] ? (ref - new Date(c[3])) / 60000 : 1440; });
+    const diasFora = fora.length ? fora.reduce((a, b) => a + b, 0) / fora.length / 1440 : 0;
+    const p = { disp: no / n, sla: Math.max(0, Math.min(1, sla)), estab: Math.max(0, 1 - quedas / 5), tempo: fora.length ? Math.max(0, 1 - diasFora / 30) : 1 };
+    const nota = Math.round(100 * (p.disp * .4 + p.sla * .35 + p.estab * .15 + p.tempo * .1));
+    return { nota, faixa: vgcFaixa(nota), p, quedas, diasFora, n, no };
+}
+// comparação com a DRE e com a rede (todas as escolas com câmeras)
+function vgcComparar(e) {
+    if (!VG._vgc || VG._vgc.d !== VG.d || VG._vgc.B !== BASE) {
+        const K0 = vgCalc({}), lista = K0.escolas.map(x => ({ cod: x.cod, dre: vgDk(x.dre), c: vgCuidado(x) })).filter(x => x.c);
+        VG._vgc = { d: VG.d, B: BASE, lista };
+    }
+    const L = VG._vgc.lista, me = L.find(x => x.cod === e.cod); if (!me) return null;
+    const media = a => a.length ? Math.round(a.reduce((s, x) => s + x.c.nota, 0) / a.length) : null;
+    const dre = L.filter(x => x.dre === vgDk(e.dre));
+    const pior = L.filter(x => x.c.nota < me.c.nota).length;
+    return { rede: media(L), dre: media(dre), nRede: L.length, nDre: dre.length, pct: Math.round(100 * pior / Math.max(1, L.length - 1)), posDre: dre.filter(x => x.c.nota > me.c.nota).length + 1 };
+}
+// ocorrências do Livro (12 meses) da escola: só data, tipo e criticidade
+function vgcOcorr(e) {
+    const hoje = A && A.hoje ? new Date(+A.hoje) : new Date();
+    const meses = []; for (let i = 11; i >= 0; i--) { const d = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1); meses.push({ d, n: 0, g: 0 }); }
+    if (!e.escK) return { meses, total: 0, graves: 0, tipos: [], ult: [] };
+    const ini = meses[0].d, regs = (BASE || []).filter(r => r.escK === e.escK && r.dt && r.dt >= ini && r.dt <= new Date(+hoje + DIA));
+    regs.forEach(r => { const m = meses.find((x, i) => r.dt >= x.d && (!meses[i + 1] || r.dt < meses[i + 1].d)); if (m) { m.n++; if (r.crit === 'CRÍTICO' || r.crit === 'ALTO') m.g++; } });
+    const t = new Map(); regs.forEach(r => t.set(r.tipo || 'Não informado', (t.get(r.tipo || 'Não informado') || 0) + 1));
+    return { meses, total: regs.length, graves: regs.filter(r => r.crit === 'CRÍTICO' || r.crit === 'ALTO').length, tipos: [...t.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6),
+        ult: regs.slice().sort((a, b) => b.dt - a.dt).slice(0, 6).map(r => ({ dt: r.dt, tipo: r.tipo || 'Não informado', crit: r.crit || '' })) };
+}
+const vgcGauge = (nota, cor, tam) => {
+    const r = 54, c = Math.PI * r, f = Math.max(0, Math.min(100, nota)) / 100;
+    return `<svg class="vgc-gauge" viewBox="0 0 140 84" width="${tam || 170}" role="img" aria-label="Índice de cuidado ${nota} de 100"><path d="M16 74a54 54 0 0 1 108 0" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="13" stroke-linecap="round"/><path d="M16 74a54 54 0 0 1 108 0" fill="none" stroke="${cor}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}"/><text x="70" y="66" text-anchor="middle" font-size="34" font-weight="900" fill="currentColor">${nota}</text><text x="70" y="81" text-anchor="middle" font-size="9" fill="currentColor" fill-opacity=".6">de 100</text></svg>`;
+};
+const VGC_PIL = [['disp', 'Câmeras no ar agora', 'cctv'], ['sla', 'Disponibilidade (SLA)', 'trend'], ['estab', 'Estabilidade (quedas em 24 h)', 'activity'], ['tempo', 'Agilidade no reparo', 'clock']];
+const vgcFrase = (e, C) => C.nota >= 85 ? 'As câmeras estão funcionando bem e quase sem quedas. Mantenha a rotina de conferência.'
+    : C.nota >= 65 ? `Há pontos de atenção: ${C.n - C.no ? `${C.n - C.no} câmera(s) fora do ar` : 'quedas frequentes'}${C.p.sla < .9 ? ' e disponibilidade abaixo de 90%' : ''}.`
+    : C.nota >= 40 ? `A escola precisa cuidar melhor das câmeras: ${fmtN(C.n - C.no)} de ${fmtN(C.n)} sem imagem${C.diasFora >= 1 ? `, em média há ${vgDur(C.diasFora * 1440)}` : ''}.`
+    : `Situação crítica: a maior parte das câmeras está sem imagem${C.diasFora >= 1 ? ` há ${vgDur(C.diasFora * 1440)} em média` : ''}. Acione a manutenção e a DRE.`;
+const vgcTela = st => st === 0 ? ['ao vivo', 'on'] : st === 1 ? ['no ar · alerta', 'al'] : st === 2 ? ['sem sinal', 'off'] : st === 3 ? ['inativa', 'in'] : ['desativada', 'des'];
+
+/* ---------- ficha (gaveta) ---------- */
+const VGF = { filtro: '' };
+function vgcParede(e, ref) {
+    const cams = e.cams.slice().sort((a, b) => b[2] - a[2] || String(a[8]).localeCompare(String(b[8]), 'pt-BR', { numeric: true }))
+        .filter(c => !VGF.filtro || (VGF.filtro === 'fora' ? vgFora(c[2]) : (c[2] === 1 || (Number(c[5]) || 0) > 0) && !vgFora(c[2])));
+    if (!cams.length) return `<p class="mut peq" style="margin:6px 0 0">${e.cams.length ? 'Nenhuma câmera neste filtro.' : 'Nenhuma câmera desta escola no NOC.'}</p>`;
+    return `<div class="vgc-parede">${cams.map(c => {
+        const [tx, k] = vgcTela(c[2]), m = vgMinutos(c[4]), mins = m != null ? m : c[3] ? (ref - new Date(c[3])) / 60000 : null, sla = c[7] !== '' && c[7] != null ? Math.round(c[7] * 100) : null;
+        return `<div class="vgc-tv ${k}" title="${esc(c[8])} · ${VG_ST[c[2]].t}"><div class="vgc-tela"><span class="vgc-rec"></span><em>${tx}</em><small>${esc(c[8])}</small></div>
+            <div class="vgc-tv-pe"><span>${vgFora(c[2]) ? `fora há <b>${mins != null ? vgDur(mins) : '—'}</b>` : `<b>${fmtN(Number(c[5]) || 0)}</b> queda(s) 24 h`}</span><span class="vgc-sla" title="SLA ${sla != null ? sla + '%' : '—'}"><i style="width:${sla != null ? sla : 0}%;background:${sla == null ? '#94a3b8' : sla >= 95 ? '#16a34a' : sla >= 80 ? '#ca8a04' : '#dc2626'}"></i></span><b class="vgc-slan">${sla != null ? sla + '%' : '—'}</b></div></div>`;
+    }).join('')}</div>`;
+}
+function vgcOcorrHtml(e, O) {
+    if (!e.escK) return `<p class="mut peq" style="margin:0">Esta escola não foi encontrada no Livro de Ocorrências pelo nome; por isso não há ocorrências ligadas a ela.</p>`;
+    const mx = Math.max(1, ...O.meses.map(m => m.n));
+    return `<div class="vgc-oc-top"><div><b>${fmtN(O.total)}</b><small>ocorrências em 12 meses</small></div><div><b style="color:${O.graves ? '#dc2626' : 'inherit'}">${fmtN(O.graves)}</b><small>críticas ou altas</small></div><div><b>${fmtN(e.liv.n)}</b><small>nos últimos 90 dias</small></div></div>
+        <div class="vgc-meses">${O.meses.map(m => `<div title="${m.d.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}: ${m.n} ocorrência(s), ${m.g} grave(s)"><span style="height:${(m.n / mx * 100).toFixed(0)}%"><i style="height:${m.n ? (m.g / m.n * 100).toFixed(0) : 0}%"></i></span><small>${m.d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</small></div>`).join('')}</div>
+        ${O.tipos.length ? `<div class="vgc-tipos">${O.tipos.map(([t, n]) => `<span>${esc(t)}<b>${n}</b></span>`).join('')}</div>` : ''}
+        ${e.fora && e.liv.g ? `<div class="vgc-alerta">${ic('alerta')}<span><b>${fmtN(e.liv.g)} ocorrência(s) grave(s) nos últimos 90 dias</b> com ${fmtN(e.fora)} câmera(s) sem imagem hoje. Fatos sem registro em vídeo dificultam a apuração.</span></div>` : ''}`;
+}
+function vgcPintarParede(cod) {
+    const K = vgCalc(), e = K.porCod.get(String(cod)), box = $('vgc-parede'); if (!e || !box) return;
+    box.innerHTML = vgcParede(e, K.d.atualizado ? new Date(K.d.atualizado) : new Date());
+    document.querySelectorAll('#vgc-filtro button').forEach(b => b.classList.toggle('on', b.dataset.f === VGF.filtro));
+}
+const _vgFichaV61 = vgFicha;
+vgFicha = function (cod) {
+    VGF.filtro = '';
+    _vgFichaV61.apply(this, arguments);
+    try {
+        let K = vgCalc(), e = K.porCod.get(String(cod));
+        if (!e) { const x = VG.d.escolas.find(y => y.cod === String(cod)); if (x) { const f = VG.fMun, d = VG.fDre; VG.fMun = x.mun; VG.fDre = x.dre; try { K = vgCalc(); e = K.porCod.get(String(cod)); } finally { VG.fMun = f; VG.fDre = d; } } }
+        const g = document.querySelector('#gaveta .gaveta-corpo'); if (!e || !g) return;
+        const ref = K.d.atualizado ? new Date(K.d.atualizado) : new Date(), C = vgCuidado(e, ref), cmp = C && vgcComparar(e), O = vgcOcorr(e);
+        // 1) cabeçalho: índice de cuidado
+        const num = g.querySelector('.fa-num');
+        const hero = `<div class="vgc-hero" style="--fc:${C ? C.faixa[2] : '#64748b'}">
+            <div class="vgc-g">${C ? vgcGauge(C.nota, C.faixa[2]) : `<div class="vgc-sem">${ic('cctv')}<b>Sem câmeras no NOC</b></div>`}<span class="vgc-fx">${C ? C.faixa[1] : 'Sem avaliação'}</span></div>
+            <div class="vgc-hero-tx"><small>Índice de cuidado com as câmeras</small><p>${C ? esc(vgcFrase(e, C)) : 'Esta escola não tem câmeras no NOC; o índice não se aplica.'}</p>
+                ${C ? `<div class="vgc-pil">${VGC_PIL.map(([k, t, i]) => { const v = Math.round(C.p[k] * 100); return `<div title="${t}: ${v} de 100">${ic(i)}<span>${t}</span><i><em style="width:${v}%;background:${v >= 85 ? '#16a34a' : v >= 65 ? '#ca8a04' : v >= 40 ? '#ea580c' : '#dc2626'}"></em></i><b>${v}</b></div>`; }).join('')}</div>` : ''}
+                ${cmp ? `<div class="vgc-cmp"><span>Média da DRE <b>${cmp.dre ?? '—'}</b></span><span>Média da rede <b>${cmp.rede}</b></span><span>Melhor que <b>${cmp.pct}%</b> das escolas · ${cmp.posDre}º de ${cmp.nDre} na DRE</span></div>` : ''}
+            </div>
+            <div class="vgc-kpi"><div><b>${fmtN(e.nCam || e.total)}</b><small>câmeras</small></div><div><b style="color:#16a34a">${fmtN(e.no)}</b><small>no ar</small></div><div><b style="color:${e.fora ? '#dc2626' : 'inherit'}">${fmtN(e.fora)}</b><small>fora do ar</small></div><div><b>${e.sla != null ? Math.round(e.sla * 100) + '%' : '–'}</b><small>SLA médio</small></div></div>
+            <button class="btn btn-p vgc-rel" onclick="vgcRelatorio('${escJ(e.cod)}')">${ic('download')}Relatório da escola</button>
+        </div>`;
+        if (num) num.outerHTML = hero; else g.insertAdjacentHTML('afterbegin', hero);
+        // 2) aviso do Livro vira a seção de ocorrências (logo após as câmeras)
+        g.querySelectorAll(':scope > .aviso').forEach(a => { if (/Livro/.test(a.textContent)) a.remove(); });
+        // 3) câmeras: parede de monitores com filtros
+        const sec = [...g.querySelectorAll('section.fa-sec')].find(s => /^Câmeras/.test(s.querySelector('h4') ? s.querySelector('h4').textContent.trim() : ''));
+        const nf = e.cams.filter(c => vgFora(c[2])).length, ni = e.cams.filter(c => !vgFora(c[2]) && (c[2] === 1 || (Number(c[5]) || 0) > 0)).length;
+        const camHtml = `<section class="fa-sec vgc-sec"><div class="vgc-sec-cab"><h4>${ic('cctv')}Monitores (${fmtN(e.cams.length)})</h4><div class="seg vgc-filtro" id="vgc-filtro"><button data-f="" class="on">Todas</button><button data-f="fora">Fora do ar <b>${nf}</b></button><button data-f="inst">Com alerta ou quedas <b>${ni}</b></button></div></div><div id="vgc-parede">${vgcParede(e, ref)}</div></section>`;
+        if (sec) sec.outerHTML = camHtml; else g.querySelector('.vgc-hero').insertAdjacentHTML('afterend', camHtml);
+        g.querySelectorAll('#vgc-filtro button').forEach(b => b.onclick = () => { VGF.filtro = b.dataset.f; vgcPintarParede(e.cod); });
+        // 4) ocorrências
+        const camSec = g.querySelector('.vgc-sec');
+        camSec.insertAdjacentHTML('afterend', `<section class="fa-sec vgc-oc"><h4>${ic('book')}Ocorrências no Livro · 12 meses</h4>${vgcOcorrHtml(e, O)}${e.escK && typeof abrirEscola === 'function' ? `<button class="btn btn-s btn-sm" style="margin-top:10px" onclick="fecharGaveta();abrirEscola('${escJ(e.escK)}')">${ic('book')}Abrir a escola no Livro</button>` : ''}</section>`);
+        // 5) rodapé: relatório
+        g.insertAdjacentHTML('beforeend', `<div class="vgc-rodape"><div>${ic('doc')}<span><b>Relatório da escola</b><small>Índice de cuidado, câmeras, ocorrências, patrimônio e recomendações · PDF, Word ou HTML</small></span></div><button class="btn btn-p" onclick="vgcRelatorio('${escJ(e.cod)}')">${ic('download')}Gerar relatório</button></div>`);
+        const gav = document.getElementById('gaveta'); if (gav) gav.classList.add('vgc-gaveta');
+    } catch (err) { console.error('ficha do Vigia Mais', err); }
+};
+
+/* ---------- relatório por unidade escolar ---------- */
+function vgcRelatorio(cod) {
+    if (!VG.d) return;
+    VG.repEsc = String(cod);
+    const e = VG.d.escolas.find(x => x.cod === VG.repEsc);
+    escolherFormato('Relatório da escola · ' + (e ? e.nome : ''), 'vgcBaixar', 'vigia');
+}
+function vgcDocumento(cod) {
+    const x = VG.d.escolas.find(y => y.cod === String(cod)); if (!x) return null;
+    const K = vgCalc({ dk: vgDk(x.dre), mk: vgMk(x.mun) }), e = K.porCod.get(String(cod)); if (!e) return null;
+    const ref = K.d.atualizado ? new Date(K.d.atualizado) : new Date(), noc = K.d.atualizado ? fmtDH(ref) : '—';
+    const C = vgCuidado(e, ref), cmp = C && vgcComparar(e), O = vgcOcorr(e);
+    const cor = v => v >= 85 ? '#16a34a' : v >= 65 ? '#ca8a04' : v >= 40 ? '#ea580c' : '#dc2626';
+    const barra = (v, c) => `<span class="dx-barra" style="width:${Math.max(2, v)}%;background:${c}"></span>`;
+    const cams = e.cams.slice().sort((a, b) => b[2] - a[2] || String(a[8]).localeCompare(String(b[8]), 'pt-BR', { numeric: true }));
+    const minF = c => { const m = vgMinutos(c[4]); return m != null ? m : c[3] ? (ref - new Date(c[3])) / 60000 : null; };
+    const R = [];
+    const foraL = cams.filter(c => vgFora(c[2])), longas = foraL.filter(c => (minF(c) || 0) > 7 * 1440);
+    if (longas.length) R.push(['Reparar as câmeras paradas há mais de 7 dias', `${longas.map(c => c[8]).join(', ')}. Abrir chamado com a manutenção do programa e registrar o protocolo.`]);
+    else if (foraL.length) R.push(['Verificar as câmeras fora do ar', `${foraL.map(c => c[8]).join(', ')}. Conferir energia, cabo de rede e o switch antes de acionar a manutenção.`]);
+    if (C && C.quedas >= 1) R.push(['Reduzir as quedas', `Média de ${C.quedas.toFixed(1).replace('.', ',')} queda(s) por câmera em 24 h. Quedas frequentes costumam indicar energia instável (verificar o nobreak) ou rede saturada.`]);
+    if (C && C.p.sla < .9) R.push(['Elevar a disponibilidade', `O SLA médio está em ${Math.round(C.p.sla * 100)}%. A referência do NOC é de 95% ou mais por câmera.`]);
+    if (e.fora && e.liv.g) R.push(['Priorizar pela gravidade', `A escola teve ${e.liv.g} ocorrência(s) crítica(s) ou alta(s) em 90 dias e está com ${e.fora} câmera(s) sem imagem: tratar como prioridade na DRE.`]);
+    if (e.furto) R.push(['Furto, quebra ou retirada', `Há registro na planilha (${e.furto}). Confirmar o boletim de ocorrência e solicitar a reposição pelo sistema.`]);
+    if (!R.length) R.push(['Manter a rotina', 'As câmeras estão no ar e estáveis. Manter a conferência semanal das imagens e do armazenamento.']);
+    const secoes = [
+        { t: 'Síntese', html: `${C ? `<div class="dx-kpis"><div style="--c:${C.faixa[2]}"><small>Índice de cuidado</small><b>${C.nota}/100</b></div><div><small>Câmeras</small><b>${fmtN(e.nCam)}</b></div><div style="--c:#16a34a"><small>No ar</small><b>${fmtN(e.no)}</b></div><div style="--c:${e.fora ? '#dc2626' : '#16a34a'}"><small>Fora do ar</small><b>${fmtN(e.fora)}</b></div></div>
+            <p>Avaliação: <b style="color:${C.faixa[2]}">${C.faixa[1]}</b>. ${esc(vgcFrase(e, C))}</p>
+            ${cmp ? `<p>A escola está acima de <b>${cmp.pct}%</b> das ${fmtN(cmp.nRede)} escolas avaliadas da rede e ocupa a <b>${cmp.posDre}ª posição</b> entre ${fmtN(cmp.nDre)} escolas da ${esc(nomeDreVg(e.dre))}. Média da DRE: <b>${cmp.dre}</b>; média da rede: <b>${cmp.rede}</b>.</p>` : ''}`
+            : '<p>A escola não tem câmeras no NOC do Vigia Mais; o índice de cuidado não se aplica.</p>'}
+            <p>Status do NOC em <b>${esc(noc)}</b>. ${e.liv.n ? `No Livro de Ocorrências, <b>${fmtN(e.liv.n)}</b> registro(s) nos últimos 90 dias, ${fmtN(e.liv.g)} crítico(s) ou alto(s).` : 'Sem ocorrências ligadas a esta escola no Livro nos últimos 90 dias.'}</p>` },
+        C ? { t: 'Índice de cuidado com as câmeras', html: `<table class="t"><thead><tr><th>Componente</th><th style="text-align:right">Peso</th><th style="width:40%"></th><th style="text-align:right">Nota</th></tr></thead><tbody>${VGC_PIL.map(([k, t], i) => { const v = Math.round(C.p[k] * 100); return `<tr><td>${t}</td><td style="text-align:right">${[40, 35, 15, 10][i]}%</td><td>${barra(v, cor(v))}</td><td style="text-align:right"><b>${v}</b></td></tr>`; }).join('')}<tr><td><b>Índice final</b></td><td></td><td>${barra(C.nota, C.faixa[2])}</td><td style="text-align:right"><b>${C.nota}</b></td></tr></tbody></table>
+            <p>Faixas: 85 ou mais, bem cuidada; 65 a 84, atenção; 40 a 64, precisa melhorar; abaixo de 40, crítica.</p>` } : null,
+        { t: 'Câmeras', html: cams.length ? `<table class="t"><thead><tr><th>Câmera</th><th>Situação</th><th style="text-align:right">Fora há</th><th style="text-align:right">Quedas 24 h</th><th style="width:24%">SLA</th><th style="text-align:right">%</th></tr></thead><tbody>${cams.map(c => { const s = c[7] !== '' && c[7] != null ? Math.round(c[7] * 100) : null, m = vgFora(c[2]) ? minF(c) : null; return `<tr><td>${esc(c[8])}</td><td><span style="color:${VG_ST[c[2]].c};font-weight:700">${VG_ST[c[2]].t}</span></td><td style="text-align:right">${m != null ? vgDur(m) : '—'}</td><td style="text-align:right">${fmtN(Number(c[5]) || 0)}</td><td>${s != null ? barra(s, cor(s)) : ''}</td><td style="text-align:right">${s != null ? s + '%' : '—'}</td></tr>`; }).join('')}</tbody></table>
+            ${e.lprs.length ? `<p style="margin-top:8px"><b>Leitura de placas (LPR):</b> ${e.lprs.filter(c => !vgFora(c[2])).length} de ${e.lprs.length} no ar.</p>` : ''}` : '<p>Nenhuma câmera desta escola no NOC.</p>' },
+        { t: 'Ocorrências no Livro', html: e.escK ? `<p><b>${fmtN(O.total)}</b> ocorrência(s) nos últimos 12 meses, <b>${fmtN(O.graves)}</b> crítica(s) ou alta(s).</p>
+            <table class="t"><thead><tr><th>Mês</th><th style="width:50%"></th><th style="text-align:right">Ocorrências</th><th style="text-align:right">Graves</th></tr></thead><tbody>${O.meses.map(m => { const mx = Math.max(1, ...O.meses.map(z => z.n)); return `<tr><td>${m.d.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' })}</td><td>${barra(m.n / mx * 100, m.g ? '#dc2626' : '#2563eb')}</td><td style="text-align:right">${fmtN(m.n)}</td><td style="text-align:right">${fmtN(m.g)}</td></tr>`; }).join('')}</tbody></table>
+            ${O.tipos.length ? `<p style="margin-top:8px"><b>Tipos mais frequentes</b></p><table class="t"><thead><tr><th>Tipo</th><th style="text-align:right">Qtd.</th></tr></thead><tbody>${O.tipos.map(([t, n]) => `<tr><td>${esc(t)}</td><td style="text-align:right">${n}</td></tr>`).join('')}</tbody></table>` : ''}
+            ${e.fora && e.liv.g ? `<p style="margin-top:8px;color:#b91c1c"><b>Atenção:</b> ${fmtN(e.liv.g)} ocorrência(s) grave(s) em 90 dias com ${fmtN(e.fora)} câmera(s) sem imagem hoje.</p>` : ''}` : '<p>A escola não foi encontrada no Livro de Ocorrências pelo nome.</p>' },
+        { t: 'Patrimônio e integração', html: `<table class="t"><thead><tr><th>Equipamento entregue</th><th style="text-align:right">Quantidade</th></tr></thead><tbody>${VG_ITENS.map(([k, t]) => `<tr><td>${t}</td><td style="text-align:right">${fmtN(e[k] || 0)}</td></tr>`).join('')}</tbody></table>
+            <table class="t" style="margin-top:8px"><tbody><tr><td>Entregue</td><td>${esc(e.entregue)}${e.fase ? ' · fase ' + fmtN(e.fase) : ''}</td></tr><tr><td>Instalada</td><td>${esc(e.instalada)}</td></tr><tr><td>Integrada ao Vigia Mais</td><td>${esc(e.integrado)}${e.integradas ? ` · ${fmtN(e.integradas)} câmera(s)` : ''}</td></tr><tr><td>Conferência</td><td>${esc(e.conf || '–')}</td></tr>${e.furto ? `<tr><td>Furto, quebra ou retirada</td><td><b style="color:#b91c1c">${esc(e.furto)}</b></td></tr>` : ''}</tbody></table>
+            ${(typeof VGP !== 'undefined' ? VGP.lista.filter(p => p.cod === e.cod) : []).length ? `<p style="margin-top:8px"><b>Pedidos de equipamento no sistema</b></p><table class="t"><thead><tr><th>Pedido</th><th>Situação</th><th>Itens</th><th>Data</th></tr></thead><tbody>${VGP.lista.filter(p => p.cod === e.cod).map(p => `<tr><td>${esc(p.id)}</td><td>${esc(p.status)}</td><td>${esc(vgpItensTxt(p.itens))}</td><td>${fmtD(new Date(p.em))}</td></tr>`).join('')}</tbody></table>` : ''}` },
+        { t: 'Recomendações', html: `<ul style="padding-left:16px">${R.map(([t, a]) => `<li><b>${esc(t)}.</b> ${esc(a)}</li>`).join('')}</ul>` },
+        { t: 'Nota metodológica', html: `<p><b>Índice de cuidado (0 a 100):</b> 40% câmeras no ar no momento do status do NOC; 35% SLA médio das câmeras; 15% estabilidade (100 sem quedas, zero com 5 ou mais quedas por câmera em 24 h); 10% agilidade no reparo (100 sem câmeras fora, zero quando a média fora do ar passa de 30 dias). Câmeras desativadas definitivamente não entram na conta.</p>
+            <p>Fonte: planilha de controle do Vigia Mais MT (NOC) e Livro de Ocorrências. Do Livro entram apenas data, tipo e criticidade; nenhum dado pessoal. IP, portas, usuários e senhas das câmeras não são importados nem apresentados.</p>` }
+    ].filter(Boolean);
+    const codigo = codigoVerificacao('vigia-escola|' + e.cod + '|' + (K.d.atualizado || ''));
+    const titulo = 'Câmeras da escola · ' + e.nome;
+    let html = montarDocumento({ tipo: 'Relatório da escola · Vigia Mais', titulo, subtitulo: `Índice de cuidado ${C ? C.nota + '/100 · ' + C.faixa[1].toLowerCase() : 'não se aplica'} · status do NOC em ${noc}`, cls: 'DOCUMENTO RESTRITO', codigo, destinatario: RL.dest || '', secoes,
+        ficha: [['Nº do documento', codigo], ['Escola', e.nome], ['Município', tituloPt(String(e.mun).toLowerCase())], ['DRE', nomeDreVg(e.dre)], ['Código', e.cod], ['Status do NOC', noc]] });
+    html = html.replace(/<div class="cp-arte">[\s\S]*?<!--\/arte--><\/div>/, `<div class="cp-arte vg"><img src="${VG_LOGO}" alt="Vigia Mais MT"></div>`);
+    return { html, codigo, titulo, e, n: cams.length };
+}
+function vgcBaixar(fmt) {
+    const D = vgcDocumento(VG.repEsc); if (!D) return toast('Escola não encontrada no Vigia Mais', 'alerta');
+    if (conectado()) api('registrarRelatorio', { codigo: D.codigo, titulo: D.titulo, classificacao: 'DOCUMENTO RESTRITO', recorte: 'Vigia Mais · escola ' + D.e.cod, registros: D.n, hash: DX_DIG[D.codigo] || '' }).catch(e => toast('Documento gerado, mas o código não foi registrado no servidor: ' + e.message, 'alerta'));
+    exportarDocumento(D.html, D.titulo, 'EducaSEG+_vigia_escola_' + D.e.cod + '_' + hojeArq(), fmt);
+}
+// lista de escolas do Vigia Mais: índice de cuidado ao lado de cada uma (quando houver a coluna de ações)
+if (!ICONES.activity) ICONES.activity = '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>';
 
 </script>
 </body>
