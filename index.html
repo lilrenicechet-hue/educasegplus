@@ -4546,6 +4546,134 @@ html.tema-vigia .tp-ic { color: #f5c400; }
 .sis-troca.no-menu.dois { grid-template-columns: repeat(2, minmax(0,1fr)); }
 .sis-troca.dois button { padding-right: 13px; }
 </style>
+<style>/* 5.22.3 guia "Como funciona" em abas */
+.guia-pop { width: min(640px, calc(100vw - 24px)); }
+.gx { display: grid; gap: 12px; padding: 4px 16px 16px; }
+.gx-tabs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+.gx-tabs button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; text-align: left; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--borda); background: var(--suave); color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; line-height: 1.25; cursor: pointer; min-width: 0; }
+.gx-tabs button em { grid-row: span 2; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: var(--card); color: var(--texto); font-style: normal; font-size: 12px; font-weight: 900; }
+.gx-tabs button svg { display: none; }
+.gx-tabs button span { overflow: hidden; text-overflow: ellipsis; }
+.gx-tabs button:hover { color: var(--texto); border-color: var(--borda2); }
+.gx-tabs button.on { background: #0b1a42; border-color: #0b1a42; color: #fff; } .gx-tabs button.on em { background: #fff; color: #0b1a42; }
+html.tema-vigia .gx-tabs button.on { background: #0a0a0a; border-color: #0a0a0a; color: #f5c400; } html.tema-vigia .gx-tabs button.on em { background: #f5c400; color: #0a0a0a; }
+.gx-pn { padding: 14px 16px; border-radius: 14px; background: var(--suave); border: 1px solid var(--borda); }
+.gx-pn h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 15px; } .gx-pn h4 svg { width: 18px; height: 18px; color: var(--prim); }
+html.tema-vigia .gx-pn h4 svg { color: #c99a00; }
+.gx-pn ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.gx-pn li { position: relative; padding-left: 18px; font-size: 13.5px; line-height: 1.55; color: var(--texto2); max-width: 70ch; }
+.gx-pn li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--prim); }
+html.tema-vigia .gx-pn li::before { background: #f5c400; }
+.gx-pe { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.gx-pe .btn svg { width: 14px; height: 14px; }
+.gx-pts { display: flex; gap: 6px; } .gx-pts i { width: 8px; height: 8px; border-radius: 50%; background: var(--borda2); } .gx-pts i.on { background: var(--prim); width: 20px; border-radius: 999px; }
+html.tema-vigia .gx-pts i.on { background: #f5c400; }
+@media (max-width: 640px) { .gx-tabs { grid-template-columns: repeat(2, minmax(0,1fr)); } .gx { padding: 2px 12px 12px; } .gx-pn li { font-size: 13px; } }
+</style>
+<style>
+.gx-tabs button { display: flex; align-items: center; gap: 8px; }
+.gx-tabs button em { flex: none; }
+@media (max-width: 640px) { .gx-tabs { display: flex; overflow-x: auto; scrollbar-width: none; gap: 6px; margin: 0 -12px; padding: 0 12px; } .gx-tabs::-webkit-scrollbar { display: none; } .gx-tabs button { flex: none; padding: 7px 12px 7px 7px; white-space: nowrap; } .gx-tabs button span { overflow: visible; } }
+.vgb-fx { white-space: nowrap; font-size: 11px; }
+</style>
+<style>/* 5.22.4 painel do mapa do Vigia Mais em abas, da altura do mapa */
+.vgm { grid-template-columns: minmax(0,1fr) 320px; }
+.vgm-pn { height: 680px; grid-template-rows: auto minmax(0,1fr); align-content: start; }
+.vgm-abas { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 0; }
+.vgm-tabs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; padding: 6px; border-bottom: 1px solid var(--borda); background: var(--suave); }
+.vgm-tabs button { display: grid; justify-items: center; gap: 3px; padding: 7px 2px 6px; border: 0; border-radius: 9px; background: none; color: var(--muted); font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.vgm-tabs button svg { width: 16px; height: 16px; }
+.vgm-tabs button:hover { color: var(--texto); background: var(--card); }
+.vgm-tabs button.on { background: #0a0a0a; color: #f5c400; }
+.vgm-tabpn { flex: 1; min-height: 0; overflow: auto; padding: 14px; display: grid; gap: 12px; align-content: start; }
+.vgm-tabpn[hidden] { display: none; }
+.vgm-sub { padding: 0 !important; border: 0 !important; box-shadow: none !important; background: none !important; }
+.vgm-tabpn .vgm-h { margin-top: 0; }
+.vgm-foco .vgm-foco-lista { max-height: 200px; }
+#vgm-foco { max-height: 380px; overflow: auto; }
+@media (max-width: 1100px) { .vgm { grid-template-columns: minmax(0,1fr); } .vgm-pn { height: auto; } .vgm-abas { overflow: visible; } .vgm-tabpn { overflow: visible; } #vgm-foco { max-height: none; } }
+</style>
+<style>@media (max-width: 700px) { .vgm-clu b { font-size: 11px; } .vgm-clu em { min-width: 16px; height: 16px; font-size: 9.5px; } }</style>
+<style>
+/* 5.23 Release · origem e canais */
+.rf-orig { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; background: var(--card); border: 1px solid var(--borda); border-radius: 12px; }
+.rf-orig-r { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-right: 4px; }
+.rf-orig-r svg { width: 14px; height: 14px; }
+.rf-o { --c: #0b1f3a; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--borda); background: var(--suave); color: var(--texto); border-radius: 999px; padding: 5px 12px 5px 10px; font: inherit; font-size: 12.5px; cursor: pointer; transition: .15s; }
+.rf-o svg { width: 14px; height: 14px; color: var(--c); }
+.rf-o b { font-variant-numeric: tabular-nums; }
+.rf-o:hover { border-color: var(--c); }
+.rf-o.on { background: var(--c); border-color: var(--c); color: #fff; }
+.rf-o.on svg { color: #fff; }
+.rf-orig-s { margin-left: auto; font-size: 12px; color: var(--muted); }
+.rf-chipf { display: inline-flex; align-items: center; gap: 5px; background: #0b1f3a; color: #fff; border-radius: 999px; padding: 4px 6px 4px 10px; font-size: 12px; }
+.rf-chipf svg { width: 13px; height: 13px; }
+.rf-chipf button { border: 0; background: rgba(255,255,255,.15); color: #fff; border-radius: 50%; width: 20px; height: 20px; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.rf-selo { --c: #1d4ed8; margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.rf-selo svg { width: 12px; height: 12px; }
+.rf-selo i { font-style: normal; font-weight: 600; opacity: .8; border-left: 1px solid currentColor; padding-left: 4px; margin-left: 2px; }
+.rf-ofc-l { list-style: none; margin: 0; padding: 4px 18px 16px; display: grid; gap: 2px; }
+.rf-ofc-l li { --c: #0f766e; display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--borda); }
+.rf-ofc-l li:last-child { border-bottom: 0; }
+.rf-ofc-ic { flex: 0 0 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); }
+.rf-ofc-ic svg { width: 16px; height: 16px; }
+.rf-ofc-l a { color: var(--texto); font-weight: 600; font-size: 13.5px; text-decoration: none; line-height: 1.35; }
+.rf-ofc-l a:hover { text-decoration: underline; }
+.rf-ofc-l small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.rf-canais { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
+.rf-canal { display: grid; grid-template-columns: 38px minmax(0,1fr) auto; grid-template-areas: "ic t n" "ic st st"; gap: 2px 12px; align-items: center; text-align: left; border: 1px solid var(--borda); background: var(--suave); border-radius: 12px; padding: 10px 14px; font: inherit; color: var(--texto); cursor: pointer; transition: .15s; }
+.rf-canal:hover:not([disabled]) { border-color: #0b1f3a; }
+.rf-canal.on { border-color: #0b1f3a; box-shadow: inset 0 0 0 1px #0b1f3a; }
+.rf-canal[disabled] { opacity: .55; cursor: default; }
+.rf-canal-ic { --c: #0b1f3a; grid-area: ic; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: #0b1f3a; color: #fff; }
+.rf-canal-ic svg { width: 18px; height: 18px; }
+.rf-canal-t { grid-area: t; min-width: 0; }
+.rf-canal-t b { display: block; font-size: 13.5px; }
+.rf-canal-t small { display: block; color: var(--muted); font-size: 11.5px; }
+.rf-canal-n { grid-area: n; text-align: right; }
+.rf-canal-n b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.rf-canal-n small { color: var(--muted); font-size: 10.5px; }
+.rf-canal-st { grid-area: st; font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.rf-canal-st i { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; flex: 0 0 8px; }
+.rf-canal.st-ok .rf-canal-st i { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.18); }
+.rf-canal.st-parc .rf-canal-st i { background: #d97706; }
+.rf-canal.st-erro .rf-canal-st i { background: #dc2626; }
+.rf-canal.st-esp .rf-canal-st i { background: #2563eb; }
+.rf-ofs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.rf-of { display: flex; gap: 10px; align-items: center; text-align: left; border: 1px solid var(--borda); background: var(--suave); border-radius: 10px; padding: 8px 10px; font: inherit; color: var(--texto); cursor: pointer; }
+.rf-of b { flex: 0 0 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: #0f766e; color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
+.rf-of.zero b { background: var(--suave2); color: var(--muted); }
+.rf-of span { font-size: 12.5px; font-weight: 600; min-width: 0; }
+.rf-of small { display: block; font-weight: 400; color: var(--muted); font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; }
+.rf-of:hover, .rf-of.on { border-color: #0f766e; }
+.rf-of.on { box-shadow: inset 0 0 0 1px #0f766e; }
+.rf-veic { display: flex; flex-wrap: wrap; gap: 6px; }
+.rf-veic span { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--borda); border-radius: 999px; padding: 3px 10px 3px 4px; font-size: 12px; background: var(--suave); }
+.rf-veic b { background: #1d4ed8; color: #fff; border-radius: 999px; min-width: 22px; height: 20px; display: grid; place-items: center; font-size: 11px; padding: 0 5px; }
+.rf-redes { display: grid; gap: 10px; }
+.rf-rede { display: flex; gap: 12px; align-items: flex-start; }
+.rf-rede .rf-canal-ic { background: var(--c); flex: 0 0 38px; }
+.rf-rede b { font-size: 13.5px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rf-rede small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.rf-rede em { font-style: normal; font-size: 10.5px; font-weight: 700; border-radius: 999px; padding: 1px 8px; }
+.rf-ok { background: #dcfce7; color: #166534; }
+.rf-pa { background: #fef3c7; color: #92400e; }
+.rf-como { margin-top: 14px; border-top: 1px solid var(--borda); padding-top: 10px; font-size: 12.5px; }
+.rf-como summary { cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.rf-como summary svg { width: 14px; height: 14px; }
+.rf-como ol { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--texto2); }
+@media (max-width: 700px) {
+  .rf-orig { gap: 5px; padding: 8px; }
+  .rf-orig-r { width: 100%; }
+  .rf-o { padding: 4px 9px; font-size: 12px; }
+  .rf-orig-s { margin-left: 0; width: 100%; }
+  .rf-selo { margin-left: 0; }
+  .rf-canal { grid-template-columns: 34px minmax(0,1fr) auto; padding: 9px 10px; gap: 2px 9px; }
+  .rf-canal-ic { width: 34px; height: 34px; }
+  .rf-ofs { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+<style>@media (max-width: 700px) { .rl-not-top { flex-wrap: wrap; row-gap: 6px; } .rl-not-top .rf-selo { order: 9; } .rf-selo i { display: none; } }</style>
 
 </head>
 <body>
@@ -4612,8 +4740,8 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.22.2b91c8102';
-const APP_NOTAS = 'Versão 5.22.2 — Seletor só com EducaSEG+ e Vigia Mais.';
+const APP_VERSAO = '5.23.0c7c559d7';
+const APP_NOTAS = 'Versão 5.22.4 — Mapa do Vigia Mais: correção do zoom e painel em abas.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
    ===================================================================== */
@@ -19788,7 +19916,7 @@ function vgmSairFoco() {
 function vgmBolha(es) {
     const n = es.length, cont = VGM_SITS.map(s => es.filter(e => vgmSit(e) === s).length);
     let ac = 0; const fat = cont.map((c, i) => { const a = ac; ac += c / n * 360; return c ? `${VGM_COR[VGM_SITS[i]]} ${a.toFixed(1)}deg ${ac.toFixed(1)}deg` : ''; }).filter(Boolean).join(',');
-    const t = Math.round(Math.min(60, 30 + Math.sqrt(n) * 4.2)), fora = es.reduce((s, e) => s + (e.fora || 0), 0);
+    const t = Math.round(Math.min(60, 30 + Math.sqrt(n) * 4.2) * (innerWidth < 700 ? .72 : 1)), fora = es.reduce((s, e) => s + (e.fora || 0), 0);
     return L.divIcon({ className: 'vgm-mk', iconSize: [t, t], iconAnchor: [t / 2, t / 2],
         html: `<span class="vgm-clu" style="--t:${t}px;background:conic-gradient(${fat})"><b>${n}</b>${fora ? `<em>${fora}</em>` : ''}</span>` });
 }
@@ -19799,7 +19927,7 @@ function vgmAgrupar() {
     const usar = VGM.agrupar && VGM.cam.esc && !VGM.foco && m.getZoom() < 9 && VGM.marc.size > 25;
     if (!usar) { if (m.hasLayer(g)) m.removeLayer(g); if (VGM.cam.esc && !m.hasLayer(VGM.grupos.esc)) VGM.grupos.esc.addTo(m); return; }
     if (m.hasLayer(VGM.grupos.esc)) m.removeLayer(VGM.grupos.esc);
-    const z = m.getZoom(), cel = 52, celulas = new Map(), porCod = VGM.escPorCod || new Map();
+    const z = m.getZoom(), cel = innerWidth < 700 ? 64 : 52, celulas = new Map(), porCod = VGM.escPorCod || new Map();
     VGM.marc.forEach((mk, cod) => {
         const p = m.project(mk.getLatLng(), z), k = Math.floor(p.x / cel) + ':' + Math.floor(p.y / cel);
         if (!celulas.has(k)) celulas.set(k, []); celulas.get(k).push([mk, porCod.get(cod)]);
@@ -20410,6 +20538,353 @@ buscarPaleta = function () { _buscarPaletaV65.apply(this, arguments); const n = 
 // redesenha os seletores já na tela
 document.querySelectorAll('.sis-troca').forEach(x => x.remove());
 try { sisAplicar(); sisInserirSeletores(); } catch (e) { }
+
+/* =====================================================================
+   EducaSEG+ 5.22.3
+   1. gráficos de barras empilhadas em % (ex.: "Situação por DRE"): o percentual aparece dentro de cada parte
+   2. "Como funciona esta página": quatro abas (O que mostra · De onde vêm · Como é calculado · Como usar)
+      com texto em largura confortável, no lugar de quatro colunas estreitas
+   ===================================================================== */
+const ROTULO_PCT = {
+    id: 'rotuloPct',
+    afterDatasetsDraw(ch) {
+        const o = ch.options || {}, x = o.scales && o.scales.x;
+        if (o.indexAxis !== 'y' || !x || !x.stacked || x.max !== 100) return;
+        const c = ch.ctx; c.save();
+        c.font = `700 ${innerWidth < 640 ? 9.5 : 10.5}px ${css('--f-corpo') || 'Inter, sans-serif'}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+        ch.data.datasets.forEach((ds, i) => {
+            const meta = ch.getDatasetMeta(i); if (meta.hidden) return;
+            meta.data.forEach((el, j) => {
+                const v = +ds.data[j]; if (!v || !el) return;
+                const w = Math.abs(el.x - el.base), h = el.height || 0, txt = (v >= 10 ? Math.round(v) : v.toFixed(1).replace('.', ',')) + '%';
+                if (w < c.measureText(txt).width + 8 || h < 11) return;
+                const bg = String(Array.isArray(ds.backgroundColor) ? ds.backgroundColor[j] : ds.backgroundColor || '');
+                c.fillStyle = /84cc16|f59e0b|facc15|fde047|d9f99d|fef08a/i.test(bg) ? '#1f2937' : '#ffffff';
+                c.fillText(txt, (el.x + el.base) / 2, el.y);
+            });
+        });
+        c.restore();
+    }
+};
+const _graficoV66 = grafico;
+grafico = function (id, cfg) {
+    if (cfg && cfg.type === 'bar') cfg.plugins = (cfg.plugins || []).concat([ROTULO_PCT]);
+    return _graficoV66.call(this, id, cfg);
+};
+
+/* ---------- guia em abas ---------- */
+const GUIA_PARTES = [['mostra', 'eye', 'O que mostra'], ['fonte', 'database', 'De onde vêm os dados'], ['calc', 'activity', 'Como é calculado'], ['usar', 'target', 'Como usar']];
+let GUIA_ABA = 0;
+guiaConteudo = function (aba) {
+    const L = LEGENDAS[aba]; if (!L) return '';
+    const partes = GUIA_PARTES.filter(([k]) => (L[k] || []).length);
+    if (GUIA_ABA >= partes.length) GUIA_ABA = 0;
+    return `<div class="gx" data-aba="${esc(aba)}">
+        <div class="gx-tabs" role="tablist">${partes.map(([k, i, t], n) => `<button type="button" role="tab" data-n="${n}" class="${n === GUIA_ABA ? 'on' : ''}" aria-selected="${n === GUIA_ABA}"><em>${n + 1}</em>${ic(i)}<span>${t}</span></button>`).join('')}</div>
+        ${partes.map(([k, i, t], n) => `<div class="gx-pn" role="tabpanel" data-n="${n}" ${n === GUIA_ABA ? '' : 'hidden'}><h4>${ic(i)}${t}</h4><ul>${L[k].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+        <div class="gx-pe"><button type="button" class="btn btn-s btn-sm" data-pas="-1">${ic('chevL')}Anterior</button><span class="gx-pts">${partes.map((_, n) => `<i class="${n === GUIA_ABA ? 'on' : ''}"></i>`).join('')}</span><button type="button" class="btn btn-p btn-sm" data-pas="1">Próximo${ic('chevR')}</button></div>
+    </div>`;
+};
+function guiaMostrar(n) {
+    const g = document.querySelector('#guia-pop .gx'); if (!g) return;
+    const tot = g.querySelectorAll('.gx-pn').length; n = (n + tot) % tot; GUIA_ABA = n;
+    g.querySelectorAll('.gx-tabs button').forEach(b => { const on = +b.dataset.n === n; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+    g.querySelectorAll('.gx-pn').forEach(p => p.hidden = +p.dataset.n !== n);
+    g.querySelectorAll('.gx-pts i').forEach((i, k) => i.classList.toggle('on', k === n));
+    const pv = g.querySelector('[data-pas="1"]'); if (pv) pv.innerHTML = n === tot - 1 ? `${ic('check')}Entendi` : `Próximo${ic('chevR')}`;
+}
+const _abrirGuiaV66 = abrirGuia;
+abrirGuia = function () {
+    GUIA_ABA = 0;
+    const r = _abrirGuiaV66.apply(this, arguments);
+    const p = $('guia-pop'); if (!p) return r;
+    const sub = p.querySelector('.guia-cab small'); if (sub) sub.textContent = sub.textContent.replace('4 passos para ler esta seção', 'em 4 partes');
+    p.querySelectorAll('.gx-tabs button').forEach(b => b.onclick = () => guiaMostrar(+b.dataset.n));
+    p.querySelectorAll('[data-pas]').forEach(b => b.onclick = () => { const tot = p.querySelectorAll('.gx-pn').length; if (+b.dataset.pas === 1 && GUIA_ABA === tot - 1) return fecharGuia(); guiaMostrar(GUIA_ABA + +b.dataset.pas); });
+    p.addEventListener('keydown', e => { if (e.key === 'ArrowRight') guiaMostrar(GUIA_ABA + 1); if (e.key === 'ArrowLeft') guiaMostrar(GUIA_ABA - 1); });
+    guiaMostrar(0);
+    return r;
+};
+if (!ICONES.chevR) ICONES.chevR = '<polyline points="9 18 15 12 9 6"/>';
+
+/* =====================================================================
+   EducaSEG+ 5.22.4 — mapa do Vigia Mais
+   · corrige o mapa que abria aproximado demais ("Map data not yet available"): quando o mapa nasce
+     escondido (tópico recolhido, outra página), ele é reenquadrado assim que aparece; zoom máximo do satélite limitado
+   · painel ao lado com a mesma altura do mapa, organizado em abas: Números · Camadas · Filtros · Municípios
+   ===================================================================== */
+VGM.tab = (() => { try { return localStorage.getItem('esp_vgm_tab') || 'num'; } catch (e) { return 'num'; } })();
+const VGM_TABS = [['num', 'Números', 'activity'], ['cam', 'Camadas', 'camadas'], ['fil', 'Filtros', 'filter'], ['mun', 'Municípios', 'trend']];
+// satélite: até onde há imagem; acima disso a imagem é ampliada em vez de mostrar o aviso cinza
+const _vgmBaseV67 = vgmBase;
+vgmBase = function () {
+    const r = _vgmBaseV67.apply(this, arguments);
+    const g = VGM.grupos && VGM.grupos.base; if (g) g.eachLayer(l => { if (l.options && l.setUrl) { l.options.maxNativeZoom = 17; l.options.maxZoom = 19; } });
+    if (VGM.map) VGM.map.setMaxZoom(18);
+    return r;
+};
+function vgmPainelAbas() {
+    const pn = document.querySelector('.vgm-pn'); if (!pn || pn.querySelector('.vgm-tabs')) return;
+    const cards = [...pn.children];
+    const de = { num: [], cam: [], fil: [], mun: [] };
+    cards.forEach(el => {
+        if (el.id === 'vgm-foco') return;
+        const h = el.querySelector('h4') ? el.querySelector('h4').textContent : '';
+        if (el.id === 'vgm-st-leg' || el.classList.contains('vgm-st') || el.classList.contains('dica')) de.num.push(el);
+        else if (/Camadas/.test(h)) de.cam.push(el);
+        else if (/Mostrar escolas/.test(h)) de.fil.push(el);
+        else if (/Municípios/.test(h)) de.mun.push(el);
+        else de.num.push(el);
+    });
+    const box = document.createElement('div'); box.className = 'card vgm-abas';
+    box.innerHTML = `<div class="vgm-tabs" role="tablist">${VGM_TABS.map(([k, t, i]) => `<button type="button" role="tab" data-t="${k}" class="${VGM.tab === k ? 'on' : ''}" aria-selected="${VGM.tab === k}">${ic(i)}<span>${t}</span></button>`).join('')}</div>${VGM_TABS.map(([k]) => `<div class="vgm-tabpn" data-t="${k}" ${VGM.tab === k ? '' : 'hidden'}></div>`).join('')}`;
+    Object.entries(de).forEach(([k, els]) => { const p = box.querySelector(`.vgm-tabpn[data-t="${k}"]`); els.forEach(el => { el.classList.remove('card'); el.classList.add('vgm-sub'); p.appendChild(el); }); });
+    pn.appendChild(box);
+    box.querySelectorAll('.vgm-tabs button').forEach(b => b.onclick = () => {
+        VGM.tab = b.dataset.t; try { localStorage.setItem('esp_vgm_tab', VGM.tab); } catch (e) { }
+        box.querySelectorAll('.vgm-tabs button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+        box.querySelectorAll('.vgm-tabpn').forEach(p => p.hidden = p.dataset.t !== VGM.tab);
+    });
+}
+const _vgMapaV67 = vgMapa;
+vgMapa = function () {
+    const r = _vgMapaV67.apply(this, arguments);
+    const m = VGM.map, el = $('vg-mapa'); if (!m || !el) return r;
+    vgmPainelAbas();
+    // mapa criado sem tamanho (escondido): enquadra quando aparecer; zoom absurdo herdado também é corrigido
+    const vazio = () => el.clientWidth < 20 || el.clientHeight < 20;
+    if (!vazio() && m.getZoom() > 16 && !VGM.foco) vgmEnquadrar(true);
+    if (!m._vgm67) {
+        m._vgm67 = true; let estavaVazio = vazio();
+        const ro = new ResizeObserver(() => {
+            if (!document.body.contains(el)) { ro.disconnect(); return; }
+            const v = vazio();
+            if (!v) { try { m.invalidateSize({ pan: false }); } catch (e) { } if (estavaVazio) { estavaVazio = false; if (!VGM.foco) vgmEnquadrar(true); } }
+            else estavaVazio = true;
+        });
+        ro.observe(el);
+    }
+    return r;
+};
+// enquadrar com o mapa escondido gerava zoom máximo: espera o mapa ter tamanho
+const _vgmEnquadrarV67 = vgmEnquadrar;
+vgmEnquadrar = function () {
+    const el = $('vg-mapa');
+    if (el && (el.clientWidth < 20 || el.clientHeight < 20)) { if (VGM.map) { try { VGM.map.getZoom() == null || isNaN(VGM.map.getZoom()) ? VGM.map.setView([-12.9, -55.9], 6, { animate: false }) : 0; } catch (e) { VGM.map.setView([-12.9, -55.9], 6, { animate: false }); } } return; }
+    return _vgmEnquadrarV67.apply(this, arguments);
+};
+
+/* =====================================================================
+   EducaSEG+ 5.23 — Release com canais oficiais, imprensa de MT e redes sociais
+   O servidor (3.5) passa a buscar em sites oficiais (Seduc, Governo, Sesp, PJC, PM, AL, MP, TJ…),
+   portais de MT, Bing Notícias, feeds diretos, YouTube e Instagram. Aqui: filtro por origem,
+   selo de canal em cada matéria, "Últimas dos canais oficiais" e a aba "Fontes e canais".
+   ===================================================================== */
+ICONES.globo = '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>';
+ICONES.insta = '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>';
+ICONES.play = '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>';
+ICONES.rss = '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>';
+ICONES.predio = '<path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/><path d="M3 10h18"/>';
+
+NWS.tipo = NWS.tipo || '';
+NWS.dom = NWS.dom || '';
+const RF_TIPOS = [
+    ['Oficial', 'Oficiais', 'predio', '#0f766e', 'Seduc, Governo, polícias, MP, TJ, AL, prefeituras'],
+    ['Imprensa', 'Imprensa', 'jornal', '#1d4ed8', 'Portais, jornais, rádios e TVs'],
+    ['Rede social', 'Redes sociais', 'insta', '#be185d', 'Instagram, YouTube e outras redes']
+];
+const RF_CANAIS = [
+    ['Google Notícias', 'search', 'Buscas temáticas sobre escolas de MT, Seduc e nomes monitorados'],
+    ['Sites oficiais', 'predio', 'Notícias publicadas nos sites do Governo, da Seduc e de órgãos de MT'],
+    ['Imprensa de MT', 'jornal', 'Busca direta nos principais portais de Mato Grosso'],
+    ['Bing Notícias', 'globo', 'Segundo buscador, para pegar o que o Google não trouxe'],
+    ['Feeds diretos', 'rss', 'Feeds RSS lidos direto da fonte'],
+    ['YouTube', 'play', 'Vídeos novos dos canais oficiais cadastrados'],
+    ['Instagram', 'insta', 'Publicações de perfis oficiais e posts públicos sobre escolas de MT']
+];
+const rfTipo = n => n.tipo || 'Imprensa';
+const rfTipoCfg = t => RF_TIPOS.find(x => x[0] === t) || RF_TIPOS[1];
+const rfCanais = n => String(n.canal || 'Google Notícias').split(' + ').filter(Boolean);
+const rfDomOk = (n, d) => !!n.dom && (n.dom === d || n.dom.endsWith('.' + d));
+const rfPassa = n => (!NWS.tipo || rfTipo(n) === NWS.tipo) && (!NWS.dom || rfDomOk(n, NWS.dom) || (NWS.dom.startsWith('canal:') && rfCanais(n).includes(NWS.dom.slice(6))));
+function rfComFiltro(fn) {
+    return function () {
+        const d = NWS.d, orig = d && d.noticias;
+        if (orig && (NWS.tipo || NWS.dom)) d.noticias = orig.filter(rfPassa);
+        try { return fn.apply(this, arguments); } finally { if (orig) d.noticias = orig; }
+    };
+}
+
+/* Exemplo no modo local: algumas matérias de canais oficiais e do Instagram */
+if (typeof nwsDemo === 'function') {
+    const _nwsDemoV68 = nwsDemo;
+    nwsDemo = function () {
+        const d = _nwsDemoV68.apply(this, arguments);
+        const of = [['Exemplo · Seduc-MT', 'seduc.mt.gov.br', 'Sites oficiais'], ['Exemplo · Governo de MT', 'mt.gov.br', 'Sites oficiais'], ['Exemplo · Polícia Civil de MT', 'pjc.mt.gov.br', 'Sites oficiais']];
+        d.noticias.forEach((n, i) => {
+            if (i % 5 === 1) { const o = of[i % 3]; Object.assign(n, { tipo: 'Oficial', fonte: o[0], dom: o[1], canal: o[2] }); }
+            else if (i % 9 === 4) Object.assign(n, { tipo: 'Rede social', fonte: 'Exemplo · Instagram @seduc.mt', dom: 'instagram.com', canal: 'Instagram' });
+            else Object.assign(n, { tipo: 'Imprensa', dom: '', canal: i % 4 === 0 ? 'Google Notícias + Bing Notícias' : i % 3 === 0 ? 'Imprensa de MT' : 'Google Notícias' });
+        });
+        d.fontes = rfFontesDemo(d.noticias);
+        return d;
+    };
+}
+function rfFontesDemo(lista) {
+    const canais = {}, ultima = {};
+    RF_CANAIS.forEach(([c]) => { const n = lista.filter(x => rfCanais(x).includes(c)).length; if (c === 'YouTube') return; canais[c] = { buscas: { 'Google Notícias': 45, 'Sites oficiais': 12, 'Imprensa de MT': 14, 'Bing Notícias': 17, 'Feeds diretos': 2, 'Instagram': 3 }[c] || 1, itens: [] };
+        ultima[c] = { buscas: canais[c].buscas, ok: canais[c].buscas, falhas: 0, lidas: n * 9, relevantes: n * 2, novas: n, erro: '' }; });
+    return { em: new Date(Date.now() - 2 * 3600e3).toISOString(), canais, ultima, instagramApi: false, instagramContas: ['seduc.mt', 'governomt'], bing: true,
+        oficiais: [['seduc.mt.gov.br', 'Seduc-MT', 1], ['mt.gov.br', 'Governo de MT · Secom e secretarias'], ['sesp.mt.gov.br', 'Sesp-MT'], ['pjc.mt.gov.br', 'Polícia Judiciária Civil de MT'], ['pm.mt.gov.br', 'Polícia Militar de MT'], ['al.mt.gov.br', 'Assembleia Legislativa de MT'], ['mpmt.mp.br', 'Ministério Público de MT'], ['tjmt.jus.br', 'Tribunal de Justiça de MT'], ['defensoria.mt.def.br', 'Defensoria Pública de MT'], ['tce.mt.gov.br', 'Tribunal de Contas de MT'], ['cuiaba.mt.gov.br', 'Prefeitura de Cuiabá'], ['varzeagrande.mt.gov.br', 'Prefeitura de Várzea Grande']].map(x => ({ dom: x[0], nome: x[1], tudo: !!x[2] })),
+        imprensa: ['g1.globo.com/mt', 'gazetadigital.com.br', 'olhardireto.com.br', 'midianews.com.br', 'rdnews.com.br', 'sonoticias.com.br', 'folhamax.com', 'hnt.com.br', 'primeirapagina.com.br', 'odocumento.com.br', 'reportermt.com.br', 'cenariomt.com.br', 'vgnoticias.com.br', 'agazetamt.com.br'], demo: true };
+}
+
+/* ---------- Página ---------- */
+RX_ABAS.splice(RX_ABAS.findIndex(a => a[0] === 'monit') >= 0 ? RX_ABAS.findIndex(a => a[0] === 'monit') : RX_ABAS.length, 0, ['fontes', 'Fontes e canais', 'globo', 'De onde vêm as notícias e como está cada canal']);
+const _rReleaseV68 = rRelease;
+rRelease = function () {
+    const sig = NWS.tipo + '|' + NWS.dom;
+    if (NWS._sigF != null && sig !== NWS._sigF && NWS.dom && NWS.aba !== 'noticias') NWS.aba = 'noticias';
+    NWS._sigF = sig;
+    rfComFiltro(_rReleaseV68).apply(this, arguments);
+    try { rfDecorar(); } catch (e) { console.error('release fontes', e); }
+};
+desenharMapaRelease = rfComFiltro(desenharMapaRelease);
+if (typeof documentoRelease === 'function') {
+    const _docRelV68 = documentoRelease;
+    documentoRelease = function () {
+        const D = rfComFiltro(_docRelV68)();
+        try { return rfDocSecao(D); } catch (e) { console.error(e); return D; }
+    };
+}
+function rfSetTipo(t) { NWS.tipo = NWS.tipo === t ? '' : t; NWS.lim = 30; rRelease(); }
+function rfSetDom(d) { NWS.dom = NWS.dom === d ? '' : d; NWS.lim = 30; rRelease(); }
+
+function rfDecorar() {
+    const C = $('cont-release'); if (!C || !NWS.d || !NWS.d.noticias) return;
+    const ini = new Date(Date.now() - NWS.dias * DIA);
+    const per = NWS.d.noticias.filter(n => n.data >= ini && (!NWS.rede || typeof redeDe !== 'function' || redeDe(n).k === NWS.rede));
+    const F = NWS.d.fontes || null;
+    // 1. barra de origem no topo
+    const topo = C.querySelector('.rx-topo');
+    if (topo && !topo.querySelector('.rf-orig')) {
+        const cnt = t => per.filter(n => rfTipo(n) === t).length;
+        const nCanais = new Set(per.flatMap(rfCanais)).size;
+        const ativos = F ? Object.values(F.ultima || {}).filter(c => c.ok > 0).length : 0, totC = F ? Object.keys(F.canais || {}).length : 0;
+        topo.insertAdjacentHTML('beforeend', `<div class="rf-orig" role="group" aria-label="Filtrar por origem">
+            <span class="rf-orig-r">${ic('filter')}Origem</span>
+            <button class="rf-o ${!NWS.tipo ? 'on' : ''}" onclick="NWS.tipo='';NWS.lim=30;rRelease()"><b>${fmtN(per.length)}</b>Todas</button>
+            ${RF_TIPOS.map(([k, t, i, c, d]) => `<button class="rf-o ${NWS.tipo === k ? 'on' : ''}" style="--c:${c}" title="${esc(d)}" onclick="rfSetTipo('${k}')">${ic(i)}<b>${fmtN(cnt(k))}</b>${t}</button>`).join('')}
+            <span class="rf-orig-s">${F ? `${ativos} de ${totC} canais responderam na última coleta` : `${nCanais} canal(is) no período`} · <button class="lk" onclick="rlAba('fontes')">ver fontes</button></span>
+            ${NWS.dom ? `<span class="rf-chipf">${ic('globo')}${esc(NWS.dom.replace(/^canal:/, 'canal '))}<button onclick="NWS.dom='';rRelease()" aria-label="Remover filtro de fonte">${ic('x')}</button></span>` : ''}
+        </div>`);
+    }
+    // 2. contador da aba e painel "Fontes e canais"
+    const bt = C.querySelector('.rx-aba[data-a="fontes"]');
+    if (bt) { const i = bt.querySelector('i'); const n = new Set(per.map(n => n.dom || n.fonte)).size; if (i) i.textContent = fmtN(n); else bt.insertAdjacentHTML('beforeend', `<i>${fmtN(n)}</i>`); }
+    if (!C.querySelector('.rx-pn[data-p="fontes"]')) {
+        const p = document.createElement('div'); p.className = 'rx-pn'; p.dataset.p = 'fontes'; p.setAttribute('role', 'tabpanel'); p.hidden = NWS.aba !== 'fontes';
+        p.innerHTML = rfPainel(per, F);
+        const mon = C.querySelector('.rx-pn[data-p="monit"]'); if (mon) C.insertBefore(p, mon); else C.append(p);
+    }
+    // 3. "Últimas dos canais oficiais" no Resumo
+    const res = C.querySelector('.rx-pn[data-p="resumo"]');
+    if (res && !res.querySelector('.rf-ofc')) {
+        const ofc = per.filter(n => rfTipo(n) !== 'Imprensa').sort((a, b) => b.data - a.data).slice(0, 6);
+        const g = res.querySelector('.grade.rx-g2');
+        const h = `<div class="card rf-ofc"><div class="card-pad" style="padding-bottom:4px"><div class="card-tit" style="margin:0"><div class="ico" style="--c:#0f766e">${ic('predio')}</div><div><h3>Últimas dos canais oficiais</h3><p>Seduc, Governo, órgãos de MT e perfis oficiais nas redes ${rlNos()}</p></div>
+            <div class="dir"><button class="btn btn-s btn-sm" onclick="NWS.tipo='Oficial';NWS.aba='noticias';NWS.lim=30;rRelease()">Ver todas</button></div></div></div>
+            ${ofc.length ? `<ul class="rf-ofc-l">${ofc.map(n => { const t = rfTipoCfg(rfTipo(n)); return `<li style="--c:${t[3]}"><span class="rf-ofc-ic">${ic(rfCanais(n).includes('Instagram') ? 'insta' : rfCanais(n).includes('YouTube') ? 'play' : t[2])}</span><div><a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a><small>${esc(n.fonte || '')} · ${n.data.toLocaleDateString('pt-BR')} ${n.data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}${n.mun ? ' · ' + esc(n.mun) : ''}</small></div></li>`; }).join('')}</ul>`
+            : `<div class="vazio peq">${ic('info')}${F ? 'Nenhuma publicação de canal oficial ' + rlNos() + '.' : 'Os canais oficiais entram com o servidor na versão 3.5.'}</div>`}</div>`;
+        if (g) g.insertAdjacentHTML('afterend', h); else res.insertAdjacentHTML('afterbegin', h);
+    }
+    // textos de status que ainda falavam só do Google Notícias
+    const stt = C.querySelector('.rl-status');
+    if (stt) stt.querySelectorAll('span').forEach(sp => { if (/buscas no Google Notícias/.test(sp.textContent)) sp.innerHTML = sp.innerHTML.replace(/(\d+ )?buscas no Google Notícias/, (m, n) => `${n ? n + 'buscas em ' : 'buscas em '}${F ? Object.keys(F.canais || {}).length + ' canais (sites oficiais, imprensa, buscadores e redes)' : 'Google Notícias'}`); });
+    const dm = C.querySelector('.rr-demo'); if (dm) dm.innerHTML = dm.innerHTML.replace('coletadas no Google Notícias', 'coletadas em sites oficiais, imprensa de MT, buscadores e redes sociais');
+    // 4. selo de origem em cada matéria
+    const porLink = new Map(per.map(n => [n.titulo, n]));
+    C.querySelectorAll('.rl-not').forEach(a => {
+        if (a.querySelector('.rf-selo')) return;
+        const l = a.querySelector('.rl-tit'), n = l && porLink.get(l.textContent.trim()); if (!n) return;
+        const t = rfTipoCfg(rfTipo(n)), cs = rfCanais(n);
+        const top = a.querySelector('.rl-not-top'); if (!top) return;
+        top.insertAdjacentHTML('beforeend', `<span class="rf-selo" style="--c:${t[3]}" title="Encontrada em: ${esc(cs.join(', '))}${n.dom ? ' · ' + esc(n.dom) : ''}">${ic(t[2])}${t[0] === 'Rede social' ? 'Rede social' : t[0]}${cs.length > 1 ? `<i>${cs.length} canais</i>` : ''}</span>`);
+    });
+    if (NWS.aba === 'fontes') rlAba('fontes');
+}
+
+function rfPainel(per, F) {
+    const contCanal = c => per.filter(n => rfCanais(n).includes(c)).length;
+    const st = c => { const u = F && F.ultima && F.ultima[c]; const plan = F && F.canais && F.canais[c];
+        if (!plan) return ['off', 'Não configurado', u];
+        if (!u) return ['esp', 'Aguardando a próxima coleta', u];
+        if (u.ok === 0) return ['erro', 'Sem resposta' + (u.erro ? ' (' + u.erro + ')' : ''), u];
+        if (u.falhas > 0) return ['parc', `${u.ok} de ${u.buscas} buscas responderam`, u];
+        return ['ok', 'Funcionando', u]; };
+    const aviso = !F ? `<div class="aviso">${ic('info')}<div><b>Atualize o servidor para a versão 3.5.</b> Hoje a coleta usa só o Google Notícias. Com o Codigo.gs novo, o Release passa a buscar também nos sites oficiais (Seduc, Governo, Sesp, polícias, MP, TJ, AL), nos portais de MT, no Bing Notícias, em feeds diretos, no YouTube e no Instagram.</div></div>` : '';
+    const canais = `<div class="card card-pad"><div class="card-tit"><div class="ico">${ic('globo')}</div><div><h3>Canais de busca</h3><p>${F && F.em ? 'Última coleta em ' + fmtDH(new Date(F.em)) : 'Situação de cada canal'} · clique para ver só as matérias do canal</p></div></div>
+        <div class="rf-canais">${RF_CANAIS.map(([c, i, d]) => { const [k, txt, u] = st(c), n = contCanal(c);
+            return `<button class="rf-canal st-${k} ${NWS.dom === 'canal:' + c ? 'on' : ''}" onclick="rfSetDom('canal:${escJ(c)}')" ${k === 'off' && !n ? 'disabled' : ''}>
+                <span class="rf-canal-ic">${ic(i)}</span><span class="rf-canal-t"><b>${esc(c)}</b><small>${esc(d)}</small></span>
+                <span class="rf-canal-n"><b>${fmtN(n)}</b><small>no período</small></span>
+                <span class="rf-canal-st"><i></i>${esc(txt)}${u && k !== 'off' ? ` · ${fmtN(u.buscas)} busca(s), ${fmtN(u.lidas)} lidas, ${fmtN(u.novas)} novas` : ''}</span></button>`; }).join('')}</div></div>`;
+    const ofs = (F && F.oficiais) || [];
+    const ofCont = o => per.filter(n => o.dom === 'mt.gov.br' ? rfDomOk(n, o.dom) && !ofs.some(x => x.dom !== o.dom && rfDomOk(n, x.dom)) : rfDomOk(n, o.dom));
+    const oficiais = `<div class="card card-pad"><div class="card-tit"><div class="ico" style="--c:#0f766e">${ic('predio')}</div><div><h3>Sites oficiais acompanhados</h3><p>Matérias de cada órgão ${rlNos()}. Clique para filtrar.</p></div></div>
+        ${ofs.length ? `<div class="rf-ofs">${ofs.map(o => { const l = ofCont(o), u = l[0]; return `<button class="rf-of ${NWS.dom === o.dom ? 'on' : ''} ${l.length ? '' : 'zero'}" onclick="rfSetDom('${escJ(o.dom)}')"><b>${fmtN(l.length)}</b><span>${esc(o.nome)}<small>${esc(o.dom)}${o.tudo ? ' · todas as notícias' : ' · só educação e segurança'}${u ? ' · última ' + u.data.toLocaleDateString('pt-BR') : ''}</small></span></button>`; }).join('')}</div>`
+            : `<div class="vazio peq">${ic('info')}Disponível com o servidor na versão 3.5.</div>`}</div>`;
+    const imp = (F && F.imprensa) || [];
+    const veic = (() => { const m = new Map(); per.filter(n => rfTipo(n) === 'Imprensa').forEach(n => m.set(n.fonte, (m.get(n.fonte) || 0) + 1)); return [...m.entries()].sort((a, b) => b[1] - a[1]); })();
+    const imprensa = `<div class="card card-pad"><div class="card-tit"><div class="ico" style="--c:#1d4ed8">${ic('jornal')}</div><div><h3>Imprensa</h3><p>${fmtN(veic.length)} veículo(s) publicaram ${rlNos()}${imp.length ? ` · ${imp.length} portais de MT consultados direto` : ''}</p></div></div>
+        ${veic.length ? `<div class="rf-veic">${veic.slice(0, 24).map(([f, v]) => `<span><b>${fmtN(v)}</b>${esc(f)}</span>`).join('')}</div>` : `<div class="vazio peq">${ic('info')}Nenhuma matéria de imprensa ${rlNos()}.</div>`}
+        ${imp.length ? `<p class="mut peq" style="margin:10px 0 0">Portais consultados direto: ${imp.map(esc).join(' · ')}</p>` : ''}</div>`;
+    const ig = F ? (F.instagramContas || []) : [];
+    const nIg = per.filter(n => rfCanais(n).includes('Instagram')).length, nYt = per.filter(n => rfCanais(n).includes('YouTube')).length;
+    const admin = USUARIO && typeof perm === 'function' && perm('sistema');
+    const redes = `<div class="card card-pad"><div class="card-tit"><div class="ico" style="--c:#be185d">${ic('insta')}</div><div><h3>Redes sociais</h3><p>${fmtN(nIg)} publicação(ões) do Instagram e ${fmtN(nYt)} vídeo(s) ${rlNos()}</p></div></div>
+        <div class="rf-redes">
+            <div class="rf-rede"><span class="rf-canal-ic" style="--c:#be185d">${ic('insta')}</span><div><b>Instagram ${F ? (F.instagramApi ? '<em class="rf-ok">API oficial ativa</em>' : '<em class="rf-pa">busca pública</em>') : ''}</b>
+                <small>${ig.length ? 'Perfis: ' + ig.map(u => '@' + esc(u)).join(', ') : 'Nenhum perfil cadastrado'}. ${F && !F.instagramApi ? 'Sem o token da Meta, entram só as publicações que os buscadores indexaram, com algum atraso.' : ''}</small></div></div>
+            <div class="rf-rede"><span class="rf-canal-ic" style="--c:#dc2626">${ic('play')}</span><div><b>YouTube</b><small>${F && F.canais && F.canais.YouTube ? F.canais.YouTube.itens.map(esc).join(', ') : 'Nenhum canal cadastrado (chave NOTICIAS_YOUTUBE).'}</small></div></div>
+        </div>
+        ${admin ? `<details class="rf-como"><summary>${ic('info')}Como ampliar as fontes (administrador)</summary><ol>
+            <li><b>Sites e portais extras:</b> na aba <i>Config</i> da planilha, preencha NOTICIAS_SITES_OFICIAIS (ex.: sinop.mt.gov.br; rondonopolis.mt.gov.br) e NOTICIAS_SITES_IMPRENSA.</li>
+            <li><b>Perfis do Instagram:</b> NOTICIAS_INSTAGRAM, sem @, separados por ponto e vírgula. Confira o nome exato do perfil no aplicativo.</li>
+            <li><b>Instagram pela API oficial:</b> com uma conta profissional do Instagram ligada a uma página do Facebook, gere um token de longa duração na Meta e grave em <i>Apps Script › Configurações do projeto › Propriedades do script</i> as chaves IG_TOKEN e IG_USER_ID. O token fica só no servidor.</li>
+            <li><b>YouTube:</b> NOTICIAS_YOUTUBE no formato Nome|ID do canal (o ID começa com UC).</li>
+            <li><b>Feeds RSS:</b> NOTICIAS_FEEDS no formato Nome|https://endereço-do-feed.</li></ol></details>` : ''}</div>`;
+    return `${aviso}${canais}<div class="grade rx-g2">${oficiais}${redes}</div>${imprensa}`;
+}
+
+/* ---------- Release em texto e no PDF ---------- */
+const _textoReleaseV68 = textoRelease;
+textoRelease = function (lista) {
+    lista = lista || [];
+    const t = _textoReleaseV68.apply(this, arguments);
+    const por = RF_TIPOS.map(([k, tt]) => `- ${tt}: ${lista.filter(n => rfTipo(n) === k).length}`).join('\n');
+    return t.replace(/\nPRINCIPAIS NOTÍCIAS/, `\nPOR ORIGEM\n${por}\n\nPRINCIPAIS NOTÍCIAS`)
+        .replace(/Fonte: Google Notícias, coleta automática\./, 'Fontes: sites oficiais (Seduc, Governo de MT e órgãos do Estado), imprensa de MT, Google Notícias, Bing Notícias, feeds e redes sociais, em coleta automática.');
+};
+function rfDocSecao(D) {
+    const lista = (window.NWS_LISTA || []).slice();
+    const tab = RF_TIPOS.map(([k, t, , c]) => { const l = lista.filter(n => rfTipo(n) === k); return `<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${c};margin-right:6px"></span>${t}</td><td style="text-align:right">${l.length}</td><td>${esc([...new Set(l.map(n => n.fonte))].slice(0, 6).join(', '))}${new Set(l.map(n => n.fonte)).size > 6 ? '…' : ''}</td></tr>`; }).join('');
+    const ofc = lista.filter(n => rfTipo(n) === 'Oficial').sort((a, b) => b.data - a.data).slice(0, 12);
+    const html = `<p>Origem das ${lista.length} matéria(s) do documento. As de canais oficiais são publicações do próprio Governo e de órgãos do Estado.</p>
+        <table class="t"><thead><tr><th>Origem</th><th style="text-align:right">Matérias</th><th>Principais fontes</th></tr></thead><tbody>${tab}</tbody></table>
+        ${ofc.length ? `<p style="margin-top:10px"><b>Publicações oficiais mais recentes</b></p><table class="t"><thead><tr><th style="width:62px">Data</th><th>Publicação</th><th>Órgão</th></tr></thead><tbody>${ofc.map(n => `<tr><td>${n.data.toLocaleDateString('pt-BR')}</td><td><a href="${esc(n.link)}">${esc(n.titulo)}</a></td><td>${esc(n.fonte || '')}</td></tr>`).join('')}</tbody></table>` : ''}`;
+    let h = D.html;
+    const alvo = /(<div class="dx-sec"><h2><span>\d+\.<\/span>Notícias do período<\/h2>)/;
+    if (!alvo.test(h)) return D;
+    h = h.replace(alvo, `<div class="dx-sec"><h2><span>0.</span>Origem das notícias</h2>${html}</div>$1`).replace('<li>Notícias do período</li>', '<li>Origem das notícias</li><li>Notícias do período</li>');
+    h = h.replace(/coletadas automaticamente no Google Notícias pelo servidor do sistema/, 'coletadas automaticamente pelo servidor do sistema em sites oficiais (Seduc, Governo de MT e órgãos do Estado), nos portais de imprensa de MT, no Google Notícias, no Bing Notícias, em feeds e em redes sociais');
+    return Object.assign(D, { html: typeof renumerar === 'function' ? renumerar(h) : h });
+}
+
+if (typeof LEGENDAS !== 'undefined' && LEGENDAS.release) {
+    LEGENDAS.release.fonte = ['Sites oficiais (Seduc, Governo de MT, Sesp, polícias, MP, TJ, AL, prefeituras), portais de MT, Google Notícias, Bing Notícias, feeds diretos, YouTube e Instagram, consultados pelo servidor a cada 6 horas.', 'Cada matéria guarda o canal em que foi encontrada e o tipo de fonte (oficial, imprensa ou rede social). A mesma notícia achada em vários canais entra uma vez só.'];
+    LEGENDAS.release.usar = (LEGENDAS.release.usar || []).concat(['Use "Origem" no topo para ver só canais oficiais, imprensa ou redes sociais. A aba "Fontes e canais" mostra se cada canal respondeu na última coleta.']);
+}
 
 </script>
 </body>
