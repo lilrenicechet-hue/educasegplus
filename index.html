@@ -4856,6 +4856,88 @@ html.tema-vigia .gx-pts i.on { background: #f5c400; }
 </style>
 <style>.rc { grid-template-columns: minmax(0, 1fr); } .rc > * { min-width: 0; } @media (max-width: 700px) { .rc-cab { align-items: flex-start; } .rc-n { font-size: 15px; } }</style>
 
+<style>
+/* 5.26.1 Vigia · Recorte e situação (refinado) */
+.vg-sit { display: grid; gap: 14px; padding: 0; background: none; border: 0; box-shadow: none; }
+.vgs-hero { --b: #dc2626; position: relative; overflow: hidden; display: grid; grid-template-columns: 150px minmax(0, 1fr) 280px; gap: 26px; align-items: center; padding: 22px 26px; border-radius: 18px; color: #f8fafc;
+  background: radial-gradient(520px 260px at 0% 0%, rgba(245,196,0,.10), transparent 70%), linear-gradient(135deg, #15171c 0%, #0c0d10 100%); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.vgs-hero::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #f5c400, rgba(245,196,0,0)); }
+.vgs-g { position: relative; width: 150px; height: 150px; }
+.vgs-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+.vgs-ring circle { fill: none; stroke-width: 11; }
+.vgs-ring .tr { stroke: rgba(255,255,255,.09); }
+.vgs-ring .vl { stroke: #f5c400; stroke-linecap: round; transition: stroke-dasharray .9s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 0 6px rgba(245,196,0,.35)); }
+.vgs-ring .mt { stroke: #fff; stroke-width: 15; opacity: .9; }
+.vgs-ring-tx { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.vgs-ring-tx b { font-size: 36px; font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: #fff; }
+.vgs-ring-tx b small { font-size: 16px; font-weight: 700; margin-left: 1px; color: #cbd5e1; }
+.vgs-ring-tx span { font-size: 11px; color: #94a3b8; margin-top: 4px; text-transform: uppercase; letter-spacing: .08em; }
+.vgs-meio { min-width: 0; display: grid; gap: 10px; }
+.vgs-over { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #f5c400; }
+.vgs-meio h3 { margin: -4px 0 0; font-size: 18px; font-weight: 500; color: #cbd5e1; }
+.vgs-meio h3 b { color: #fff; font-size: 26px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-right: 2px; }
+.vgs-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.vgs-band, .vgs-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.vgs-band { background: var(--b); color: #fff; }
+.vgs-band svg { width: 14px; height: 14px; }
+.vgs-chip { background: rgba(255,255,255,.07); color: #e2e8f0; border: 1px solid rgba(255,255,255,.1); }
+.vgs-chip.ok { color: #86efac; border-color: rgba(134,239,172,.35); }
+.vgs-bar-w { position: relative; padding-top: 4px; }
+.vgs-bar { display: flex; height: 12px; border-radius: 99px; overflow: hidden; background: rgba(255,255,255,.08); gap: 2px; }
+.vgs-bar i { min-width: 3px; height: 100%; }
+.vgs-meta { position: absolute; top: -2px; bottom: -6px; width: 0; border-left: 2px dashed rgba(255,255,255,.85); }
+.vgs-meta em { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #fff; }
+.vgs-legs { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.vgs-leg { --c: #16a34a; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 3px 0; font: inherit; font-size: 12px; color: #94a3b8; cursor: pointer; white-space: nowrap; }
+.vgs-leg i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.vgs-leg b { color: #f1f5f9; font-variant-numeric: tabular-nums; }
+.vgs-leg:hover span { color: #fff; text-decoration: underline; }
+.vgs-lado { display: grid; gap: 9px; align-content: center; padding: 16px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); min-width: 0; }
+.vgs-noc { display: flex; gap: 10px; align-items: center; margin-bottom: 2px; }
+.vgs-pulso { width: 9px; height: 9px; border-radius: 50%; background: #f5c400; box-shadow: 0 0 0 4px rgba(245,196,0,.18); flex: 0 0 9px; animation: vgsPulso 2s infinite; }
+@keyframes vgsPulso { 50% { box-shadow: 0 0 0 7px rgba(245,196,0,0); } }
+.vgs-noc b { display: block; font-size: 13px; color: #fff; }
+.vgs-noc small { display: block; font-size: 11.5px; color: #94a3b8; }
+.vgs-sel { position: relative; display: flex; align-items: center; }
+.vgs-sel > svg { position: absolute; left: 11px; width: 15px; height: 15px; color: #f5c400; pointer-events: none; }
+.vgs-sel select { width: 100%; height: 38px; padding: 0 30px 0 34px; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center; color: #f8fafc; font: inherit; font-size: 13px; appearance: none; -webkit-appearance: none; cursor: pointer; color-scheme: dark; }
+.vgs-sel select:hover { border-color: rgba(245,196,0,.6); }
+.vgs-sel select:focus-visible { outline: 2px solid #f5c400; outline-offset: 1px; }
+.vgs-sel select option { background: #15171c; color: #f8fafc; }
+.vgs-terr-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 12px; color: #94a3b8; margin-top: 2px; }
+.vgs-terr-n b { color: #fff; font-weight: 700; }
+.vgs-limpar { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; border: 0; background: none; color: #f5c400; font: inherit; font-size: 12px; cursor: pointer; padding: 0; }
+.vgs-limpar svg { width: 12px; height: 12px; }
+.vgs-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.vgs-k { --c: #334155; background: var(--card); border: 1px solid var(--borda); border-radius: 16px; padding: 14px 16px 15px; display: flex; flex-direction: column; min-width: 0; transition: border-color .15s, transform .15s, box-shadow .15s; }
+.vgs-k.clic { cursor: pointer; }
+.vgs-k.clic:hover { border-color: color-mix(in srgb, var(--c) 55%, var(--borda)); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,.08); }
+.vgs-k.clic:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.vgs-k-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.vgs-k-ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); }
+.vgs-k-ic svg { width: 17px; height: 17px; }
+.vgs-k-pill { font-size: 11.5px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); border-radius: 999px; padding: 3px 9px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vgs-k-v { font-size: 28px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--texto); }
+.vgs-k-v small { font-size: 15px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+.vgs-k-t { font-size: 13px; font-weight: 700; color: var(--texto); margin-top: 4px; }
+.vgs-k-s { font-size: 12px; color: var(--muted); margin-top: 1px; line-height: 1.35; }
+@media (max-width: 1200px) { .vgs-hero { grid-template-columns: 140px minmax(0, 1fr); } .vgs-g { width: 140px; height: 140px; } .vgs-lado { grid-column: 1 / -1; grid-template-columns: 1.2fr 1fr 1fr; align-items: center; } .vgs-terr-n { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .vgs-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vgs-lado { grid-template-columns: 1fr 1fr; } .vgs-noc { grid-column: 1 / -1; } }
+@media (max-width: 600px) {
+  .vgs-hero { grid-template-columns: 104px minmax(0, 1fr); gap: 14px 16px; padding: 18px 16px; border-radius: 16px; }
+  .vgs-g { width: 104px; height: 104px; grid-row: 1; }
+  .vgs-ring-tx b { font-size: 24px; } .vgs-ring-tx b small { font-size: 12px; } .vgs-ring-tx span { font-size: 9px; }
+  .vgs-meio { display: contents; }
+  .vgs-over { display: none; }
+  .vgs-meio h3 { grid-column: 2; grid-row: 1; align-self: center; margin: 0; font-size: 14px; } .vgs-meio h3 b { display: block; font-size: 26px; }
+  .vgs-chips, .vgs-bar-w, .vgs-legs { grid-column: 1 / -1; }
+  .vgs-bar-w { margin-top: 8px; }
+  .vgs-legs { gap: 0 12px; }
+  .vgs-lado { grid-column: 1 / -1; grid-template-columns: 1fr; padding: 12px; }
+  .vgs-k { padding: 12px 13px; border-radius: 14px; } .vgs-k-ic { width: 30px; height: 30px; } .vgs-k-v { font-size: 23px; } .vgs-k-t { font-size: 12.5px; } .vgs-k-s { font-size: 11.5px; }
+}
+</style>
+
 </head>
 <body>
 <div id="fundo-menu" hidden></div>
@@ -4921,7 +5003,7 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.25.1481c8e0b';
+const APP_VERSAO = '5.26.2';
 const APP_NOTAS = 'Versão 5.22.4 — Mapa do Vigia Mais: correção do zoom e painel em abas.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
@@ -21628,6 +21710,105 @@ rfPainel = function () {
     return h;
 };
 
+/* =====================================================================
+   EducaSEG+ 5.26.1 — Vigia Mais · "Recorte e situação" (visual refinado)
+   Cartão escuro no padrão do Vigia (preto e amarelo): disponibilidade, uma única barra de
+   situação com a marca da meta, NOC e território. Abaixo, 8 indicadores limpos e uniformes.
+   ===================================================================== */
+const _rVigiaV72 = rVigia;
+rVigia = function () {
+    _rVigiaV72.apply(this, arguments);
+    try { vgsMontar(); } catch (e) { console.error('vigia situação', e); }
+};
+function vgsMontar() {
+    const C = $('cont-vigia'); if (!C || !VG.d) return;
+    const velho = C.querySelector('.vg-status:not(.vg-sit)'); if (!velho) return;
+    const K = vgCalc(), T = (() => { try { return vgCalc({}); } catch (e) { return K; } })();
+    const b = vgBanda(K.pFora), quando = K.d.atualizado ? new Date(K.d.atualizado) : null;
+    const noAr = K.st[0] + K.st[1], pNo = vgPctN(noAr, K.total);
+    const comCam = K.escolas.filter(e => e.nCam).length;
+    const lprOn = K.lprSt ? K.lprSt[0] : 0, nLpr = (K.lpr || []).length;
+    const dresOp = [...new Set(T.escolas.map(e => e.dre))].sort();
+    const munsOp = [...new Set(T.escolas.filter(e => !VG.fDre || e.dre === VG.fDre).map(e => e.mun))].sort((a, b) => a.localeCompare(b, 'pt'));
+    let ped = null; try { if (typeof VGP !== 'undefined' && VGP.carregado) { const L = vgpTerr(); ped = { n: L.filter(p => VGP_ABERTOS.includes(p.status) || VGP_ESPERA.includes(p.status)).length, urg: L.filter(p => VGP_ABERTOS.includes(p.status) && p.prioridade !== 'Normal').length }; } } catch (e) { }
+    const meta = 5, okMeta = K.pFora <= meta;
+    // medidor
+    const R = 58, CIRC = 2 * Math.PI * R, fr = Math.max(0, Math.min(1, pNo / 100));
+    const gauge = `<svg viewBox="0 0 140 140" class="vgs-ring" aria-hidden="true"><circle cx="70" cy="70" r="${R}" class="tr"/><circle cx="70" cy="70" r="${R}" class="vl" style="stroke-dasharray:${(CIRC * fr).toFixed(1)} ${CIRC.toFixed(1)}"/>
+        <circle cx="70" cy="70" r="${R}" class="mt" style="stroke-dasharray:2 ${CIRC.toFixed(1)};stroke-dashoffset:${(-CIRC * (1 - meta / 100)).toFixed(1)}"/></svg>
+        <div class="vgs-ring-tx"><b>${vgF1(pNo).replace('%', '')}<small>%</small></b><span>no ar</span></div>`;
+    // barra única de situação + marca da meta (95% no ar)
+    const segs = [0, 1, 2, 3, 4].map(k => [k, K.st[k]]).filter(x => x[1]);
+    const barra = segs.map(([k, n]) => `<i style="width:${vgPctN(n, K.total)}%;background:${VG_ST[k].c}" title="${VG_ST[k].t}: ${fmtN(n)} (${vgF1(vgPctN(n, K.total))})"></i>`).join('');
+    const leg = segs.map(([k, n]) => `<button type="button" class="vgs-leg" style="--c:${VG_ST[k].c}" onclick="${k >= 2 ? "rlAbaVg('fora')" : "rlAbaVg('escolas')"}"><i></i><span>${VG_ST[k].t.replace('temporariamente', 'temporária').replace('definitivamente', 'definitiva')}</span><b>${fmtN(n)}</b></button>`).join('');
+    const kpi = (c, i, t, v, s, pill, on) => `<div class="vgs-k${on ? ' clic' : ''}" style="--c:${c}"${on ? ` onclick="${on}" role="button" tabindex="0"` : ''}>
+        <div class="vgs-k-top"><span class="vgs-k-ic">${ic(i)}</span>${pill ? `<span class="vgs-k-pill">${pill}</span>` : ''}</div>
+        <div class="vgs-k-v">${v}</div><div class="vgs-k-t">${t}</div><div class="vgs-k-s">${s}</div></div>`;
+    const el = document.createElement('div');
+    el.className = 'vg-status vg-sit';
+    el.innerHTML = `<div class="vgs-hero" style="--b:${b[2]}">
+        <div class="vgs-g">${gauge}</div>
+        <div class="vgs-meio">
+            <div class="vgs-over">Disponibilidade das câmeras</div>
+            <h3><b>${fmtN(noAr)}</b> de ${fmtN(K.total)} câmeras com imagem</h3>
+            <div class="vgs-chips"><span class="vgs-band">${ic('shield')}${b[1]}</span><span class="vgs-chip">${vgF1(K.pFora)} fora do ar</span><span class="vgs-chip ${okMeta ? 'ok' : ''}">${okMeta ? 'dentro da meta' : 'meta: até ' + meta + '% fora'}</span></div>
+            <div class="vgs-bar-w"><div class="vgs-bar" role="img" aria-label="Situação das câmeras">${barra}</div><span class="vgs-meta" style="left:${100 - meta}%" title="Meta: ${100 - meta}% no ar"><em>meta</em></span></div>
+            <div class="vgs-legs">${leg}</div>
+        </div>
+        <div class="vgs-lado">
+            <div class="vgs-noc"><span class="vgs-pulso"></span><div><b>NOC · ${quando ? fmtDH(quando) : 'sem data'}</b><small>${quando ? vgHa(quando) + ' · ' : ''}importado em ${fmtD(new Date(K.d.importadoEm || Date.now()))}</small></div></div>
+            <label class="vgs-sel">${ic('map')}<select id="vg-fdre" aria-label="DRE"><option value="">Todas as DREs</option>${dresOp.map(d => `<option value="${esc(d)}" ${VG.fDre === d ? 'selected' : ''}>${esc(nomeDreVg(d))}</option>`).join('')}</select></label>
+            <label class="vgs-sel">${ic('pin')}<select id="vg-fmun" aria-label="Município"><option value="">Todos os municípios</option>${munsOp.map(m => `<option value="${esc(m)}" ${VG.fMun === m ? 'selected' : ''}>${esc(tituloPt(m.toLowerCase()))}</option>`).join('')}</select></label>
+            <div class="vgs-terr-n"><b>${esc(K.nome)}</b><span>${fmtN(K.escolas.length)} unidades · ${fmtN(K.total)} câmeras</span>${VG.fDre || VG.fMun ? `<button class="vgs-limpar" onclick="VG.fDre='';VG.fMun='';rVigia()">${ic('x')}limpar</button>` : ''}</div>
+        </div>
+    </div>
+    <div class="vgs-kpis">
+        ${kpi('#334155', 'cctv', 'Câmeras', fmtN(K.total), `em ${fmtN(comCam)} escolas`, '')}
+        ${kpi('#16a34a', 'check', 'No ar', fmtN(noAr), `${fmtN(K.st[1])} com alerta`, vgF1(pNo), "rlAbaVg('escolas')")}
+        ${kpi('#dc2626', 'alerta', 'Fora do ar', fmtN(K.fora), `${fmtN(K.st[2])} offline · ${fmtN(K.st[3] + K.st[4])} inativas`, vgF1(K.pFora), "rlAbaVg('fora')")}
+        ${kpi('#dc2626', 'escola', 'Escolas sem imagem', fmtN(K.off100.length), 'nenhuma câmera no ar', vgF1(vgPctN(K.off100.length, comCam)), "VG.filtro='100';rlAbaVg('escolas')")}
+        ${kpi('#be123c', 'target', 'Câmeras × Livro', fmtN(K.prio.length), 'câmera fora e ocorrências em 90 dias', '', "rlAbaVg('livro')")}
+        ${kpi('#0891b2', 'shield', 'Integradas', fmtN(K.integ), `de ${fmtN(K.escolas.length)} unidades`, vgF1(vgPctN(K.integ, K.escolas.length)), "VG.filtro='naoint';rlAbaVg('escolas')")}
+        ${kpi('#7c3aed', 'eye', 'Leitura de placas', `${fmtN(lprOn)}<small> / ${fmtN(nLpr)}</small>`, 'câmeras LPR no ar', vgF1(vgPctN(lprOn, nLpr)), "rlAbaVg('lpr')")}
+        ${ped ? kpi('#ca8a04', 'inbox', 'Pedidos de câmeras', fmtN(ped.n), 'aguardando resposta ou entrega', ped.urg ? fmtN(ped.urg) + ' urgentes' : '', "rlAbaVg('solic')")
+            : kpi('#ca8a04', 'inbox', 'Pedidos de câmeras', fmtN(new Set((K.solic || []).map(s => s.cod)).size), 'escolas com solicitação', '', "rlAbaVg('solic')")}
+    </div>`;
+    velho.replaceWith(el);
+    C.querySelectorAll('.vg-terr, .vg-kpis').forEach(x => { if (!x.closest('#vg-pn')) x.remove(); });
+    el.querySelectorAll('.vgs-k.clic').forEach(k => k.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); k.click(); } });
+    $('vg-fdre').onchange = e => { VG.fDre = e.target.value; VG.fMun = ''; VG.dre = ''; VG.cdre = ''; VG.lim = 60; rVigia(); };
+    $('vg-fmun').onchange = e => { VG.fMun = e.target.value; VG.lim = 60; rVigia(); };
+}
+
+</script>
+<style>
+/* 5.26.2 Login · Governo de Mato Grosso acima da UNIDE */
+#login .lg-gov { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 4px 0 7px; }
+#login .lg-gov .lg-band { display: block; flex: 0 0 auto; line-height: 0; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 3px 10px rgba(0,0,0,.45); }
+#login .lg-gov .lg-band svg { display: block; width: 34px; height: auto; border-radius: 3px; }
+#login .lg-gov em { font-style: normal; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+#login .login-unide .lg-gov + b { display: block; }
+@media (max-width: 860px) { #login .lg-gov { justify-content: flex-start; margin: 0 0 5px; } #login .lg-gov .lg-band svg { width: 28px; } #login .lg-gov em { font-size: 11px; letter-spacing: .12em; } }
+</style>
+<script>
+/* EducaSEG+ 5.26.2 — bandeira de MT e "Governo de Mato Grosso" na página de entrada, acima da UNIDE */
+(function () {
+    function govLogin() {
+        try {
+            document.querySelectorAll('#login .login-unide').forEach(u => {
+                if (u.querySelector('.lg-gov')) return;
+                const alvo = [...u.querySelectorAll('div')].find(d => /Unidade de Intelig/i.test(d.textContent)) || u;
+                const band = typeof bandeiraMT === 'function' ? bandeiraMT(34, 'lg-band-svg') : '';
+                alvo.insertAdjacentHTML('afterbegin', `<div class="lg-gov"><span class="lg-band" role="img" aria-label="Bandeira do Estado de Mato Grosso">${band}</span><em>Governo de Mato Grosso</em></div>`);
+            });
+        } catch (e) { console.warn('login-gov', e); }
+    }
+    const _mlV74 = mostrarLogin;
+    mostrarLogin = function () { const r = _mlV74.apply(this, arguments); govLogin(); return r; };
+    govLogin();
+    const L = document.getElementById('login');
+    if (L) new MutationObserver(govLogin).observe(L, { childList: true, subtree: true });
+})();
 </script>
 </body>
 </html>
