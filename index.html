@@ -2,6 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://server.arcgisonline.com https://services.arcgisonline.com https://cdnjs.cloudflare.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self' blob: data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -5003,7 +5006,7 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.26.2';
+const APP_VERSAO = '5.27.0';
 const APP_NOTAS = 'Versão 5.22.4 — Mapa do Vigia Mais: correção do zoom e painel em abas.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
@@ -6499,7 +6502,7 @@ function rImportar() {
         <div class="pilha">
             <div class="card card-pad"><div class="solta" id="solta" tabindex="0" role="button" aria-label="Selecionar planilha">${ic('upload')}<h4>Arraste a planilha aqui ou clique para escolher</h4><p>Livro de Ocorrências do EducaSEG (.csv separado por ponto e vírgula, com cabeçalho #) ou planilha .xlsx</p></div>
                 <div class="aviso info" style="margin-top:12px">${ic('shield')}<div>A planilha é lida e analisada apenas neste navegador. Nada é enviado para servidores. Se você marcar a opção abaixo, uma cópia fica guardada neste navegador para a próxima visita.</div></div>
-                <div class="chk-linha" style="margin-top:12px"><label><input type="checkbox" id="imp-guardar" ${ls.get('esp_guardar') === '1' ? 'checked' : ''}> Manter os dados neste navegador</label><label><input type="checkbox" id="imp-mesclar"> Mesclar com os dados atuais (pelo nº da ocorrência)</label></div>
+                <div class="chk-linha" style="margin-top:12px"><label><input type="checkbox" id="imp-guardar" ${ls.get('esp_guardar') === '1' ? 'checked' : ''}> Manter os dados neste navegador <small style="color:#b45309">(sem cifra: só em computador de uso pessoal)</small></label><label><input type="checkbox" id="imp-mesclar"> Mesclar com os dados atuais (pelo nº da ocorrência)</label></div>
             </div>
             <div id="imp-res">${ULT_IMPORT ? resImport(ULT_IMPORT) : ''}</div>
         </div>
@@ -13167,7 +13170,7 @@ rImportar = function () {
     <div class="card card-pad im-solta-card">
         <div class="solta im-solta" id="solta" tabindex="0" role="button" aria-label="Selecionar planilhas">${ic('upload')}<h4>Arraste as planilhas aqui ou clique para escolher</h4><p>Pode escolher <b>vários arquivos de uma vez</b> (por exemplo, um por mês). Aceita .csv, .txt, .xlsx, .xls e .ods, com qualquer quantidade de linhas.</p>
             <div class="im-formatos">${['CSV (;  ,  tab)', 'Excel .xlsx/.xls', 'LibreOffice .ods', 'UTF-8, ANSI e UTF-16'].map(t => `<span>${t}</span>`).join('')}</div></div>
-        <div class="chk-linha" style="margin-top:12px"><label><input type="checkbox" id="imp-guardar" ${ls.get('esp_guardar') === '1' ? 'checked' : ''}> Manter os dados neste navegador</label><label><input type="checkbox" id="imp-mesclar"> Somar aos dados atuais (mesmo Nº é atualizado)</label></div>
+        <div class="chk-linha" style="margin-top:12px"><label><input type="checkbox" id="imp-guardar" ${ls.get('esp_guardar') === '1' ? 'checked' : ''}> Manter os dados neste navegador <small style="color:#b45309">(sem cifra: só em computador de uso pessoal)</small></label><label><input type="checkbox" id="imp-mesclar"> Somar aos dados atuais (mesmo Nº é atualizado)</label></div>
         <div class="aviso info" style="margin-top:12px">${ic('shield')}<div>A leitura e a conferência são feitas neste aparelho. Só vai para a planilha do Google o que você mandar gravar.</div></div></div>
     ${imResultadoHTML(R)}
     <div class="grade g2 im-info" style="align-items:start">
@@ -21808,6 +21811,181 @@ function vgsMontar() {
     govLogin();
     const L = document.getElementById('login');
     if (L) new MutationObserver(govLogin).observe(L, { childList: true, subtree: true });
+})();
+</script>
+<style>
+/* 5.27 Segurança: marca d'água rastreável, proteção de tela e impressão */
+#seg-marca { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; background-repeat: repeat; background-size: 420px 220px; opacity: .045; mix-blend-mode: multiply; }
+html[data-theme="dark"] #seg-marca { mix-blend-mode: screen; opacity: .06; }
+html.seg-oculto body > main, html.seg-oculto #lateral, html.seg-oculto #gaveta, html.seg-oculto #modal { filter: blur(16px) saturate(.4); }
+#seg-aviso { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 2147483001; background: #0b1424; color: #fff; border-radius: 12px; padding: 10px 14px; font: 600 13px/1.4 Inter, system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.35); display: flex; gap: 10px; align-items: center; }
+#seg-aviso button { border: 0; background: #f5c400; color: #111; font: inherit; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+@media print {
+  #seg-marca { opacity: .12 !important; mix-blend-mode: normal !important; }
+  body::after { content: attr(data-seg-rodape); position: fixed; left: 0; right: 0; bottom: 0; font: 9px/1.3 Inter, system-ui, sans-serif; color: #444; text-align: center; padding: 4px; background: #fff; }
+}
+</style>
+<script>
+/* =====================================================================
+   EducaSEG+ 5.27 — Segurança e anti-vazamento (frente)
+   · Sessão presa ao aparelho (identificador aleatório enviado em cada chamada)
+   · Endereço da API só do Google Apps Script (evita servidor falso)
+   · Cópia local da base CIFRADA (AES-GCM) com chave que só o servidor entrega; apagada ao sair
+   · Bloqueio por inatividade, desfoque da tela em segundo plano
+   · Marca d'água com o ID do emissor na tela e na impressão; aviso de origem ao copiar trechos
+   · Links externos sem vazamento de endereço; proteção contra embutir o sistema em outro site
+   ===================================================================== */
+(function () {
+    'use strict';
+    const SEGC = { ck: null, chave: null, ultimaAcao: Date.now(), IDLE_PIN_MIN: 15, IDLE_SEM_PIN_MIN: 30 };
+    window.SEGC = SEGC;
+
+    /* ---------- proteção contra clickjacking (no site publicado) ---------- */
+    try {
+        if (window.top !== window.self && /\.github\.io$|educaseg/i.test(location.hostname) && !/claude|anthropic/i.test(document.referrer)) {
+            document.documentElement.innerHTML = '<body style="font-family:system-ui;padding:40px;background:#0b1424;color:#fff"><h2>Acesso bloqueado</h2><p>Por segurança, o EducaSEG+ não pode ser aberto dentro de outro site. <a style="color:#f5c400" href="' + location.href.replace(/"/g, '') + '" target="_top">Abrir o sistema</a></p></body>';
+            try { window.top.location = window.self.location.href; } catch (e) { }
+            return;
+        }
+    } catch (e) { }
+
+    /* ---------- identificador do aparelho ---------- */
+    function novoCli() { const b = new Uint8Array(16); crypto.getRandomValues(b); return [...b].map(x => x.toString(16).padStart(2, '0')).join(''); }
+    let CLI = ls.get('esp_cli'); if (!/^[a-f0-9]{32}$/.test(CLI || '')) { CLI = novoCli(); ls.set('esp_cli', CLI); }
+    const nomeAparelho = () => { try { return typeof pinNomeAparelho === 'function' ? pinNomeAparelho() : navigator.userAgent.slice(0, 60); } catch (e) { return 'navegador'; } };
+    const API_OK = u => /^https:\/\/script\.google\.com\/(a\/[^/]+\/)?macros\/s\/[A-Za-z0-9_-]{20,}\/(exec|dev)$/.test(String(u || '').trim());
+
+    /* ---------- chamadas à API ---------- */
+    const _apiS = api;
+    api = async function (acao, dados) {
+        if (API.url && !API_OK(API.url)) throw new Error('O endereço da API não é um endereço do Google Apps Script. Por segurança, o sistema só conversa com script.google.com.');
+        const extra = { cli: CLI }; if (acao === 'login' || acao === 'loginPin') extra.disp = nomeAparelho();
+        const j = await _apiS(acao, Object.assign({}, dados || {}, extra));
+        if (j && j.ck && (acao === 'login' || acao === 'loginPin' || acao === 'eu')) await usarChave(j.ck);
+        return j;
+    };
+
+    /* ---------- cofre local: cópia offline cifrada ---------- */
+    async function usarChave(ck) {
+        if (SEGC.ck === ck && SEGC.chave) return;
+        try {
+            const bruta = Uint8Array.from(atob(ck), c => c.charCodeAt(0));
+            SEGC.chave = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', bruta), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+            SEGC.ck = ck;
+        } catch (e) { SEGC.chave = null; SEGC.ck = null; }
+    }
+    async function cifrar(v, ad) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(ad) }, SEGC.chave, new TextEncoder().encode(JSON.stringify(v)));
+        return { enc: 2, iv: [...iv], ct, quando: Date.now() };
+    }
+    async function decifrar(o, ad) {
+        const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(o.iv), additionalData: new TextEncoder().encode(ad) }, SEGC.chave, o.ct);
+        return JSON.parse(new TextDecoder().decode(pt));
+    }
+    const lerIdb = (db, k) => new Promise(ok => { try { const q = db.transaction('dados').objectStore('dados').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); } catch (e) { ok(null); } });
+    const apagarIdb = (db, k) => new Promise(ok => { try { const t = db.transaction('dados', 'readwrite'); t.objectStore('dados').delete(k); t.oncomplete = () => ok(); t.onerror = () => ok(); } catch (e) { ok(); } });
+    cacheSrv = async function (op, v) {
+        const chaveC = 'srv:' + (USUARIO && USUARIO.email || '') + ':' + API.url;
+        let db; try { db = await idb(); } catch (e) { return null; }
+        if (op === 'ler') {
+            const o = await lerIdb(db, chaveC);
+            if (!o) return null;
+            if (!o.enc || !SEGC.chave) { if (!o.enc) await apagarIdb(db, chaveC); return null; }   // cópia antiga sem cifra é descartada
+            try { return await decifrar(o, chaveC); } catch (e) { await apagarIdb(db, chaveC); return null; }   // chave mudou (acesso revisto): descarta
+        }
+        if (!SEGC.chave) return null;   // sem chave do servidor, nada é gravado no aparelho
+        try { const o = await cifrar(v, chaveC); db.transaction('dados', 'readwrite').objectStore('dados').put(o, chaveC); } catch (e) { }
+        return null;
+    };
+    async function apagarCopias() {
+        try {
+            const db = await idb();
+            const ks = await new Promise(ok => { try { const q = db.transaction('dados').objectStore('dados').getAllKeys(); q.onsuccess = () => ok(q.result || []); q.onerror = () => ok([]); } catch (e) { ok([]); } });
+            for (const k of ks) if (/^srv:/.test(String(k))) await apagarIdb(db, k);
+        } catch (e) { }
+        SEGC.chave = null; SEGC.ck = null;
+    }
+    window.segApagarCopias = apagarCopias;
+    const _sairS = sair;
+    sair = async function () { try { await apagarCopias(); } catch (e) { } ss.set('esp_sessao', null); return _sairS.apply(this, arguments); };
+    if (typeof pinEsquecerLocal === 'function') { const _pel = pinEsquecerLocal; pinEsquecerLocal = function () { apagarCopias(); return _pel.apply(this, arguments); }; }
+    // limpa cópias antigas sem cifra que tenham ficado de versões anteriores
+    setTimeout(async () => { try { const db = await idb(); const ks = await new Promise(ok => { const q = db.transaction('dados').objectStore('dados').getAllKeys(); q.onsuccess = () => ok(q.result || []); q.onerror = () => ok([]); }); for (const k of ks) { if (!/^srv:/.test(String(k))) continue; const o = await lerIdb(db, k); if (o && !o.enc) await apagarIdb(db, k); } } catch (e) { } }, 4000);
+
+    /* ---------- inatividade ---------- */
+    ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, () => { SEGC.ultimaAcao = Date.now(); }, { passive: true, capture: true }));
+    setInterval(() => {
+        try {
+            if (!conectado() || !USUARIO) return;
+            const L = $('login'); if (L && !L.hidden) return;
+            const temPin = typeof pinAtivo === 'function' && pinAtivo();
+            const lim = (temPin ? SEGC.IDLE_PIN_MIN : SEGC.IDLE_SEM_PIN_MIN) * 60000, parado = Date.now() - SEGC.ultimaAcao;
+            if (parado >= lim) {
+                SEGC.ultimaAcao = Date.now();
+                if (temPin && typeof pinTela === 'function') { pinTela('travar'); return; }
+                ss.set('esp_msg_login', 'Por segurança, a sessão foi encerrada após ' + SEGC.IDLE_SEM_PIN_MIN + ' minutos sem uso. Entre novamente.');
+                sair();
+            } else if (!temPin && lim - parado < 60000 && !$('seg-aviso')) {
+                document.body.insertAdjacentHTML('beforeend', '<div id="seg-aviso" role="alert">A sessão será encerrada em 1 minuto por inatividade.<button type="button">Continuar</button></div>');
+                const a = $('seg-aviso'); a.querySelector('button').onclick = () => { SEGC.ultimaAcao = Date.now(); a.remove(); };
+                setTimeout(() => { const x = $('seg-aviso'); if (x) x.remove(); }, 60000);
+            }
+        } catch (e) { }
+    }, 15000);
+    const _mlS = mostrarLogin;
+    mostrarLogin = function (msg) { const m = ss.get('esp_msg_login'); if (m) { ss.set('esp_msg_login', null); msg = msg || m; } return _mlS.call(this, msg); };
+    setTimeout(() => { try { const L = $('login'); if (ss.get('esp_msg_login') && L && !L.hidden && !conectado()) mostrarLogin(); } catch (e) { } }, 300);
+
+    /* ---------- marca d'água rastreável ---------- */
+    function marca() {
+        const on = conectado() && USUARIO;
+        let el = $('seg-marca');
+        if (!on) { if (el) el.remove(); document.body.removeAttribute('data-seg-rodape'); return; }
+        const id = typeof idEmissor === 'function' ? idEmissor() : 'ID';
+        const quando = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const txt = ('EducaSEG+ · ' + id + ' · ' + quando + ' · uso restrito').replace(/[<>&"]/g, '');
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220"><text x="20" y="130" transform="rotate(-18 210 110)" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="' + (document.documentElement.getAttribute('data-theme') === 'dark' ? '#fff' : '#000') + '">' + txt + '</text></svg>';
+        if (!el) { el = document.createElement('div'); el.id = 'seg-marca'; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
+        el.style.backgroundImage = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+        document.body.setAttribute('data-seg-rodape', 'Impresso do EducaSEG+ por ' + id + ' em ' + quando + ' · informação restrita (LGPD/ECA): não compartilhe.');
+    }
+    window.segMarca = marca;
+    const _aeS = aposEntrar;
+    aposEntrar = function () { const r = _aeS.apply(this, arguments); try { marca(); } catch (e) { } return r; };
+    setInterval(() => { try { marca(); } catch (e) { } }, 60000);
+    addEventListener('beforeprint', () => { try { marca(); } catch (e) { } });
+
+    /* ---------- tela em segundo plano ---------- */
+    document.addEventListener('visibilitychange', () => {
+        try { document.documentElement.classList.toggle('seg-oculto', document.hidden && conectado()); } catch (e) { }
+    });
+    addEventListener('pageshow', () => document.documentElement.classList.remove('seg-oculto'));
+
+    /* ---------- origem ao copiar trechos ---------- */
+    document.addEventListener('copy', e => {
+        try {
+            if (!conectado()) return;
+            const alvo = e.target && e.target.closest && e.target.closest('input, textarea, [contenteditable="true"]'); if (alvo) return;
+            const t = String(getSelection() || ''); if (t.length < 80) return;
+            const id = typeof idEmissor === 'function' ? idEmissor() : '';
+            e.clipboardData.setData('text/plain', t + '\n\n— Copiado do EducaSEG+ por ' + id + ' em ' + new Date().toLocaleString('pt-BR') + '. Informação restrita: não repasse.');
+            e.preventDefault();
+        } catch (x) { }
+    });
+
+    /* ---------- links externos ---------- */
+    document.addEventListener('click', e => {
+        const a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return;
+        if (/^\s*javascript:/i.test(a.getAttribute('href') || '')) { e.preventDefault(); return; }
+        if (a.target === '_blank' || /^https?:/i.test(a.href) && a.host !== location.host) { a.rel = 'noopener noreferrer'; }
+    }, true);
+
+    /* ---------- aviso no console (golpe de colar código) ---------- */
+    try { console.log('%cPARE!', 'color:#dc2626;font:800 40px system-ui'); console.log('%cEste é um recurso do navegador para desenvolvedores. Se alguém pediu para você colar algo aqui, é golpe: pode dar acesso a dados sigilosos de estudantes. Feche esta janela.', 'font:600 14px system-ui'); } catch (e) { }
+
+    /* ---------- registro de violações da política de conteúdo ---------- */
+    document.addEventListener('securitypolicyviolation', e => { try { console.warn('CSP bloqueou:', e.violatedDirective, e.blockedURI); } catch (x) { } });
 })();
 </script>
 </body>
