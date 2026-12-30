@@ -5006,7 +5006,7 @@ const ESCOLAS_REF=[["EE 19 DE MAIO","DRE ALTA FLORESTA","ALTA FLORESTA",-9.8765,
 const DRES_REF=[["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","CUIABA",-15.5986,-56.1051],["DRE METROPOLITANA","RUBENS CARLOS CORREA","rubens.correa@edu.mt.gov.br","(65) 9 8121-8518","VARZEA GRANDE",-15.6564,-56.1302],["DRE BARRA DO GARÇAS","MATHEUS SOARES LIMA","matheus.lima@edu.mt.gov.br","(66) 9 9930-6969","BARRA DO GARCAS",-15.8875,-52.2702],["DRE ALTA FLORESTA","ROGÉRIO DA ROCHA DE SOUZA","rogerio.r.souza@edu.mt.gov.br","(66) 9 9231-5055","ALTA FLORESTA",-9.8791,-56.0765],["DRE CÁCERES","REGIANE CRISTINA PEREIRA","regiane-cristina.pereira@edu.mt.gov.br","(65) 9 9930-7934","CACERES",-16.0839,-57.6846],["DRE CONFRESA","PAULO HENRIQUE DE SOUZA SANTOS","paulo-henrique.souza@edu.mt.gov.br","(66) 9 9681-1292","CONFRESA",-10.6424,-51.5619],["DRE DIAMANTINO","TIAGO ALINOR HOISSA CESCA BENFICA","tiago.benfica@edu.mt.gov.br","(66) 9 8407-6613","DIAMANTINO",-14.4113,-56.445],["DRE SINOP","ITAMAR BAZAN DE ALMEIDA","itamar.almeida@edu.mt.gov.br","(66) 9 9609-3013","SINOP",-11.8603,-55.4998],["DRE PONTES E LACERDA","aguardando atribuição","aguardando atribuição","aguardando","PONTES E LACERDA",-15.2403,-59.3332],["DRE JUÍNA","VIVIANE ASSUNÇÃO DA SILVA","viviane.assuncao@edu.mt.gov.br","(65) 9 9802-2818","JUINA",-11.4169,-58.7529],["DRE RONDONÓPOLIS","WARLES RODRIGUES DE OLIVEIRA","warles.oliveira@edu.mt.gov.br","(65) 9 9809-6947","RONDONOPOLIS",-16.4311,-54.6161],["DRE MATUPÁ","EVERTON EDUARDO NETO DA SILVA","everton.silva@edu.mt.gov.br","(66) 9 9985-9569","MATUPA",-10.1793,-54.9311],["DRE PRIMAVERA DO LESTE","DONIZETE APARECIDO LEMOS DOS SANTOS","donizete.lemos@edu.mt.gov.br","(66) 9 9661-6235","PRIMAVERA DO LESTE",-15.5637,-54.3026],["DRE TANGARÁ DA SERRA","DEIZIMARY STELLA DE ARAÚJO","deizimary.araujo@edu.mt.gov.br","(65) 9 9697-7002","TANGARA DA SERRA",-14.6183,-57.4827]];
 </script>
 <script>
-const APP_VERSAO = '5.27.0';
+const APP_VERSAO = '5.27.2';
 const APP_NOTAS = 'Versão 5.22.4 — Mapa do Vigia Mais: correção do zoom e painel em abas.';
 /* =====================================================================
    EducaSEG+ — núcleo de dados e análise (sem DOM)
@@ -21986,6 +21986,197 @@ html.seg-oculto body > main, html.seg-oculto #lateral, html.seg-oculto #gaveta, 
 
     /* ---------- registro de violações da política de conteúdo ---------- */
     document.addEventListener('securitypolicyviolation', e => { try { console.warn('CSP bloqueou:', e.violatedDirective, e.blockedURI); } catch (x) { } });
+})();
+</script>
+<style>
+/* 5.27.1 Administração › Segurança */
+.sg { display: grid; gap: 14px; padding: 16px; grid-template-columns: minmax(0, 1fr); }
+.sg > * { min-width: 0; }
+.sg-hero { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 20px 24px; border-radius: 18px; color: #f8fafc; background: radial-gradient(520px 240px at 0% 0%, rgba(56,189,248,.14), transparent 70%), linear-gradient(135deg, #0b1424, #070b14); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.sg-g { position: relative; width: 132px; height: 132px; }
+.sg-g svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.sg-g circle { fill: none; stroke-width: 11; }
+.sg-g .tr { stroke: rgba(255,255,255,.1); }
+.sg-g .vl { stroke-linecap: round; transition: stroke-dasharray .9s cubic-bezier(.2,.8,.2,1); }
+.sg-g-tx { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.sg-g-tx b { font-size: 34px; font-weight: 800; line-height: 1; }
+.sg-g-tx span { font-size: 10.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+.sg-over { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #7dd3fc; }
+.sg-hero h3 { margin: 4px 0 8px; font-size: 22px; font-weight: 800; color: #fff; }
+.sg-hero p { margin: 0; color: #cbd5e1; font-size: 13px; max-width: 70ch; }
+.sg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sg-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.07); color: #e2e8f0; border: 1px solid rgba(255,255,255,.1); }
+.sg-chip.r { background: rgba(220,38,38,.2); border-color: rgba(248,113,113,.4); color: #fecaca; }
+.sg-chip.a { background: rgba(217,119,6,.2); border-color: rgba(251,191,36,.4); color: #fde68a; }
+.sg-chip.v { color: #86efac; border-color: rgba(134,239,172,.35); }
+.sg-ac { display: grid; gap: 8px; }
+.sg-ac .btn { justify-content: center; white-space: nowrap; }
+.sg-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.sg-k { --c: #334155; background: var(--card); border: 1px solid var(--borda); border-radius: 14px; padding: 12px 14px; }
+.sg-k .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); margin-bottom: 8px; }
+.sg-k .ic svg { width: 16px; height: 16px; }
+.sg-k b { display: block; font-size: 24px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sg-k span { display: block; font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+.sg-k small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.sg-g2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.sg-sec { background: var(--card); border: 1px solid var(--borda); border-radius: 16px; padding: 14px 16px; min-width: 0; }
+.sg-cab { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.sg-cab .ic { flex: 0 0 36px; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #0b1f3a; color: #fff; }
+.sg-cab .ic svg { width: 17px; height: 17px; }
+.sg-cab h4 { margin: 0; font-size: 15px; } .sg-cab p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.sg-cab .dir { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.sg-lista { display: grid; gap: 6px; }
+.sg-it { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-items: start; padding: 9px 10px; border-radius: 10px; background: var(--suave); border: 1px solid var(--borda); }
+.sg-st { font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 8px; white-space: nowrap; margin-top: 1px; }
+.sg-st.ok { background: #dcfce7; color: #166534; } .sg-st.alerta { background: #fef3c7; color: #92400e; } .sg-st.erro { background: #fee2e2; color: #991b1b; }
+.sg-it b { font-size: 13px; } .sg-it small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.sg-it em { display: block; font-style: normal; font-size: 11.5px; color: var(--prim); margin-top: 2px; }
+.sg-cfg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+.sg-cfg div { border: 1px solid var(--borda); border-radius: 10px; padding: 8px 10px; background: var(--suave); }
+.sg-cfg b { display: block; font-size: 13px; } .sg-cfg small { color: var(--muted); font-size: 11.5px; }
+.sg-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--borda); font-size: 12.5px; }
+.sg-form .campo { width: 90px; height: 34px; }
+.sg-tab { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.sg-tab th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--borda); }
+.sg-tab td { padding: 7px 8px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+.sg-tab td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.sg-tab .det { color: var(--muted); max-width: 46ch; overflow-wrap: anywhere; }
+.sg-rol { max-height: 420px; overflow: auto; border-radius: 10px; border: 1px solid var(--borda); }
+.sg-filt { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+.sg-filt button { border: 1px solid var(--borda); background: var(--suave); border-radius: 999px; padding: 4px 11px; font: inherit; font-size: 12px; cursor: pointer; color: var(--texto); }
+.sg-filt button.on { background: #0b1f3a; color: #fff; border-color: #0b1f3a; }
+.sg-filt .campo { flex: 1; min-width: 180px; height: 32px; }
+.sg-contas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 8px; }
+.sg-conta { border: 1px solid var(--borda); border-radius: 10px; padding: 9px 11px; background: var(--suave); }
+.sg-conta b { font-size: 13px; display: flex; justify-content: space-between; gap: 6px; } .sg-conta b i { font-style: normal; font-variant-numeric: tabular-nums; }
+.sg-conta small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 3px; overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .sg-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sg-g2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .sg-tab thead { display: none; } .sg-tab tr { display: block; padding: 8px 10px; border-bottom: 1px solid var(--borda); } .sg-tab td { display: block; border: 0; padding: 1px 0; text-align: left !important; white-space: normal !important; } .sg-tab td.num::before { content: attr(data-r) ' '; color: var(--muted); } .sg-rol { max-height: none; } .sg { padding: 10px; } .sg-hero { grid-template-columns: 96px minmax(0, 1fr); padding: 16px; gap: 14px; } .sg-g { width: 96px; height: 96px; } .sg-g-tx b { font-size: 24px; } .sg-hero h3 { font-size: 17px; } .sg-ac { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; } .sg-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sg-tab .det { max-width: none; } }
+</style>
+<script>
+/* EducaSEG+ 5.27.1 — Administração › Segurança: nota, proteções, integridade, eventos, extrações e sessões */
+(function () {
+    const SG = { d: null, filtro: '', q: '' };
+    window.SG = SG;
+    /* permissão própria, marcável por perfil em Usuários e acessos › Perfis */
+    try {
+        if (!ACOES_CAT.some(a => a.k === 'painelSeguranca')) {
+            ACOES_CAT.push({ k: 'painelSeguranca', g: 'Administração', t: 'Painel de segurança', d: 'Vê a nota de segurança, eventos suspeitos, extrações de dados, sessões abertas e a integridade da base, e pode encerrar sessões.', r: 3, ico: 'shield' });
+            ACAO.painelSeguranca = ACOES_CAT[ACOES_CAT.length - 1];
+        }
+    } catch (e) { }
+    const podeSeg = () => { try { const pa = permAtual(); return !!USUARIO && (USUARIO.perfil === 'LOCAL' && !SIM || perm('painelSeguranca') || !!(pa && pa.perfil === 'ADMIN')); } catch (e) { return false; } };
+    window.podeSeg = podeSeg;
+    const _abasS = admAbas;
+    admAbas = function () {
+        const L = _abasS.apply(this, arguments);
+        const pode = podeSeg();
+        if (pode && !L.some(x => x[0] === 'seguranca')) L.splice(0, 0, ['seguranca', 'Segurança', 'shield']);
+        return L;
+    };
+    const _corpoS = admCorpo;
+    admCorpo = function () { const el = $('ua-corpo'); if (el && ADM.aba === 'seguranca') return sgTela(el); return _corpoS.apply(this, arguments); };
+    window.abrirSeguranca = () => { ADM.aba = 'seguranca'; irPara('usuarios'); };
+
+    function demo() {
+        const h = n => new Date(Date.now() - n * 3600e3), f = d => d.toLocaleString('pt-BR').replace(',', '');
+        return { ok: true, demo: true, geradoEm: new Date().toISOString(), nota: 82, contagens: { suspeito24: 1, suspeito7: 3, negado24: 2, falha24: 6, loginOk24: 48, loginFalha24: 6 },
+            eventos: [[0.4, 'dre.cuiaba@edu.mt.gov.br', 'exportar', 'Cota excedida: mais de 10 em 60 min', 'SUSPEITO'], [2, 'teste@gmail.com', 'login', 'Usuário inexistente ou inativo', 'FALHA'], [3, 'escola.x@edu.mt.gov.br', 'excluir', 'Sem permissão (excluir)', 'NEGADO'], [5, 'leitor@edu.mt.gov.br', 'login', 'Senha incorreta (2)', 'FALHA'], [30, 'dre.sinop@edu.mt.gov.br', 'sessao', 'Token usado fora do aparelho em que a sessão foi aberta: sessão encerrada', 'SUSPEITO']].map(x => ({ em: f(h(x[0])), usuario: x[1], acao: x[2], alvo: '', detalhe: x[3], resultado: x[4] })),
+            falhasConta: [{ email: 'leitor@edu.mt.gov.br', n: 3 }, { email: 'teste@gmail.com', n: 2 }],
+            extracoes: [{ email: 'dre.cuiaba@edu.mt.gov.br', exportar: 10, sincronizarTudo: 2, registros: 4820 }, { email: 'inteligencia@edu.mt.gov.br', exportar: 2, sincronizarTudo: 3, registros: 9120 }],
+            sessoes: { total: 23, contas: 19, multiplas: [{ email: 'inteligencia@edu.mt.gov.br', n: 3 }], lista: [{ email: 'inteligencia@edu.mt.gov.br', nome: 'Inteligência', perfil: 'INTELIGENCIA', inicio: h(1).toISOString() }, { email: 'dre.cuiaba@edu.mt.gov.br', nome: 'DRE Cuiabá', perfil: 'DRE', inicio: h(3).toISOString() }] },
+            contas: { ativas: 64, admins: 3, provisoria: ['novo.usuario@edu.mt.gov.br'], vencidas: ['estagiario@edu.mt.gov.br'], bloqueadas: [{ email: 'leitor@edu.mt.gov.br', ate: h(-0.2).toISOString() }], paradas: ['antigo@edu.mt.gov.br', 'outro@edu.mt.gov.br'], nunca: ['convidado@edu.mt.gov.br'], semTermo: 2 },
+            pins: 14,
+            integridade: [{ item: 'Registros sumidos fora do sistema', st: 'ok', detalhe: 'Contagem confere com o último selo (8.214 → 8.231)' }, { item: 'Registros alterados direto na planilha', st: 'alerta', detalhe: '3 linha(s) sem "Atualizado Em": foram coladas ou editadas fora do sistema', acao: 'Edite pelo sistema para manter a trilha de auditoria' }, { item: 'Abas sensíveis protegidas', st: 'ok', detalhe: 'Usuários, Auditoria, Exclusões, Lixeira e Versões protegidas' }, { item: 'Trilha de auditoria', st: 'ok', detalhe: '31.402 registro(s)' }],
+            protecoes: [{ grupo: 'Segurança', item: 'Chaves secretas do servidor', st: 'ok', detalhe: 'Assinatura de sessão e pimenta das senhas criadas' }, { grupo: 'Segurança', item: 'Proteções da sessão', st: 'ok', detalhe: 'Vínculo ao aparelho, duração máxima de 24 h, cotas anti-vazamento e cache cifrado' }, { grupo: 'Segurança', item: 'Eventos suspeitos (24 h)', st: 'alerta', detalhe: '1 evento(s)', acao: 'Veja a lista de eventos abaixo' }, { grupo: 'Segurança', item: 'Implantação como App da Web', st: 'ok', detalhe: 'Publicada' }, { grupo: 'Estrutura', item: 'Cabeçalhos das abas', st: 'ok', detalhe: 'Todos os cabeçalhos conferem' }, { grupo: 'Rotinas', item: 'Último backup', st: 'ok', detalhe: 'há 2 dia(s)' }],
+            config: { sessaoHoras: 8, sessaoMax: 24, reqMinuto: 150, tentativas: 5, bloqueioMin: 15, pinDias: 30, alertaNovo: true, alertaEmails: 2, cotas: { listarCompleto: [12, 60], exportar: [10, 60], historico: [300, 60], registrarRelatorio: [40, 60] }, versao: '3.9.1 (exemplo)' } };
+    }
+    async function carregar() { if (!conectado()) return demo(); return api('seguranca', {}); }
+    async function sgTela(el) {
+        el.innerHTML = `<div class="card-pad"><div class="vazio">${ic('clock')}Verificando a segurança do sistema…</div></div>`;
+        try { SG.d = await carregar(); desenhar(); }
+        catch (e) { el.innerHTML = `<div class="card-pad"><div class="vazio">${ic('alerta')}${esc(/desconhecida/i.test(e.message) ? 'O servidor ainda não tem este painel. Publique o Codigo.gs 3.9.1 numa nova versão da implantação.' : e.message)}</div></div>`; }
+    }
+    window.sgTela = sgTela;
+    const ST = { ok: 'OK', alerta: 'Atenção', erro: 'Corrigir' };
+    const item = x => `<div class="sg-it"><span class="sg-st ${x.st}">${ST[x.st] || x.st}</span><div><b>${esc(x.item)}</b><small>${esc(x.detalhe || '')}</small>${x.acao ? `<em>${esc(x.acao)}</em>` : ''}</div></div>`;
+    function desenhar() {
+        const el = $('ua-corpo'); if (!el || ADM.aba !== 'seguranca' || !SG.d) return;
+        const D = SG.d, C = D.contagens, K = D.contas, cfg = D.config;
+        const nota = D.nota, cor = nota >= 85 ? '#22c55e' : nota >= 65 ? '#f59e0b' : '#ef4444', faixa = nota >= 85 ? 'Protegido' : nota >= 65 ? 'Atenção' : 'Em risco';
+        const R = 54, CIRC = 2 * Math.PI * R;
+        const ev = D.eventos.filter(e => (!SG.filtro || e.resultado === SG.filtro) && (!SG.q || chave(e.usuario + ' ' + e.acao + ' ' + e.detalhe).includes(chave(SG.q))));
+        const kpi = (c, i, v, t, s) => `<div class="sg-k" style="--c:${c}"><div class="ic">${ic(i)}</div><b>${v}</b><span>${t}</span><small>${s}</small></div>`;
+        const bad = r => r === 'SUSPEITO' ? 'erro' : r === 'NEGADO' ? 'alerta' : 'alerta';
+        el.innerHTML = `<div class="sg">
+        ${D.demo ? `<div class="aviso" style="margin:0">${ic('info')}<div><b>Modo local:</b> números de exemplo. Conectado ao servidor, este painel mostra a situação real.</div></div>` : ''}
+        <div class="sg-hero">
+            <div class="sg-g"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" class="tr"/><circle cx="70" cy="70" r="${R}" class="vl" style="stroke:${cor};stroke-dasharray:${(CIRC * nota / 100).toFixed(1)} ${CIRC.toFixed(1)}"/></svg><div class="sg-g-tx"><b>${nota}</b><span>de 100</span></div></div>
+            <div><div class="sg-over">Segurança e integridade</div><h3>${faixa}</h3>
+                <p>Nota calculada pelas proteções ativas, pela integridade dos dados e pelos eventos das últimas 24 horas. Atualizado em ${fmtDH(new Date(D.geradoEm))} · servidor ${esc(cfg.versao)}.</p>
+                <div class="sg-chips"><span class="sg-chip ${C.suspeito24 ? 'r' : 'v'}">${ic('alerta')}${fmtN(C.suspeito24)} suspeito(s) em 24 h</span><span class="sg-chip ${C.loginFalha24 > 10 ? 'a' : ''}">${fmtN(C.loginFalha24)} login(s) com falha</span><span class="sg-chip">${fmtN(D.sessoes.total)} sessão(ões) abertas</span><span class="sg-chip ${K.vencidas.length ? 'a' : ''}">${fmtN(K.vencidas.length)} conta(s) vencida(s) ativa(s)</span></div></div>
+            <div class="sg-ac"><button class="btn btn-p btn-sm" onclick="sgTela($('ua-corpo'))">${ic('repeat')}Verificar agora</button><button class="btn btn-s btn-sm" onclick="sgEncerrarTodas()">${ic('x')}Encerrar todas as sessões</button>${perm('auditoria') || !conectado() ? `<button class="btn btn-s btn-sm" onclick="ADM.aba='auditoria';rUsuarios()">${ic('eye')}Abrir auditoria</button>` : ''}</div>
+        </div>
+        <div class="sg-kpis">
+            ${kpi('#dc2626', 'alerta', fmtN(C.suspeito24), 'Eventos suspeitos', fmtN(C.suspeito7) + ' nos últimos 7 dias')}
+            ${kpi('#d97706', 'chave', fmtN(C.loginFalha24), 'Logins com falha', fmtN(C.loginOk24) + ' com sucesso em 24 h')}
+            ${kpi('#b45309', 'x', fmtN(C.negado24), 'Acessos negados', 'tentativas sem permissão em 24 h')}
+            ${kpi('#0f766e', 'activity', fmtN(D.sessoes.total), 'Sessões abertas', fmtN(D.sessoes.contas) + ' conta(s) conectada(s)')}
+            ${kpi('#be123c', 'users', fmtN(K.bloqueadas.length), 'Contas bloqueadas', 'por excesso de tentativas')}
+            ${kpi('#1d4ed8', 'shield', fmtN(D.pins), 'Aparelhos com PIN', 'acesso rápido cadastrado')}
+        </div>
+        <div class="sg-g2">
+            <section class="sg-sec"><div class="sg-cab"><span class="ic">${ic('shield')}</span><div><h4>Proteções ativas</h4><p>O que o servidor confere em cada acesso</p></div></div>
+                <div class="sg-lista">${D.protecoes.map(item).join('') || '<span class="mut peq">Sem verificações.</span>'}</div>
+                <div class="sg-cfg" style="margin-top:10px">
+                    <div><b>Sessão de ${cfg.sessaoHoras} h · máximo ${cfg.sessaoMax} h</b><small>renova com o uso e expira sozinha</small></div>
+                    <div><b>Presa ao aparelho</b><small>token copiado para outro aparelho é recusado</small></div>
+                    <div><b>${cfg.tentativas} tentativas · bloqueio de ${cfg.bloqueioMin} min</b><small>por conta, com freio contra ataques em massa</small></div>
+                    <div><b>Cópia local cifrada</b><small>AES-GCM, chave entregue só pelo servidor</small></div>
+                    <div><b>${cfg.reqMinuto} chamadas por minuto</b><small>limite por pessoa</small></div>
+                    <div><b>Cotas por hora</b><small>${Object.entries(cfg.cotas || {}).map(([k, v]) => ({ listarCompleto: 'base completa', exportar: 'exportações', historico: 'históricos', registrarRelatorio: 'relatórios', acessosUsuario: 'acessos', auditoria: 'auditoria', estatisticas: 'estatísticas' }[k] || k) + ' ' + v[0]).join(' · ')}</small></div>
+                </div>
+                ${!conectado() || perm('sistema') ? '' : '<!--'}<div class="sg-form"><label>Duração máxima da sessão (h) <input class="campo" id="sg-max" type="number" min="1" max="168" value="${cfg.sessaoMax}"></label>
+                    <label><input type="checkbox" id="sg-novo" ${cfg.alertaNovo ? 'checked' : ''}> Avisar o titular quando a conta entrar por um aparelho novo</label>
+                    <button class="btn btn-p btn-sm" onclick="sgSalvarCfg()">${ic('check')}Salvar</button>
+                    <span class="mut">${cfg.alertaEmails ? fmtN(cfg.alertaEmails) + ' e-mail(s) recebem os alertas de segurança' : '<b style="color:var(--c-crit)">Nenhum e-mail recebe os alertas:</b> preencha em Configurações'}</span></div>${!conectado() || perm('sistema') ? '' : '-->'}
+            </section>
+            <section class="sg-sec"><div class="sg-cab"><span class="ic">${ic('database')}</span><div><h4>Integridade dos dados</h4><p>Se a base foi mexida fora do sistema</p></div></div>
+                <div class="sg-lista">${D.integridade.map(item).join('')}</div>
+                <div class="sg-cab" style="margin:16px 0 10px"><span class="ic">${ic('users')}</span><div><h4>Contas que pedem atenção</h4><p>${fmtN(K.ativas)} contas ativas · ${fmtN(K.admins)} administrador(es)${K.semTermo ? ' · ' + fmtN(K.semTermo) + ' sem termo aceito' : ''}</p></div></div>
+                <div class="sg-contas">${[['Acesso vencido e ainda ativa', K.vencidas, '#dc2626'], ['Bloqueadas agora', K.bloqueadas.map(b => b.email), '#be123c'], ['Com senha provisória', K.provisoria, '#d97706'], ['Sem entrar há 90+ dias', K.paradas, '#64748b'], ['Nunca entraram', K.nunca, '#64748b']].map(([t, l, c]) => `<div class="sg-conta" style="border-left:3px solid ${c}"><b>${t}<i>${fmtN(l.length)}</i></b><small>${l.length ? l.slice(0, 4).map(esc).join(', ') + (l.length > 4 ? ' e mais ' + (l.length - 4) : '') : 'nenhuma'}</small></div>`).join('')}</div>
+            </section>
+        </div>
+        <section class="sg-sec"><div class="sg-cab"><span class="ic">${ic('alerta')}</span><div><h4>Eventos de segurança</h4><p>Suspeitos, negados e falhas dos últimos 7 dias</p></div></div>
+            <div class="sg-filt">${[['', 'Todos'], ['SUSPEITO', 'Suspeitos'], ['NEGADO', 'Negados'], ['FALHA', 'Falhas']].map(([k, t]) => `<button class="${SG.filtro === k ? 'on' : ''}" onclick="SG.filtro='${k}';sgRedesenhar()">${t} <b>${fmtN(k ? D.eventos.filter(e => e.resultado === k).length : D.eventos.length)}</b></button>`).join('')}<input class="campo" id="sg-q" placeholder="Buscar conta, ação ou detalhe" value="${esc(SG.q)}"></div>
+            <div class="sg-rol"><table class="sg-tab"><thead><tr><th>Quando</th><th>Conta</th><th>Ação</th><th>Detalhe</th><th>Resultado</th></tr></thead><tbody>
+            ${ev.length ? ev.map(e => `<tr><td style="white-space:nowrap">${esc(e.em)}</td><td>${esc(e.usuario)}</td><td>${esc(e.acao)}</td><td class="det">${esc(e.detalhe)}</td><td><span class="sg-st ${bad(e.resultado)}">${esc(e.resultado)}</span></td></tr>`).join('') : '<tr><td colspan="5" class="mut">Nenhum evento.</td></tr>'}</tbody></table></div>
+        </section>
+        <div class="sg-g2">
+            <section class="sg-sec"><div class="sg-cab"><span class="ic">${ic('download')}</span><div><h4>Quem extraiu dados nas últimas 24 h</h4><p>Exportações e downloads completos da base</p></div></div>
+                ${D.extracoes.length ? `<table class="sg-tab"><thead><tr><th>Conta</th><th class="num">Exportações</th><th class="num">Base completa</th><th class="num">Registros</th><th></th></tr></thead><tbody>${D.extracoes.map(x => `<tr><td>${esc(x.email)}</td><td class="num" data-r="Exportações:">${fmtN(x.exportar)}</td><td class="num" data-r="Base completa:">${fmtN(x.sincronizarTudo)}</td><td class="num" data-r="Registros:">${fmtN(x.registros)}</td><td>${USUARIO && x.email === USUARIO.email ? '<small class="mut">você</small>' : `<button class="btn btn-s btn-sm" onclick="sgEncerrar('${escJ(x.email)}')">Encerrar sessões</button>`}</td></tr>`).join('')}</tbody></table>` : '<div class="vazio peq">Nenhuma extração nas últimas 24 horas.</div>'}
+                ${D.falhasConta.length ? `<div class="sg-cab" style="margin:14px 0 8px"><span class="ic">${ic('chave')}</span><div><h4>Mais logins com falha (24 h)</h4></div></div><table class="sg-tab"><tbody>${D.falhasConta.map(x => `<tr><td>${esc(x.email)}</td><td class="num" data-r="Falhas:">${fmtN(x.n)}</td></tr>`).join('')}</tbody></table>` : ''}
+            </section>
+            <section class="sg-sec"><div class="sg-cab"><span class="ic">${ic('activity')}</span><div><h4>Sessões abertas</h4><p>${fmtN(D.sessoes.total)} sessão(ões) de ${fmtN(D.sessoes.contas)} conta(s)${D.sessoes.multiplas.length ? ' · ' + D.sessoes.multiplas.length + ' conta(s) com mais de 2 sessões' : ''}</p></div></div>
+                <div class="sg-rol" style="max-height:330px"><table class="sg-tab"><thead><tr><th>Conta</th><th>Perfil</th><th>Desde</th><th></th></tr></thead><tbody>${D.sessoes.lista.map(x => `<tr><td>${esc(x.nome || x.email)}<br><small class="mut">${esc(x.email)}</small></td><td>${esc(PERFIS[x.perfil] || x.perfil || '')}</td><td style="white-space:nowrap">${x.inicio ? fmtDH(new Date(x.inicio)) : '—'}</td><td>${USUARIO && x.email === USUARIO.email ? '<small class="mut">você</small>' : `<button class="btn btn-s btn-sm" onclick="sgEncerrar('${escJ(x.email)}')">Encerrar</button>`}</td></tr>`).join('') || '<tr><td colspan="4" class="mut">Nenhuma sessão aberta.</td></tr>'}</tbody></table></div>
+            </section>
+        </div>
+        </div>`;
+        const q = $('sg-q'); if (q) q.oninput = () => { SG.q = q.value; const pos = q.selectionStart; sgRedesenhar(); const n = $('sg-q'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { } } };
+    }
+    window.sgRedesenhar = () => { const y = scrollY; desenhar(); scrollTo(0, y); };
+    window.sgEncerrar = async email => {
+        if (!confirm('Encerrar todas as sessões de ' + email + '? A pessoa terá de entrar de novo e a cópia local dela fica ilegível.')) return;
+        try { if (conectado()) await api('encerrarSessoes', { email }); toast('Sessões de ' + email + ' encerradas', 'check'); sgTela($('ua-corpo')); } catch (e) { toast(e.message, 'alerta'); }
+    };
+    window.sgEncerrarTodas = async () => {
+        if (!confirm('Encerrar TODAS as sessões do sistema? Todas as pessoas, inclusive você, terão de entrar de novo. Use em caso de suspeita de acesso indevido.')) return;
+        try { if (conectado()) { await api('encerrarTodasSessoes', {}); toast('Todas as sessões foram encerradas. Entre novamente.', 'check'); setTimeout(() => sair(), 1500); } else toast('No modo local não há sessões.', 'info'); } catch (e) { toast(e.message, 'alerta'); }
+    };
+    window.sgSalvarCfg = async () => {
+        const n = Math.max(1, Math.min(168, Number($('sg-max').value) || 24));
+        try { if (conectado()) await api('salvarConfig', { valores: { SESSAO_MAX_HORAS: String(n), ALERTA_NOVO_APARELHO: $('sg-novo').checked ? 'SIM' : 'NAO' } }); toast('Configuração de segurança salva', 'check'); sgTela($('ua-corpo')); } catch (e) { toast(e.message, 'alerta'); }
+    };
 })();
 </script>
 </body>
